@@ -20,7 +20,7 @@ The desktop installer bundles a frozen snapshot of `public/data` taken at build 
 
 ## Prerequisites (install once)
 
-- **Node.js** (>= 18) and npm
+- **Node.js** (>= 24) and npm
 - **Rust toolchain**: https://rustup.rs (install stable)
 - **Windows additionally needs**:
   - WebView2 (built into Win11; download the runtime for Win10)
