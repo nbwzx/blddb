@@ -1,3 +1,5 @@
+const { buildCuboltWorkers } = require("./scripts/build-cubolt.cts");
+
 /** @type {import('next').NextConfig} */
 const isExport = process.env.STATIC_EXPORT === "1";
 const isProd = process.env.NODE_ENV === "production";
@@ -7,6 +9,43 @@ const nextConfig = {
   // Offline desktop build (Tauri): with STATIC_EXPORT=1 we emit a pure static
   // export. Without it (normal Vercel build) behavior is unchanged.
   output: isExport ? "export" : undefined,
+  // Cross-origin isolation for the embedded Cubolt solver (SharedArrayBuffer).
+  // Applied to ALL routes: same-origin iframes inherit the top-level document's
+  // agent cluster, so the embedding page must also be cross-origin isolated.
+  ...(isExport
+    ? {}
+    : {
+        async headers() {
+          return [
+            {
+              source: "/:path*",
+              headers: [
+                { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+                {
+                  key: "Cross-Origin-Embedder-Policy",
+                  value: "credentialless",
+                },
+              ],
+            },
+            {
+              source: "/_next/static/:path*",
+              headers: [
+                { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+              ],
+            },
+            {
+              source: "/cubolt/:path*",
+              headers: [
+                { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+              ],
+            },
+            {
+              source: "/cubolt/coi-sw.js",
+              headers: [{ key: "Service-Worker-Allowed", value: "/" }],
+            },
+          ];
+        },
+      }),
   images: {
     // Static export can't use the Next image optimizer, so disable it; this has
     // no functional impact on the Vercel build either.
@@ -48,4 +87,11 @@ const nextConfig = {
       }),
 };
 
-module.exports = nextConfig;
+module.exports = async () => {
+  // Bundle the workers on any non-production `next` run (dev, direct or via
+  // npm); production builds bundle through the prebuild hooks instead.
+  if (process.env.NODE_ENV !== "production") {
+    await buildCuboltWorkers();
+  }
+  return nextConfig;
+};

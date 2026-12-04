@@ -11,7 +11,14 @@ export default function Home() {
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then((registrations) => {
         registrations.forEach((registration) => {
-          registration.unregister();
+          const scriptURL =
+            registration.active?.scriptURL ??
+            registration.installing?.scriptURL ??
+            registration.waiting?.scriptURL ??
+            "";
+          if (!scriptURL.includes("/cubolt/coi-sw.js")) {
+            registration.unregister();
+          }
         });
       });
     }

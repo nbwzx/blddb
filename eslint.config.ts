@@ -17,7 +17,7 @@ const compat = new FlatCompat({
 
 const eslintConfig = defineConfig([
   ...nextTypescript,
-  { ignores: ["node_modules", "dist", "build", ".next", "out", "public/data"] },
+  { ignores: ["node_modules", "dist", "build", ".next", "out", ".vercel", "public/data", "public/cubolt", "src-tauri/target", "src/lib/cubolt"] },
   {
     extends: [...nextCoreWebVitals, ...compat.extends("eslint:recommended")],
 

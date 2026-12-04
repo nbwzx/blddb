@@ -1,4 +1,5 @@
-import React, { JSX, useState, useEffect } from "react";
+import React, { JSX, useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import commutator from "@/utils/commutator";
 import commutator_555 from "@/utils/commutator_555";
 import finger from "@/utils/finger";
@@ -7,12 +8,13 @@ import codeConverter, {
   canonicalCycleKey,
 } from "@/utils/codeConverter";
 import bigbldCodeConverter from "@/utils/bigbldCodeConverter";
-import { BIGBLD_CODE_TYPES } from "@/utils/codeTypes";
+import { BIGBLD_CODE_TYPES, BLD_CODE_TYPES } from "@/utils/codeTypes";
 import { useTranslation } from "@/i18n/client";
 import rewrite from "@/utils/rewrite";
 import { loadSettings } from "@/utils/settings";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import CopyPopup from "@/components/CopyPopup";
+import CuboltModal, { postCuboltSet } from "@/components/CuboltModal";
 
 interface VideoAttributes {
   url: string;
@@ -59,6 +61,7 @@ const Table = ({
   algToUrl,
   highlight,
   personalCycleToAlg,
+  cuboltSlot,
 }: {
   codeType: string;
   inputText: string;
@@ -82,9 +85,26 @@ const Table = ({
   };
   highlight?: string;
   personalCycleToAlg?: Map<string, string>;
+  cuboltSlot?: HTMLElement | null;
 }) => {
+  const cuboltScramble = (alg: string): string => commutator.inverse(alg);
+  const cuboltHref = (alg: string, seq: number): string => {
+    const href = `/cubolt-embed?scramble=${encodeURIComponent(cuboltScramble(alg))}&embed=1`;
+    return seq > 0 ? `${href}&retry=${seq}` : href;
+  };
   const [inChina, setInChina] = useState<boolean>(false);
   const [isLocationChecked, setIsLocationChecked] = useState<boolean>(false);
+  const [cuboltOpen, setCuboltOpen] = useState(false);
+  const [cuboltSrcHref, setCuboltSrcHref] = useState("");
+  const cuboltTriggerRef = useRef<HTMLElement | null>(null);
+  const cuboltFrameRef = useRef<HTMLIFrameElement | null>(null);
+  const cuboltCurrentAlgRef = useRef("");
+  const cuboltInitializedRef = useRef(false);
+  const cuboltSrcSeqRef = useRef(0);
+  const closeCubolt = useCallback(() => setCuboltOpen(false), []);
+  const markCuboltReady = useCallback(() => {
+    cuboltInitializedRef.current = true;
+  }, []);
   useEffect(() => {
     const checkLocation = async () => {
       const china = await isInChina();
@@ -113,6 +133,20 @@ const Table = ({
   const { copySuccess, copy } = useCopyToClipboard(3000);
 
   const { t } = useTranslation();
+
+  const openCubolt = (alg: string, trigger: HTMLElement) => {
+    cuboltTriggerRef.current = trigger;
+    cuboltCurrentAlgRef.current = alg;
+    if (cuboltInitializedRef.current && cuboltFrameRef.current?.contentWindow) {
+      // Reuse the live iframe: a postMessage avoids reloading the shared tables.
+      postCuboltSet(cuboltFrameRef.current.contentWindow, cuboltScramble(alg));
+    } else {
+      cuboltSrcSeqRef.current += 1;
+      setCuboltSrcHref(cuboltHref(alg, cuboltSrcSeqRef.current));
+    }
+    setCuboltOpen(true);
+  };
+
   let is3bld = true;
   let isCommutatorNeeded = false;
   let converter = codeConverter;
@@ -129,6 +163,7 @@ const Table = ({
   isCommutatorNeeded =
     commutatorNeededList.includes(codeType) ||
     (codeType === "twists" && inputText.length === 2);
+  const isCuboltCase = is3bld && BLD_CODE_TYPES.includes(codeType);
 
   const [isVideoVisible, setIsVideoVisible] = useState(false);
   const [videoDimensions, setVideoDimensions] = useState({
@@ -255,6 +290,7 @@ const Table = ({
     mirrorLR,
   );
   const tableElements: JSX.Element[] = [];
+  const cuboltLinks: JSX.Element[] = [];
   const isManmade = Array.isArray(Object.values(data)[0]?.[0]);
   if (variantCode.length === 0 || variantCode[0].split("*").length > 2) {
     return <div ref={divRef} className="mt-4"></div>;
@@ -368,6 +404,11 @@ const Table = ({
       }
     }
     const tableRows: JSX.Element[] = [];
+    let cuboltAlg = "";
+    const selectedValue = selected?.[key] ?? "";
+    const compareValue = mirrorLR
+      ? rewrite.mirrorAxis(selectedValue, "M")
+      : selectedValue;
     for (let i = 0; i < processedValue.length; i++) {
       let item: string[] = [];
       let source: string[] = [];
@@ -397,6 +438,9 @@ const Table = ({
         }
       }
       for (let j = 0; j < item.length; j++) {
+        if (isCuboltCase && cuboltAlg === "" && item[j].length > 0) {
+          cuboltAlg = item[j];
+        }
         let commutatorResult = "";
         if (isCommutatorNeeded) {
           if (is3bld && !isManmade) {
@@ -477,10 +521,6 @@ const Table = ({
           if (entryHasPersonalAlg) {
             return "bg-gray-200 dark:bg-gray-600";
           }
-          const selectedValue = selected?.[key] ?? "";
-          const compareValue = mirrorLR
-            ? rewrite.mirrorAxis(selectedValue, "M")
-            : selectedValue;
           const isSelected = item[j] === compareValue;
           return !cycleHasPersonalAlg && isSelected
             ? "bg-gray-200 dark:bg-gray-600"
@@ -535,6 +575,18 @@ const Table = ({
         );
       }
     }
+    const cuboltLink =
+      isCuboltCase && cuboltAlg !== "" ? (
+        <button
+          key={key}
+          type="button"
+          onClick={(e) => openCubolt(cuboltAlg, e.currentTarget)}
+          title={t("cubolt.solveWithCubolt")}
+          className="hover:text-primary cursor-pointer rounded-full border border-black/20 bg-white/70 px-2 py-0.5 text-xs font-medium text-black shadow-sm duration-200 ease-in-out hover:bg-white dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30"
+        >
+          Cubolt
+        </button>
+      ) : null;
     if (isRegularExpression) {
       const variantCodeKey = converter.initCodeToVariantCustomCode(
         key,
@@ -566,11 +618,17 @@ const Table = ({
                 className="border-b-0 bg-green-300 text-left dark:bg-green-800"
                 style={{ fontFamily: "Inter, sans-serif" }}
               >
-                {getPosition(matchedPosition)}
-                <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-                {codeType === "ltct"
-                  ? `${t("common.pairs")} ${matchedCode.slice(0, 2)}[${matchedCode[2]}]`
-                  : `${t("common.pairs")} ${matchedCode}`}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-5">
+                    <span>{getPosition(matchedPosition)}</span>
+                    <span>
+                      {codeType === "ltct"
+                        ? `${t("common.pairs")} ${matchedCode.slice(0, 2)}[${matchedCode[2]}]`
+                        : `${t("common.pairs")} ${matchedCode}`}
+                    </span>
+                  </span>
+                  {cuboltLink}
+                </div>
               </th>
             </tr>
             <tr>
@@ -616,11 +674,17 @@ const Table = ({
                 className="border-b-0 bg-green-300 text-left dark:bg-green-800"
                 style={{ fontFamily: "Inter, sans-serif" }}
               >
-                {getPosition(matchedPosition)}
-                <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-                {codeType === "ltct"
-                  ? `${t("common.pairs")} ${matchedCode.slice(0, 2)}[${matchedCode[2]}]`
-                  : `${t("common.pairs")} ${matchedCode}`}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-5">
+                    <span>{getPosition(matchedPosition)}</span>
+                    <span>
+                      {codeType === "ltct"
+                        ? `${t("common.pairs")} ${matchedCode.slice(0, 2)}[${matchedCode[2]}]`
+                        : `${t("common.pairs")} ${matchedCode}`}
+                    </span>
+                  </span>
+                  {cuboltLink}
+                </div>
               </th>
             </tr>
             <tr>
@@ -638,6 +702,9 @@ const Table = ({
         </React.Fragment>,
       );
     } else {
+      if (cuboltLink) {
+        cuboltLinks.push(cuboltLink);
+      }
       tableElements.push(
         <React.Fragment key={key}>
           <thead>
@@ -676,6 +743,10 @@ const Table = ({
     const order = converter.positionArrays[orderOfAlgs];
     return order.indexOf(keyA) - order.indexOf(keyB);
   });
+  const cuboltButtons =
+    cuboltLinks.length > 0 ? (
+      <div className="inline-flex flex-wrap gap-2">{cuboltLinks}</div>
+    ) : null;
   const tableElements2: JSX.Element[] = [];
   if (tableElements.length !== 0) {
     tableElements2.push(
@@ -687,7 +758,19 @@ const Table = ({
   return (
     <div ref={divRef} className="mt-4">
       {copySuccess && <CopyPopup show={copySuccess} />}
+      {cuboltSlot && cuboltButtons
+        ? createPortal(cuboltButtons, cuboltSlot)
+        : null}
       {tableElements2}
+      <CuboltModal
+        open={cuboltOpen}
+        src={cuboltSrcHref}
+        scramble={cuboltScramble(cuboltCurrentAlgRef.current)}
+        onClose={closeCubolt}
+        onReady={markCuboltReady}
+        triggerRef={cuboltTriggerRef}
+        frameRef={cuboltFrameRef}
+      />
       {isVideoVisible && (
         <>
           <div

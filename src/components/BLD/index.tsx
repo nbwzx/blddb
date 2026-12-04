@@ -82,6 +82,7 @@ const BLD = ({ codeType }: { codeType: string }) => {
   const modeRef = useRef<HTMLSelectElement>(null);
   const [loading, setLoading] = useState(true);
   const [errorKey, setErrorKey] = useState("");
+  const [cuboltSlot, setCuboltSlot] = useState<HTMLSpanElement | null>(null);
 
   let is3bld = true;
   const selectValuesLenMap: Record<string, number> = {
@@ -709,6 +710,7 @@ const BLD = ({ codeType }: { codeType: string }) => {
           ))}
         </select>
       </div>
+      <span ref={setCuboltSlot} className="ml-2 inline-block sm:ml-3" />
     </div>
   );
 
@@ -858,6 +860,7 @@ const BLD = ({ codeType }: { codeType: string }) => {
         algToUrl={algToUrl}
         highlight={highlightValue}
         personalCycleToAlg={personalCycleToAlg}
+        cuboltSlot={cuboltSlot}
       />
     </PageSection>
   );

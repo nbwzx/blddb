@@ -9,7 +9,10 @@
     "lint": "eslint --fix . && npx prettier . --write",
     "prepare": "husky",
     "build:desktop": "cross-env STATIC_EXPORT=1 next build",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "build:cubolt": "node scripts/build-cubolt.cts",
+    "prebuild": "npm run build:cubolt",
+    "prebuild:desktop": "npm run build:cubolt"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -35,6 +38,7 @@
     "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^26.4.1",
     "@types/react": "^19.2.18",
+    "@types/react-dom": "~19.2.0",
     "autoprefixer": "^10.5.4",
     "baseline-browser-mapping": "^2.11.20",
     "eslint": "^9.39.5",
@@ -47,7 +51,8 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3",
     "@tauri-apps/cli": "^2.0.0",
-    "cross-env": "^7.0.3"
+    "cross-env": "^7.0.3",
+    "esbuild": "^0.28.2"
   },
   "overrides": {
     "eslint-plugin-react-hooks": "7.0.1"
@@ -58,5 +63,8 @@
       "prettier --write"
     ],
     "*.{json,css,yml,yaml}": "prettier --write"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

@@ -123,6 +123,10 @@ const menuData: Menu[] = [
         title: "commutator.title",
         path: "/commutator",
       },
+      {
+        title: "cubolt.title",
+        path: "/cubolt",
+      },
     ],
   },
   {

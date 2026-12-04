@@ -1,3 +1,8 @@
 *.md
 *.min.css
+.vercel
 public/data
+public/cubolt
+src-tauri/target
+src/lib/cubolt/generated
+eslint.config.ts

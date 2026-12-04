@@ -1,5 +1,4 @@
-import Header from "@/components/Header";
-import ScrollToTop from "@/components/ScrollToTop";
+import PageChrome from "@/components/PageChrome";
 import React from "react";
 import "../styles/index.css";
 import { Providers } from "./providers";
@@ -35,9 +34,8 @@ export default async function RootLayout({
             <ErrorBoundary>
               <AppProvider>
                 <MultiRouteWrapper>
-                  <Header />
+                  <PageChrome />
                   {children}
-                  <ScrollToTop />
                 </MultiRouteWrapper>
               </AppProvider>
             </ErrorBoundary>
