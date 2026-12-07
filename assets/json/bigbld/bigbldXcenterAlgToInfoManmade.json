@@ -5707,6 +5707,15 @@
             "Rw:[d',l' U' l]"
         ]
     ],
+    "BST": [
+        [
+            "R d' l' U' l d' l' U l d2 R'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "R d':[l' U' l,d']"
+        ]
+    ],
     "BTD": [
         [
             "U r' U' l' U r U' l",
@@ -5726,6 +5735,15 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "[U r' U',l']"
+        ]
+    ],
+    "BTS": [
+        [
+            "R d2 l' U' l d l' U l d R'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "R d':[d',l' U' l]"
         ]
     ],
     "BWD": [
@@ -12576,15 +12594,6 @@
             "L:[u,l U' l']"
         ]
     ],
-    "ENS": [
-        [
-            "R2 u l' U l u2 l' U' l u R2",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "R2 u:[l' U l,u2]"
-        ]
-    ],
     "ENZ": [
         [
             "R u l' U l u2 l' U' l u R'",
@@ -12638,15 +12647,6 @@
                 "Simon Praschl"
             ],
             "r':[u,r' U r]"
-        ]
-    ],
-    "ESN": [
-        [
-            "R2 u' l' U l u2 l' U' l u' R2",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "R2 u':[l' U l,u2]"
         ]
     ],
     "ESQ": [
@@ -22488,15 +22488,6 @@
             "l:[l,U' r' U]"
         ]
     ],
-    "HOR": [
-        [
-            "4Lw r' U l U' r U l' U' 4Lw'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "4Lw:[r',U l U']"
-        ]
-    ],
     "HOT": [
         [
             "S r' U r u r' U' r u' S'",
@@ -22636,15 +22627,6 @@
                 "Marcell Endrey"
             ],
             "x:[r,F l F']"
-        ]
-    ],
-    "HRO": [
-        [
-            "4Lw U l U' r' U l' U' r 4Lw'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "4Lw:[U l U',r']"
         ]
     ],
     "HSA": [
@@ -24851,6 +24833,7 @@
             "U l' u l U' l' u' l",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -24872,7 +24855,6 @@
         [
             "U' r' u' r U' r' u r U2",
             [
-                "Anto Kam (甘浩東)",
                 "Kevin Matthews",
                 "Leonardo Ezequiel Cruz"
             ],
@@ -24924,6 +24906,18 @@
     ],
     "JAF": [
         [
+            "Rw' U' r U l U' r' U l' Rw",
+            [
+                "Anto Kam (甘浩東)",
+                "Chenhao Sun (孙晨皓)",
+                "Daniel Wallin",
+                "Ethan Pan",
+                "Simon Praschl",
+                "Tobias Peter"
+            ],
+            "Rw':[U' r U,l]"
+        ],
+        [
             "x' l' U' r U l U' r' U x",
             [
                 "Adrian Dębski",
@@ -24934,17 +24928,6 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "x':[l',U' r U]"
-        ],
-        [
-            "Rw' U' r U l U' r' U l' Rw",
-            [
-                "Chenhao Sun (孙晨皓)",
-                "Daniel Wallin",
-                "Ethan Pan",
-                "Simon Praschl",
-                "Tobias Peter"
-            ],
-            "Rw':[U' r U,l]"
         ],
         [
             "r' U' r U l U' r' U l' r",
@@ -24971,13 +24954,6 @@
                 "Ryan Eckersley"
             ],
             "m r':[U' r U,l]"
-        ],
-        [
-            "4Lw l' U' r U l U' r' U 4Lw'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "4Lw:[l',U' r U]"
         ],
         [
             "Uw' r' u' r U' r' u r U Uw",
@@ -25012,6 +24988,17 @@
     ],
     "JAH": [
         [
+            "Lw r' U l' U' r U l U' Lw'",
+            [
+                "Anto Kam (甘浩東)",
+                "Daniel Wallin",
+                "Dong Zhu (朱栋)",
+                "Ethan Pan",
+                "Simon Praschl"
+            ],
+            "Lw:[r',U l' U']"
+        ],
+        [
             "l r' U l' U' r U l U' l'",
             [
                 "Andrew Tan Jing Bang",
@@ -25034,16 +25021,6 @@
             "x':[U l' U',r]"
         ],
         [
-            "Lw r' U l' U' r U l U' Lw'",
-            [
-                "Daniel Wallin",
-                "Dong Zhu (朱栋)",
-                "Ethan Pan",
-                "Simon Praschl"
-            ],
-            "Lw:[r',U l' U']"
-        ],
-        [
             "u' r u r' U' r u' r' Uw",
             [
                 "Hyunseung Ko (고현승)",
@@ -25054,19 +25031,18 @@
             "u':[r u r',U']"
         ],
         [
-            "4Lw U l' U' r U l U' 3Lw'",
-            [
-                "Anto Kam (甘浩東)",
-                "Chenhao Sun (孙晨皓)"
-            ],
-            "4Lw:[U l' U',r]"
-        ],
-        [
             "M U l' U' r U l U' l' m'",
             [
                 "Ryan Eckersley"
             ],
             "m l:[r',U l' U']"
+        ],
+        [
+            "4Lw U l' U' r U l U' 3Lw'",
+            [
+                "Chenhao Sun (孙晨皓)"
+            ],
+            "4Lw:[U l' U',r]"
         ],
         [
             "U2 l u2 l' U' l u2 l' U'",
@@ -25515,7 +25491,6 @@
         [
             "Rw' D' U' r U l2 U' r' U l2 D Rw",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -25548,6 +25523,13 @@
             "D' r':[U' r U,l2]"
         ],
         [
+            "D' Rw' U' r U l2 U' r' U l2 Rw D",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "D' Rw':[U' r U,l2]"
+        ],
+        [
             "D' r U' r' U l2 U' r U l2 r' D",
             [
                 "Andrew Tan Jing Bang"
@@ -25566,7 +25548,6 @@
         [
             "Lw D r2 U l' U' r2 U l U' D' Lw'",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -25598,6 +25579,13 @@
             "D l:[r2,U l' U']"
         ],
         [
+            "D Lw r2 U l' U' r2 U l U' Lw' D'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "D Lw:[r2,U l' U']"
+        ],
+        [
             "D l' r2 U l U' r2 U l' U' l D'",
             [
                 "Andrew Tan Jing Bang"
@@ -25626,6 +25614,16 @@
             "M':[U l U',r']"
         ],
         [
+            "Lw' r U l U' r' U l' U' Lw",
+            [
+                "Anto Kam (甘浩東)",
+                "Daniel Wallin",
+                "Ethan Pan",
+                "Simon Praschl"
+            ],
+            "Lw':[r,U l U']"
+        ],
+        [
             "l' r U l U' r' U l' U' l",
             [
                 "Andrew Tan Jing Bang",
@@ -25634,15 +25632,6 @@
                 "Ryan Eckersley"
             ],
             "l':[r,U l U']"
-        ],
-        [
-            "Lw' r U l U' r' U l' U' Lw",
-            [
-                "Daniel Wallin",
-                "Ethan Pan",
-                "Simon Praschl"
-            ],
-            "Lw':[r,U l U']"
         ],
         [
             "4Dw r' d' r U' r' d r y",
@@ -26031,6 +26020,7 @@
         [
             "R' l' U2 l u l' U2 l u' R",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)"
             ],
             "R':[l' U2 l,u]"
@@ -26151,16 +26141,6 @@
             "u2:[U l2 U',r']"
         ],
         [
-            "D2 U' r2 U' l' U r2 U' l U2 D2",
-            [
-                "Anto Kam (甘浩東)",
-                "Dong Zhu (朱栋)",
-                "Hyunseung Ko (고현승)",
-                "Ziyi Xu (徐梓翼)"
-            ],
-            "U' D2:[r2,U' l' U]"
-        ],
-        [
             "x U2 r' U l' U' r U l U x'",
             [
                 "Daniel Lin",
@@ -26179,8 +26159,18 @@
             "4Rw U':[U' r' U,l']"
         ],
         [
+            "U' D2 r2 U' l' U r2 U' l U2 D2",
+            [
+                "Dong Zhu (朱栋)",
+                "Hyunseung Ko (고현승)",
+                "Ziyi Xu (徐梓翼)"
+            ],
+            "U' D2:[r2,U' l' U]"
+        ],
+        [
             "F2 U l2 U' r U l2 U' r' F2",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)"
             ],
             "F2:[U l2 U',r]"
@@ -26212,6 +26202,7 @@
             "Uw' l2 u l' U' l u' l' U l' Uw",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Kai Yamamoto (山本快)",
                 "Ryan Eckersley",
@@ -26237,7 +26228,6 @@
         [
             "U' 4Rw' l2 U r U' l2 U r' U' 4Rw U",
             [
-                "Anto Kam (甘浩東)",
                 "Daniel Wallin",
                 "Ethan Pan"
             ],
@@ -26557,6 +26547,7 @@
             "l' u l U l' u' l U'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -26578,7 +26569,6 @@
         [
             "U2 r' u' r U r' u r U",
             [
-                "Anto Kam (甘浩東)",
                 "Kevin Matthews",
                 "Leonardo Ezequiel Cruz"
             ],
@@ -27228,11 +27218,11 @@
             "Rw' Uw:[U l U',r]"
         ],
         [
-            "U' Rw' U' r U r' u' r U' r' Uw Rw U",
+            "E' l U l d' l' U' l d l2 E",
             [
                 "Anto Kam (甘浩東)"
             ],
-            "U' Rw' U':[r U r',u']"
+            "E' l:[U,l d' l']"
         ],
         [
             "L' U' r' Uw' l' Uw r Uw' l Uw U L",
@@ -27269,6 +27259,7 @@
         [
             "Uw' U' l2 U r U' l2 U r' Uw",
             [
+                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -28138,14 +28129,14 @@
             "l' U' D':[r2,U' l U]"
         ],
         [
-            "Lw' U' D' r2 U' l U r2 U' l' U2 D Lw",
+            "Lw F' r2 U l' U' r2 U l U' F Lw'",
             [
                 "Anto Kam (甘浩東)",
-                "Daniel Lin",
-                "Dong Zhu (朱栋)",
-                "Ethan Pan"
+                "Chenhao Sun (孙晨皓)",
+                "Hana Nakano",
+                "Phoebe Tucker"
             ],
-            "Lw' U' D':[r2,U' l U]"
+            "Lw F':[r2,U l' U']"
         ],
         [
             "D Rw' U2 r U l2 U' r' U l2 U Rw D'",
@@ -28157,13 +28148,13 @@
             "D Rw' U':[U' r U,l2]"
         ],
         [
-            "Lw F' r2 U l' U' r2 U l U' F Lw'",
+            "Lw' U' D' r2 U' l U r2 U' l' U2 D Lw",
             [
-                "Chenhao Sun (孙晨皓)",
-                "Hana Nakano",
-                "Phoebe Tucker"
+                "Daniel Lin",
+                "Dong Zhu (朱栋)",
+                "Ethan Pan"
             ],
-            "Lw F':[r2,U l' U']"
+            "Lw' U' D':[r2,U' l U]"
         ],
         [
             "U' Lw U r2 U l' U' r2 U l U2 Lw' U",
@@ -28336,9 +28327,20 @@
     ],
     "JDW": [
         [
-            "Rw' D' U2 r U l2 U' r' U l2 U D Rw",
+            "Rw' F' U r U' l2 U r' U' l2 F Rw",
             [
                 "Anto Kam (甘浩東)",
+                "Chenhao Sun (孙晨皓)",
+                "Graham Siggins",
+                "Hana Nakano",
+                "Phoebe Tucker",
+                "Sebastiano Tronto"
+            ],
+            "Rw' F':[U r U',l2]"
+        ],
+        [
+            "Rw' U2 D' r U l2 U' r' U l2 D U Rw",
+            [
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
                 "Ethan Pan",
@@ -28347,17 +28349,6 @@
                 "Tobias Peter"
             ],
             "Rw' U2 D':[r,U l2 U']"
-        ],
-        [
-            "Rw' F' U r U' l2 U r' U' l2 F Rw",
-            [
-                "Chenhao Sun (孙晨皓)",
-                "Graham Siggins",
-                "Hana Nakano",
-                "Phoebe Tucker",
-                "Sebastiano Tronto"
-            ],
-            "Rw' F':[U r U',l2]"
         ],
         [
             "r U2 D' r' U l2 U' r U l2 U D r'",
@@ -28915,6 +28906,7 @@
             "u' l' U2 l u2 l' U2 l u'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
@@ -29036,7 +29028,6 @@
             "Uw l2 U' r' U l2 U' r u'",
             [
                 "Andrew Tan Jing Bang",
-                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -29076,6 +29067,13 @@
                 "Chenhao Sun (孙晨皓)"
             ],
             "Lw':[d,l' U l]"
+        ],
+        [
+            "D l' u' l' U2 l u l' U2 l2 D'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "D l':[u',l' U2 l]"
         ],
         [
             "y' l D r2 D' l' D r2 D' y",
@@ -29374,7 +29372,6 @@
             "Lw r Uw l Uw' r' Uw l' Uw' Lw'",
             [
                 "Andrew Tan Jing Bang",
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Ethan Pan",
@@ -29387,6 +29384,16 @@
             "Lw:[r,Uw l Uw']"
         ],
         [
+            "U r2 u r' U' r u' r' U r' U'",
+            [
+                "Anto Kam (甘浩東)",
+                "Hyunseung Ko (고현승)",
+                "Jonghyun Kim (김종현)",
+                "Ryan Eckersley"
+            ],
+            "U r:[r u r',U']"
+        ],
+        [
             "Rw U r' U' r u r' U r Uw' Rw'",
             [
                 "Daniel Wallin",
@@ -29394,15 +29401,6 @@
                 "Simon Praschl"
             ],
             "Rw U:[r' U' r,u]"
-        ],
-        [
-            "U r2 u r' U' r u' r' U r' U'",
-            [
-                "Hyunseung Ko (고현승)",
-                "Jonghyun Kim (김종현)",
-                "Ryan Eckersley"
-            ],
-            "U r:[r u r',U']"
         ],
         [
             "z l' U2 l d' l' U2 l d z'",
@@ -29432,6 +29430,7 @@
             "4Uw l' U' r' U l U' r E",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Ethan Pan",
                 "Kai Yamamoto (山本快)",
                 "Ryan Eckersley",
@@ -29463,13 +29462,6 @@
             "R u':[l' U2 l,u2]"
         ],
         [
-            "4Uw' r' U' l' U r U' l U 4Uw",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "4Uw':[r',U' l' U]"
-        ],
-        [
             "R y' l' U' l u2 l' U l u2 y R'",
             [
                 "Leonardo Ezequiel Cruz"
@@ -29486,6 +29478,18 @@
     ],
     "JFA": [
         [
+            "Rw' l U' r U l' U' r' U Rw",
+            [
+                "Anto Kam (甘浩東)",
+                "Daniel Wallin",
+                "Dong Zhu (朱栋)",
+                "Ethan Pan",
+                "Simon Praschl",
+                "Tobias Peter"
+            ],
+            "Rw':[l,U' r U]"
+        ],
+        [
             "x' U' r U l' U' r' U l x",
             [
                 "Adrian Dębski",
@@ -29496,17 +29500,6 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "x':[U' r U,l']"
-        ],
-        [
-            "Rw' l U' r U l' U' r' U Rw",
-            [
-                "Daniel Wallin",
-                "Dong Zhu (朱栋)",
-                "Ethan Pan",
-                "Simon Praschl",
-                "Tobias Peter"
-            ],
-            "Rw':[l,U' r U]"
         ],
         [
             "r' l U' r U l' U' r' U r",
@@ -29540,13 +29533,6 @@
                 "Chenhao Sun (孙晨皓)"
             ],
             "4Rw':[U' r U,l']"
-        ],
-        [
-            "4Lw U' r U l' U' r' U l 4Lw'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "4Lw:[U' r U,l']"
         ],
         [
             "Uw' U' r' u' r U r' u r Uw",
@@ -29974,17 +29960,6 @@
     ],
     "JFN": [
         [
-            "4Rw' U' r U l2 U' r' U l2 4Rw",
-            [
-                "Anto Kam (甘浩東)",
-                "Chenhao Sun (孙晨皓)",
-                "Daniel Wallin",
-                "Ethan Pan",
-                "Tobias Peter"
-            ],
-            "4Rw':[U' r U,l2]"
-        ],
-        [
             "l' D' r2 D l2 D' r2 D l'",
             [
                 "Kai Yamamoto (山本快)",
@@ -29995,6 +29970,25 @@
             "l':[D' r2 D,l2]"
         ],
         [
+            "4Rw' U' r U l2 U' r' U l2 4Rw",
+            [
+                "Chenhao Sun (孙晨皓)",
+                "Daniel Wallin",
+                "Ethan Pan",
+                "Tobias Peter"
+            ],
+            "4Rw':[U' r U,l2]"
+        ],
+        [
+            "F' r U l U' r' U l' U' F",
+            [
+                "Anto Kam (甘浩東)",
+                "Leonardo Ezequiel Cruz",
+                "Simon Praschl"
+            ],
+            "F':[r,U l U']"
+        ],
+        [
             "x' U' r U l2 U' r' U l2 x",
             [
                 "Hyunseung Ko (고현승)",
@@ -30002,14 +29996,6 @@
                 "Kevin Matthews"
             ],
             "x':[U' r U,l2]"
-        ],
-        [
-            "F' r U l U' r' U l' U' F",
-            [
-                "Leonardo Ezequiel Cruz",
-                "Simon Praschl"
-            ],
-            "F':[r,U l U']"
         ],
         [
             "x l2 U' r' U l2 U' r U x'",
@@ -30171,6 +30157,7 @@
             "Dw' r U l U' r' U l' U' Dw",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -30189,15 +30176,6 @@
             "Dw':[r,U l U']"
         ],
         [
-            "R' l U l' u' l U' l' u R",
-            [
-                "Anto Kam (甘浩東)",
-                "Chenhao Sun (孙晨皓)",
-                "Leonardo Ezequiel Cruz"
-            ],
-            "R':[l U l',u']"
-        ],
-        [
             "4Lw d' r U' r' d r U 3Lw'",
             [
                 "Daniel Lin",
@@ -30205,6 +30183,14 @@
                 "Kevin Matthews"
             ],
             "4Lw:[d',r U' r']"
+        ],
+        [
+            "R' l U l' u' l U' l' u R",
+            [
+                "Chenhao Sun (孙晨皓)",
+                "Leonardo Ezequiel Cruz"
+            ],
+            "R':[l U l',u']"
         ]
     ],
     "JFT": [
@@ -30872,6 +30858,7 @@
             "r' d2 r U r' d2 r U'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Cale Schoon",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
@@ -30896,7 +30883,6 @@
         [
             "U' Rw' U r U' l U r' U' l' Rw U",
             [
-                "Anto Kam (甘浩東)",
                 "Daniel Wallin"
             ],
             "U' Rw':[U r U',l]"
@@ -31371,6 +31357,7 @@
         [
             "Lw U l' U' r' U l U' r Lw'",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -31417,13 +31404,6 @@
                 "Ryan Eckersley"
             ],
             "m l:[U l' U',r']"
-        ],
-        [
-            "3Lw U l' U' r' U l U' 4Lw'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "4Lw:[r,U l' U']"
         ],
         [
             "U l u2 l' U l u2 l' U2",
@@ -31982,6 +31962,13 @@
                 "Leonardo Ezequiel Cruz"
             ],
             "L u':[u',l' U2 l]"
+        ],
+        [
+            "d U l' U' r' U l U' r d'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "d:[U l' U',r']"
         ]
     ],
     "JHR": [
@@ -32106,6 +32093,7 @@
             "Uw' r2 Uw' l' Uw r2 Uw' l Uw2",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -32123,7 +32111,6 @@
         [
             "D2 U l2 U' r' U l2 U' r D2",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Dong Zhu (朱栋)",
                 "Hyunseung Ko (고현승)",
@@ -32144,6 +32131,7 @@
         [
             "F U l' U' r' U l U' r F'",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -32285,6 +32273,7 @@
         [
             "R' u l' U2 l u' l' U2 l R",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)"
             ],
             "R':[u,l' U2 l]"
@@ -32742,6 +32731,7 @@
             "U2 l Uw r Uw' l' Uw r' Uw' U2",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -32770,7 +32760,6 @@
         [
             "R d l U2 l' d' l U2 l' R'",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)"
             ],
             "R:[d,l U2 l']"
@@ -33065,6 +33054,7 @@
             "u' r U l U' r' U l' U' u",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Ethan Pan",
@@ -33096,13 +33086,6 @@
                 "Chenhao Sun (孙晨皓)"
             ],
             "R y:[r U' r',d]"
-        ],
-        [
-            "U R d' r U' r' d r U Rw' U'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "U R:[d',r U' r']"
         ]
     ],
     "JIZ": [
@@ -33289,6 +33272,7 @@
             "u l' U2 l u2 l' U2 l u",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
@@ -33574,6 +33558,7 @@
         [
             "u' U l' U' r' U l U' r u",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Dong Zhu (朱栋)",
                 "Ethan Pan",
@@ -33581,14 +33566,6 @@
                 "Jonghyun Kim (김종현)"
             ],
             "u':[U l' U',r']"
-        ],
-        [
-            "F u l' U2 l u' l' U2 l F'",
-            [
-                "Anto Kam (甘浩東)",
-                "Leonardo Ezequiel Cruz"
-            ],
-            "F:[u,l' U2 l]"
         ],
         [
             "3Lw' U' r u' r' U r u 4Lw",
@@ -33611,6 +33588,13 @@
                 "Chenhao Sun (孙晨皓)"
             ],
             "R':[d',l' U l]"
+        ],
+        [
+            "F u l' U2 l u' l' U2 l F'",
+            [
+                "Leonardo Ezequiel Cruz"
+            ],
+            "F:[u,l' U2 l]"
         ]
     ],
     "JKO": [
@@ -33618,6 +33602,7 @@
             "U l2 Uw' r' Uw l2 Uw' r u",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
@@ -33645,7 +33630,6 @@
         [
             "D l' u l' U2 l u' l' U2 l2 D'",
             [
-                "Anto Kam (甘浩東)",
                 "Hyunseung Ko (고현승)"
             ],
             "D l':[u,l' U2 l]"
@@ -33656,6 +33640,7 @@
             "l2 u l' U2 l u' l' U2 l'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Ethan Pan",
                 "Hyunseung Ko (고현승)",
@@ -33681,19 +33666,18 @@
             "3Lw:[U2,r u' r']"
         ],
         [
-            "Lw U2 r u' r' U2 r u r' Lw'",
-            [
-                "Anto Kam (甘浩東)",
-                "Dong Zhu (朱栋)"
-            ],
-            "Lw:[U2,r u' r']"
-        ],
-        [
             "U' l2 u l' U' l u' l' U l' U",
             [
                 "Daniel Wallin"
             ],
             "U' l:[l u l',U']"
+        ],
+        [
+            "Lw U2 r u' r' U2 r u r' Lw'",
+            [
+                "Dong Zhu (朱栋)"
+            ],
+            "Lw:[U2,r u' r']"
         ]
     ],
     "JKQ": [
@@ -33750,6 +33734,7 @@
             "U r' u' r' U' r u r' U r2 U'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Ethan Pan",
@@ -33780,13 +33765,6 @@
                 "Dong Zhu (朱栋)"
             ],
             "x z':[r U r',u2]"
-        ],
-        [
-            "D2 l' u l' U2 l u' l' U2 l2 D2",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "D2 l':[u,l' U2 l]"
         ]
     ],
     "JKS": [
@@ -33803,6 +33781,7 @@
             "U' u r' U' l' U r U' l U2 u'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -33818,14 +33797,6 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "U' u:[r',U' l' U]"
-        ],
-        [
-            "U R' d r' U2 r d' r' U2 Rw U'",
-            [
-                "Anto Kam (甘浩東)",
-                "Hyunseung Ko (고현승)"
-            ],
-            "U R':[d,r' U2 r]"
         ],
         [
             "R' d' l' U l d' l' U' l d2 R",
@@ -33847,6 +33818,13 @@
                 "Kevin Matthews"
             ],
             "U' z':[r' U' r,u]"
+        ],
+        [
+            "U R' d r' U2 r d' r' U2 Rw U'",
+            [
+                "Hyunseung Ko (고현승)"
+            ],
+            "U R':[d,r' U2 r]"
         ]
     ],
     "JKW": [
@@ -34464,7 +34442,6 @@
         [
             "l u2 l U l' u2 l U' l2",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
@@ -34479,6 +34456,7 @@
             "U2 D l2 U r U' l2 U r' D' U",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Dong Zhu (朱栋)",
                 "Simon Praschl",
                 "Yuki Tsuneyoshi (恒吉優紀)",
@@ -34849,6 +34827,7 @@
             "U r U2 r d r' U2 r d' r2 U'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
@@ -34862,7 +34841,6 @@
         [
             "Rw Uw' r' U2 r u r' U2 r U Rw'",
             [
-                "Anto Kam (甘浩東)",
                 "Daniel Wallin",
                 "Ethan Pan",
                 "Simon Praschl",
@@ -35570,6 +35548,7 @@
             "S r' U2 r d r' U2 r d' S'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Kai Yamamoto (山本快)",
@@ -35590,14 +35569,6 @@
                 "Leonardo Ezequiel Cruz"
             ],
             "L d:[l' U l,d]"
-        ],
-        [
-            "Rw' U' r U2 r' d r U2 r' d' U Rw",
-            [
-                "Anto Kam (甘浩東)",
-                "Ethan Pan"
-            ],
-            "Rw' U':[r U2 r',d]"
         ],
         [
             "Lw' Rw' Uw U l U' r U l' U' r' Uw' Rw Lw",
@@ -35626,6 +35597,13 @@
                 "Daniel Lin"
             ],
             "U' z d':[d',r U' r']"
+        ],
+        [
+            "Rw' U' r U2 r' d r U2 r' d' U Rw",
+            [
+                "Ethan Pan"
+            ],
+            "Rw' U':[r U2 r',d]"
         ]
     ],
     "JMW": [
@@ -36034,17 +36012,6 @@
     ],
     "JNF": [
         [
-            "4Rw' l2 U' r U l2 U' r' U 4Rw",
-            [
-                "Anto Kam (甘浩東)",
-                "Chenhao Sun (孙晨皓)",
-                "Daniel Wallin",
-                "Ethan Pan",
-                "Tobias Peter"
-            ],
-            "4Rw':[l2,U' r U]"
-        ],
-        [
             "l D' r2 D l2 D' r2 D l",
             [
                 "Kai Yamamoto (山本快)",
@@ -36053,6 +36020,16 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "l:[D' r2 D,l2]"
+        ],
+        [
+            "4Rw' l2 U' r U l2 U' r' U 4Rw",
+            [
+                "Chenhao Sun (孙晨皓)",
+                "Daniel Wallin",
+                "Ethan Pan",
+                "Tobias Peter"
+            ],
+            "4Rw':[l2,U' r U]"
         ],
         [
             "x' l2 U' r U l2 U' r' U x",
@@ -36067,6 +36044,7 @@
         [
             "F' U l U' r U l' U' r' F",
             [
+                "Anto Kam (甘浩東)",
                 "Leonardo Ezequiel Cruz",
                 "Simon Praschl"
             ],
@@ -36240,6 +36218,7 @@
         [
             "u' r' U l' U' r U l U' u",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Dong Zhu (朱栋)",
@@ -36248,14 +36227,6 @@
                 "Jonghyun Kim (김종현)"
             ],
             "u':[r',U l' U']"
-        ],
-        [
-            "F l' U2 l u l' U2 l u' F'",
-            [
-                "Anto Kam (甘浩東)",
-                "Leonardo Ezequiel Cruz"
-            ],
-            "F:[l' U2 l,u]"
         ],
         [
             "Lw' r u' r' U' r u r' U Lw",
@@ -36277,6 +36248,13 @@
                 "Kevin Matthews"
             ],
             "4Lw':[u',r' U' r]"
+        ],
+        [
+            "F l' U2 l u l' U2 l u' F'",
+            [
+                "Leonardo Ezequiel Cruz"
+            ],
+            "F:[l' U2 l,u]"
         ]
     ],
     "JNL": [
@@ -36477,6 +36455,7 @@
             "Lw' r' d' r U' r' d r U Lw",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
                 "Ethan Pan",
@@ -36748,16 +36727,6 @@
             "u2:[r',U l2 U']"
         ],
         [
-            "D2 U2 l' U r2 U' l U r2 U D2",
-            [
-                "Anto Kam (甘浩東)",
-                "Dong Zhu (朱栋)",
-                "Hyunseung Ko (고현승)",
-                "Ziyi Xu (徐梓翼)"
-            ],
-            "U2 D2:[l',U r2 U']"
-        ],
-        [
             "x U' l' U' r' U l U' r U2 x'",
             [
                 "Daniel Lin",
@@ -36776,8 +36745,18 @@
             "4Rw U':[l',U' r' U]"
         ],
         [
+            "U2 D2 l' U r2 U' l U r2 D2 U",
+            [
+                "Dong Zhu (朱栋)",
+                "Hyunseung Ko (고현승)",
+                "Ziyi Xu (徐梓翼)"
+            ],
+            "U2 D2:[l',U r2 U']"
+        ],
+        [
             "F2 r U l2 U' r' U l2 U' F2",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)"
             ],
             "F2:[r,U l2 U']"
@@ -36906,7 +36885,6 @@
             "u r' U l2 U' r U l2 Uw'",
             [
                 "Andrew Tan Jing Bang",
-                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -36946,6 +36924,13 @@
                 "Chenhao Sun (孙晨皓)"
             ],
             "Lw':[l' U l,d]"
+        ],
+        [
+            "D l2 U2 l u' l' U2 l u l D'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "D l':[l' U2 l,u']"
         ],
         [
             "y' D r2 D' l D r2 D' l' y",
@@ -37153,6 +37138,7 @@
             "u' r' Uw l2 Uw' r Uw l2 U'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
@@ -37180,7 +37166,6 @@
         [
             "D l2 U2 l u l' U2 l u' l D'",
             [
-                "Anto Kam (甘浩東)",
                 "Hyunseung Ko (고현승)"
             ],
             "D l':[l' U2 l,u]"
@@ -37190,7 +37175,6 @@
         [
             "l2 U l' u2 l U' l' u2 l'",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
@@ -37205,6 +37189,7 @@
             "U' D r U' l2 U r' U' l2 U2 D'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Dong Zhu (朱栋)",
                 "Simon Praschl",
                 "Yuki Tsuneyoshi (恒吉優紀)",
@@ -37364,14 +37349,6 @@
             "4Rw' U':[l,U' r U]"
         ],
         [
-            "D2 U2 l U r2 U' l' U r2 U D2",
-            [
-                "Anto Kam (甘浩東)",
-                "Hyunseung Ko (고현승)"
-            ],
-            "D2 U':[U' l U,r2]"
-        ],
-        [
             "4Lw U' l U' r U l' U' r' U2 4Lw'",
             [
                 "Kevin Matthews"
@@ -37384,6 +37361,13 @@
                 "Leonardo Ezequiel Cruz"
             ],
             "U D' r:[r U' r',d2]"
+        ],
+        [
+            "D2 U2 l U r2 U' l' U r2 U D2",
+            [
+                "Hyunseung Ko (고현승)"
+            ],
+            "D2 U':[U' l U,r2]"
         ]
     ],
     "JOQ": [
@@ -37422,6 +37406,20 @@
                 "Simon Praschl"
             ],
             "[r2,U l2 U']"
+        ],
+        [
+            "u2 r2 U l2 U' r2 U l2 U' u2",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "u2:[r2,U l2 U']"
+        ],
+        [
+            "d2 r2 U l2 U' r2 U l2 U' d2",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "d2:[r2,U l2 U']"
         ]
     ],
     "JOS": [
@@ -37429,6 +37427,7 @@
             "d' r U l2 U' r' U l2 U' d",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -37448,7 +37447,6 @@
         [
             "U D' r2 U' r' d' r U r' d r' D U'",
             [
-                "Anto Kam (甘浩東)",
                 "Jonghyun Kim (김종현)"
             ],
             "U D' r:[r U' r',d']"
@@ -37668,6 +37666,7 @@
             "Uw' l U' l u l' U l u' l2 Uw",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Kai Yamamoto (山本快)",
                 "Ryan Eckersley",
@@ -37693,7 +37692,6 @@
         [
             "U' 4Rw' U r U' l2 U r' U' l2 4Rw U",
             [
-                "Anto Kam (甘浩東)",
                 "Daniel Wallin",
                 "Ethan Pan"
             ],
@@ -37886,6 +37884,7 @@
             "U r' d2 r U' r' d2 r",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Cale Schoon",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
@@ -37910,7 +37909,6 @@
         [
             "U' Rw' l U r U' l' U r' U' Rw U",
             [
-                "Anto Kam (甘浩東)",
                 "Daniel Wallin"
             ],
             "U' Rw':[l,U r U']"
@@ -37937,6 +37935,7 @@
             "U2 Uw r Uw' l Uw r' Uw' l' U2",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -37965,7 +37964,6 @@
         [
             "R l U2 l' d l U2 l' d' R'",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)"
             ],
             "R:[l U2 l',d]"
@@ -37997,6 +37995,7 @@
             "l U2 l u l' U2 l u' l2",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Ethan Pan",
                 "Hyunseung Ko (고현승)",
@@ -38022,19 +38021,18 @@
             "3Lw:[r u' r',U2]"
         ],
         [
-            "Lw r u' r' U2 r u r' U2 Lw'",
-            [
-                "Anto Kam (甘浩東)",
-                "Dong Zhu (朱栋)"
-            ],
-            "Lw:[r u' r',U2]"
-        ],
-        [
             "U' l U' l u l' U l u' l2 U",
             [
                 "Daniel Wallin"
             ],
             "U' l:[U',l u l']"
+        ],
+        [
+            "Lw r u' r' U2 r u r' U2 Lw'",
+            [
+                "Dong Zhu (朱栋)"
+            ],
+            "Lw:[r u' r',U2]"
         ]
     ],
     "JPL": [
@@ -38181,14 +38179,6 @@
             "4Rw' U':[U' r U,l]"
         ],
         [
-            "D2 U' r2 U' l U r2 U' l' U2 D2",
-            [
-                "Anto Kam (甘浩東)",
-                "Hyunseung Ko (고현승)"
-            ],
-            "D2 U':[r2,U' l U]"
-        ],
-        [
             "4Lw U2 r U l U' r' U l' U 4Lw'",
             [
                 "Kevin Matthews"
@@ -38201,6 +38191,13 @@
                 "Leonardo Ezequiel Cruz"
             ],
             "U D' r:[d2,r U' r']"
+        ],
+        [
+            "D2 U' r2 U' l U r2 U' l' U2 D2",
+            [
+                "Hyunseung Ko (고현승)"
+            ],
+            "D2 U':[r2,U' l U]"
         ]
     ],
     "JPQ": [
@@ -38785,6 +38782,13 @@
                 "Leonardo Ezequiel Cruz"
             ],
             "L u':[l' U2 l,u']"
+        ],
+        [
+            "d r' U l' U' r U l U' d'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "d:[r',U l' U']"
         ]
     ],
     "JQI": [
@@ -39534,14 +39538,14 @@
             "l' U2 D':[l,U r2 U']"
         ],
         [
-            "Lw' D' U2 l U r2 U' l' U r2 D U Lw",
+            "Lw F' U l' U' r2 U l U' r2 F Lw'",
             [
                 "Anto Kam (甘浩東)",
-                "Daniel Lin",
-                "Dong Zhu (朱栋)",
-                "Ethan Pan"
+                "Chenhao Sun (孙晨皓)",
+                "Hana Nakano",
+                "Phoebe Tucker"
             ],
-            "Lw' U2 D':[l,U r2 U']"
+            "Lw F':[U l' U',r2]"
         ],
         [
             "D Rw' U' l2 U' r U l2 U' r' U2 Rw D'",
@@ -39553,13 +39557,13 @@
             "D Rw' U':[l2,U' r U]"
         ],
         [
-            "Lw F' U l' U' r2 U l U' r2 F Lw'",
+            "Lw' D' U2 l U r2 U' l' U r2 D U Lw",
             [
-                "Chenhao Sun (孙晨皓)",
-                "Hana Nakano",
-                "Phoebe Tucker"
+                "Daniel Lin",
+                "Dong Zhu (朱栋)",
+                "Ethan Pan"
             ],
-            "Lw F':[U l' U',r2]"
+            "Lw' U2 D':[l,U r2 U']"
         ],
         [
             "U' Lw U2 l' U' r2 U l U' r2 U' Lw' U",
@@ -39815,6 +39819,7 @@
             "U r2 U' r u' r' U r u r U'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Ethan Pan",
@@ -39845,13 +39850,6 @@
                 "Dong Zhu (朱栋)"
             ],
             "x z':[u2,r U r']"
-        ],
-        [
-            "D2 l2 U2 l u l' U2 l u' l D2",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "D2 l':[l' U2 l,u]"
         ]
     ],
     "JRL": [
@@ -39978,6 +39976,20 @@
                 "Simon Praschl"
             ],
             "[U l2 U',r2]"
+        ],
+        [
+            "u2 U l2 U' r2 U l2 U' r2 u2",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "u2:[U l2 U',r2]"
+        ],
+        [
+            "d2 U l2 U' r2 U l2 U' r2 d2",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "d2:[U l2 U',r2]"
         ]
     ],
     "JRP": [
@@ -40078,6 +40090,7 @@
             "d2 U l' U' r2 U l U' r2 d2",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Kai Yamamoto (山本快)",
@@ -40093,7 +40106,6 @@
         [
             "D l2 U l d2 l' U' l d2 l D'",
             [
-                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Dong Zhu (朱栋)",
                 "Ethan Pan"
@@ -40186,6 +40198,7 @@
             "d' U l' U' r2 U l U' r2 d",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -40214,7 +40227,6 @@
         [
             "D l2 U l d' l' U' l d l D'",
             [
-                "Anto Kam (甘浩東)",
                 "Leonardo Ezequiel Cruz"
             ],
             "D l':[l' U l,d']"
@@ -40428,6 +40440,7 @@
             "Dw' U l U' r U l' U' r' Dw",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -40446,15 +40459,6 @@
             "Dw':[U l U',r]"
         ],
         [
-            "R' u' l U l' u l U' l' R",
-            [
-                "Anto Kam (甘浩東)",
-                "Chenhao Sun (孙晨皓)",
-                "Leonardo Ezequiel Cruz"
-            ],
-            "R':[u',l U l']"
-        ],
-        [
             "3Lw U' r' d' r U r' d 4Lw'",
             [
                 "Daniel Lin",
@@ -40462,6 +40466,14 @@
                 "Kevin Matthews"
             ],
             "4Lw:[r U' r',d']"
+        ],
+        [
+            "R' u' l U l' u l U' l' R",
+            [
+                "Chenhao Sun (孙晨皓)",
+                "Leonardo Ezequiel Cruz"
+            ],
+            "R':[u',l U l']"
         ]
     ],
     "JSG": [
@@ -40469,7 +40481,6 @@
             "U r' d' r U' r' d r",
             [
                 "Andrew Tan Jing Bang",
-                "Anto Kam (甘浩東)",
                 "Cale Schoon",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
@@ -40492,6 +40503,13 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "[U,r' d' r]"
+        ],
+        [
+            "u l U r' d' r U' r' d r l' u'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "u l:[U,r' d' r]"
         ]
     ],
     "JSH": [
@@ -40650,6 +40668,7 @@
             "Lw' U' r' d' r U r' d r Lw",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
                 "Ethan Pan",
@@ -40690,6 +40709,7 @@
             "d' U l2 U' r U l2 U' r' d",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -40709,7 +40729,6 @@
         [
             "U D' r d' r U' r' d r U r2 D U'",
             [
-                "Anto Kam (甘浩東)",
                 "Jonghyun Kim (김종현)"
             ],
             "U D' r:[d',r U' r']"
@@ -40901,13 +40920,6 @@
             "R U2:[d,r' U r]"
         ],
         [
-            "U R d r' U2 r d' r' U2 r R' U'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "U R:[d,r' U2 r]"
-        ],
-        [
             "r' U2 r U' r' d' r U r' d U2 r",
             [
                 "Andrew Tan Jing Bang"
@@ -40987,24 +40999,24 @@
             "U' d:[r2,U' l U]"
         ],
         [
-            "U D r d' r U' r' d r U r2 D' U'",
+            "4Uw' r2 U' l U r2 U' l' U 4Uw",
             [
                 "Anto Kam (甘浩東)",
+                "Kevin Matthews",
+                "Simon Praschl",
+                "Tobias Peter"
+            ],
+            "4Uw':[r2,U' l U]"
+        ],
+        [
+            "U D r d' r U' r' d r U r2 D' U'",
+            [
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)"
             ],
             "U D r:[d',r U' r']"
-        ],
-        [
-            "4Uw' r2 U' l U r2 U' l' U 4Uw",
-            [
-                "Kevin Matthews",
-                "Simon Praschl",
-                "Tobias Peter"
-            ],
-            "4Uw':[r2,U' l U]"
         ],
         [
             "y D' l2 U' r U l2 U' r' U D y'",
@@ -41185,11 +41197,11 @@
             "Rw' Uw:[r,U l U']"
         ],
         [
-            "U' Rw' Uw' r U r' u r U' r' U Rw U",
+            "E' l2 d' l' U l d l' U' l' E",
             [
                 "Anto Kam (甘浩東)"
             ],
-            "U' Rw' U':[u',r U r']"
+            "E' l:[l d' l',U]"
         ],
         [
             "L' U' Uw' l' Uw r' Uw' l Uw r U L",
@@ -41492,6 +41504,7 @@
             "U2 u l' U r' U' l U r u' U",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -41507,14 +41520,6 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "U2 u:[l',U r' U']"
-        ],
-        [
-            "U Rw' U2 r d r' U2 r d' R U'",
-            [
-                "Anto Kam (甘浩東)",
-                "Hyunseung Ko (고현승)"
-            ],
-            "U R':[r' U2 r,d]"
         ],
         [
             "R' d2 l' U l d l' U' l d R",
@@ -41536,6 +41541,13 @@
                 "Kevin Matthews"
             ],
             "U' z':[u,r' U' r]"
+        ],
+        [
+            "U Rw' U2 r d r' U2 r d' R U'",
+            [
+                "Hyunseung Ko (고현승)"
+            ],
+            "U R':[r' U2 r,d]"
         ]
     ],
     "JTL": [
@@ -41601,6 +41613,7 @@
             "S d r' U2 r d' r' U2 r S'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Kai Yamamoto (山本快)",
@@ -41621,14 +41634,6 @@
                 "Leonardo Ezequiel Cruz"
             ],
             "L d:[d,l' U l]"
-        ],
-        [
-            "Rw' U' d r U2 r' d' r U2 r' U Rw",
-            [
-                "Anto Kam (甘浩東)",
-                "Ethan Pan"
-            ],
-            "Rw' U':[d,r U2 r']"
         ],
         [
             "Lw' Rw' Uw r U l U' r' U l' U' Uw' Rw Lw",
@@ -41657,6 +41662,13 @@
                 "Daniel Lin"
             ],
             "U' z d':[r U' r',d']"
+        ],
+        [
+            "Rw' U' d r U2 r' d' r U2 r' U Rw",
+            [
+                "Ethan Pan"
+            ],
+            "Rw' U':[d,r U2 r']"
         ]
     ],
     "JTN": [
@@ -41811,6 +41823,7 @@
             "d2 r2 U l' U' r2 U l U' d2",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Kai Yamamoto (山本快)",
@@ -41826,7 +41839,6 @@
         [
             "D l' d2 l' U l d2 l' U' l2 D'",
             [
-                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Dong Zhu (朱栋)",
                 "Ethan Pan"
@@ -41907,13 +41919,6 @@
                 "Jonghyun Kim (김종현)"
             ],
             "y R':[d',r U' r']"
-        ],
-        [
-            "U R r' U2 r d r' U2 r d' R' U'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "U R:[r' U2 r,d]"
         ],
         [
             "r' U2 d' r U' r' d r U r' U2 r",
@@ -42057,6 +42062,7 @@
             "d2 l' U l d l' U' l d",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Ethan Pan",
                 "Hyunseung Ko (고현승)",
@@ -42094,7 +42100,6 @@
         [
             "Rw' D' l2 U' r U l2 U' r' U D Rw",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -42125,6 +42130,13 @@
                 "Ryan Eckersley"
             ],
             "D' r':[l2,U' r U]"
+        ],
+        [
+            "D' Rw' l2 U' r U l2 U' r' U Rw D",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "D' Rw':[l2,U' r U]"
         ],
         [
             "D' r l2 U' r' U l2 U' r U r' D",
@@ -42200,6 +42212,7 @@
         [
             "Uw' r U' l2 U r' U' l2 U Uw",
             [
+                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -42219,9 +42232,20 @@
     ],
     "JWD": [
         [
-            "Rw' D' U' l2 U' r U l2 U' r' U2 D Rw",
+            "Rw' F' l2 U r U' l2 U r' U' F Rw",
             [
                 "Anto Kam (甘浩東)",
+                "Chenhao Sun (孙晨皓)",
+                "Graham Siggins",
+                "Hana Nakano",
+                "Phoebe Tucker",
+                "Sebastiano Tronto"
+            ],
+            "Rw' F':[l2,U r U']"
+        ],
+        [
+            "Rw' U' D' l2 U' r U l2 U' r' D U2 Rw",
+            [
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
                 "Ethan Pan",
@@ -42230,17 +42254,6 @@
                 "Tobias Peter"
             ],
             "Rw' U' D':[l2,U' r U]"
-        ],
-        [
-            "Rw' F' l2 U r U' l2 U r' U' F Rw",
-            [
-                "Chenhao Sun (孙晨皓)",
-                "Graham Siggins",
-                "Hana Nakano",
-                "Phoebe Tucker",
-                "Sebastiano Tronto"
-            ],
-            "Rw' F':[l2,U r U']"
         ],
         [
             "r U' D' l2 U' r' U l2 U' r U2 D r'",
@@ -42990,16 +43003,16 @@
     ],
     "JWZ": [
         [
-            "D' l2 U l d' l' U' l d l D",
+            "4Uw' r' U' l2 U r U' l2 U 4Uw",
             [
                 "Anto Kam (甘浩東)",
-                "Chenhao Sun (孙晨皓)",
-                "Ethan Pan",
-                "Hyunseung Ko (고현승)",
-                "Jonghyun Kim (김종현)",
-                "Leonardo Ezequiel Cruz"
+                "Daniel Lin",
+                "Dong Zhu (朱栋)",
+                "Ryan Eckersley",
+                "Simon Praschl",
+                "Tobias Peter"
             ],
-            "D' l':[l' U l,d']"
+            "4Uw':[r',U' l2 U]"
         ],
         [
             "U' d r' U' l2 U r U' l2 U2 d'",
@@ -43013,15 +43026,15 @@
             "U' d:[r',U' l2 U]"
         ],
         [
-            "4Uw' r' U' l2 U r U' l2 U 4Uw",
+            "D' l2 U l d' l' U' l d l D",
             [
-                "Daniel Lin",
-                "Dong Zhu (朱栋)",
-                "Ryan Eckersley",
-                "Simon Praschl",
-                "Tobias Peter"
+                "Chenhao Sun (孙晨皓)",
+                "Ethan Pan",
+                "Hyunseung Ko (고현승)",
+                "Jonghyun Kim (김종현)",
+                "Leonardo Ezequiel Cruz"
             ],
-            "4Uw':[r',U' l2 U]"
+            "D' l':[l' U l,d']"
         ],
         [
             "Rw u' r D2 r' u r D2 r' Rw'",
@@ -43056,7 +43069,6 @@
         [
             "Lw D U l' U' r2 U l U' r2 D' Lw'",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -43086,6 +43098,13 @@
                 "Ryan Eckersley"
             ],
             "D l:[U l' U',r2]"
+        ],
+        [
+            "D Lw U l' U' r2 U l U' r2 Lw' D'",
+            [
+                "Anto Kam (甘浩東)"
+            ],
+            "D Lw:[U l' U',r2]"
         ],
         [
             "D l' U l U' r2 U l' U' r2 l D'",
@@ -43376,6 +43395,7 @@
             "Uw2 l' Uw r2 Uw' l Uw r2 Uw",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Daniel Lin",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -43393,7 +43413,6 @@
         [
             "D2 r' U l2 U' r U l2 U' D2",
             [
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Dong Zhu (朱栋)",
                 "Hyunseung Ko (고현승)",
@@ -43728,24 +43747,24 @@
             "U2 d:[l,U r2 U']"
         ],
         [
-            "U D r2 U' r' d' r U r' d r' D' U'",
+            "4Uw' U' l U r2 U' l' U r2 4Uw",
             [
                 "Anto Kam (甘浩東)",
+                "Kevin Matthews",
+                "Simon Praschl",
+                "Tobias Peter"
+            ],
+            "4Uw':[U' l U,r2]"
+        ],
+        [
+            "U D r2 U' r' d' r U r' d r' D' U'",
+            [
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)"
             ],
             "U D r:[r U' r',d']"
-        ],
-        [
-            "4Uw' U' l U r2 U' l' U r2 4Uw",
-            [
-                "Kevin Matthews",
-                "Simon Praschl",
-                "Tobias Peter"
-            ],
-            "4Uw':[U' l U,r2]"
         ],
         [
             "y D' U' r U l2 U' r' U l2 D y'",
@@ -43921,6 +43940,7 @@
         [
             "Lw' U l U' r U l' U' r' Lw",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Ethan Pan",
@@ -44080,7 +44100,6 @@
             "Lw Uw l Uw' r Uw l' Uw' r' Lw'",
             [
                 "Andrew Tan Jing Bang",
-                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Ethan Pan",
@@ -44093,6 +44112,16 @@
             "Lw:[Uw l Uw',r]"
         ],
         [
+            "U r U' r u r' U r u' r2 U'",
+            [
+                "Anto Kam (甘浩東)",
+                "Hyunseung Ko (고현승)",
+                "Jonghyun Kim (김종현)",
+                "Ryan Eckersley"
+            ],
+            "U r:[U',r u r']"
+        ],
+        [
             "Rw Uw r' U' r u' r' U r U' Rw'",
             [
                 "Daniel Wallin",
@@ -44100,15 +44129,6 @@
                 "Simon Praschl"
             ],
             "Rw U:[u,r' U' r]"
-        ],
-        [
-            "U r U' r u r' U r u' r2 U'",
-            [
-                "Hyunseung Ko (고현승)",
-                "Jonghyun Kim (김종현)",
-                "Ryan Eckersley"
-            ],
-            "U r:[U',r u r']"
         ],
         [
             "z d' l' U2 l d l' U2 l z'",
@@ -44234,6 +44254,7 @@
         [
             "F r' U l' U' r U l U' F'",
             [
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Dong Zhu (朱栋)",
@@ -44280,6 +44301,7 @@
             "u' U l U' r U l' U' r' u",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Wallin",
                 "Ethan Pan",
@@ -44311,13 +44333,6 @@
                 "Chenhao Sun (孙晨皓)"
             ],
             "R y:[d,r U' r']"
-        ],
-        [
-            "U Rw U' r' d' r U r' d R' U'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "U R:[r U' r',d']"
         ]
     ],
     "JYK": [
@@ -44731,6 +44746,7 @@
             "S' r Uw l Uw' r' Uw l' Uw' S",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Kai Yamamoto (山本快)",
                 "Ryan Eckersley",
                 "Simon Praschl",
@@ -44741,17 +44757,6 @@
             "S':[r,Uw l Uw']"
         ],
         [
-            "U R' r U' r' d' r U r' d R U'",
-            [
-                "Anto Kam (甘浩東)",
-                "Daniel Lin",
-                "Dong Zhu (朱栋)",
-                "Ethan Pan",
-                "Hyunseung Ko (고현승)"
-            ],
-            "U R':[r U' r',d']"
-        ],
-        [
             "F l' U l d' l' U' l d F'",
             [
                 "Chenhao Sun (孙晨皓)",
@@ -44760,6 +44765,16 @@
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
             "F:[l' U l,d']"
+        ],
+        [
+            "U R' r U' r' d' r U r' d R U'",
+            [
+                "Daniel Lin",
+                "Dong Zhu (朱栋)",
+                "Ethan Pan",
+                "Hyunseung Ko (고현승)"
+            ],
+            "U R':[r U' r',d']"
         ],
         [
             "R' U r U' r' d' r U r' d U' R",
@@ -44982,6 +44997,7 @@
             "E' r' U l' U' r U l 4Uw'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Ethan Pan",
                 "Kai Yamamoto (山本快)",
                 "Ryan Eckersley",
@@ -45012,13 +45028,6 @@
                 "Chenhao Sun (孙晨皓)"
             ],
             "R u:[l' U2 l,u2]"
-        ],
-        [
-            "4Uw' U' l' U r' U' l U r 4Uw",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "4Uw':[U' l' U,r']"
         ],
         [
             "y' U' l' U r' U' l U r y",
@@ -45170,6 +45179,7 @@
             "U r2 d r' U2 r d' r' U2 r' U'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
@@ -45183,7 +45193,6 @@
         [
             "Rw U' r' U2 r u' r' U2 r Uw Rw'",
             [
-                "Anto Kam (甘浩東)",
                 "Daniel Wallin",
                 "Ethan Pan",
                 "Simon Praschl",
@@ -45443,6 +45452,7 @@
             "d' r2 U l' U' r2 U l U' d",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -45471,7 +45481,6 @@
         [
             "D l' d' l' U l d l' U' l2 D'",
             [
-                "Anto Kam (甘浩東)",
                 "Leonardo Ezequiel Cruz"
             ],
             "D l':[d',l' U l]"
@@ -45491,6 +45500,7 @@
             "d' l' U l d' l' U' l d2",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Ethan Pan",
                 "Hyunseung Ko (고현승)",
@@ -45526,16 +45536,16 @@
     ],
     "JZW": [
         [
-            "D' l' d' l' U l d l' U' l2 D",
+            "4Uw' U' l2 U r' U' l2 U r 4Uw",
             [
                 "Anto Kam (甘浩東)",
-                "Chenhao Sun (孙晨皓)",
-                "Ethan Pan",
-                "Hyunseung Ko (고현승)",
-                "Jonghyun Kim (김종현)",
-                "Leonardo Ezequiel Cruz"
+                "Daniel Lin",
+                "Dong Zhu (朱栋)",
+                "Ryan Eckersley",
+                "Simon Praschl",
+                "Tobias Peter"
             ],
-            "D' l':[d',l' U l]"
+            "4Uw':[U' l2 U,r']"
         ],
         [
             "U2 d l2 U r' U' l2 U r d' U",
@@ -45549,15 +45559,15 @@
             "U2 d:[l2,U r' U']"
         ],
         [
-            "4Uw' U' l2 U r' U' l2 U r 4Uw",
+            "D' l' d' l' U l d l' U' l2 D",
             [
-                "Daniel Lin",
-                "Dong Zhu (朱栋)",
-                "Ryan Eckersley",
-                "Simon Praschl",
-                "Tobias Peter"
+                "Chenhao Sun (孙晨皓)",
+                "Ethan Pan",
+                "Hyunseung Ko (고현승)",
+                "Jonghyun Kim (김종현)",
+                "Leonardo Ezequiel Cruz"
             ],
-            "4Uw':[U' l2 U,r']"
+            "D' l':[d',l' U l]"
         ],
         [
             "Rw r D2 r' u' r D2 r' u Rw'",
@@ -45657,6 +45667,7 @@
             "S' Uw l Uw' r Uw l' Uw' r' S",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Kai Yamamoto (山本快)",
                 "Ryan Eckersley",
                 "Simon Praschl",
@@ -45667,17 +45678,6 @@
             "S':[Uw l Uw',r]"
         ],
         [
-            "U R' d' r U' r' d r U r' R U'",
-            [
-                "Anto Kam (甘浩東)",
-                "Daniel Lin",
-                "Dong Zhu (朱栋)",
-                "Ethan Pan",
-                "Hyunseung Ko (고현승)"
-            ],
-            "U R':[d',r U' r']"
-        ],
-        [
             "F d' l' U l d l' U' l F'",
             [
                 "Chenhao Sun (孙晨皓)",
@@ -45686,6 +45686,16 @@
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
             "F:[d',l' U l]"
+        ],
+        [
+            "U R' d' r U' r' d r U r' R U'",
+            [
+                "Daniel Lin",
+                "Dong Zhu (朱栋)",
+                "Ethan Pan",
+                "Hyunseung Ko (고현승)"
+            ],
+            "U R':[d',r U' r']"
         ],
         [
             "R' U d' r U' r' d r U r' U' R",
@@ -50124,13 +50134,6 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "U' x':[U' l' U,r2]"
-        ],
-        [
-            "U' 4Rw' U' l' U r2 U' l U r2 4Rw U",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "U' 4Rw':[U' l' U,r2]"
         ]
     ],
     "LGW": [
@@ -50942,13 +50945,6 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "U' x':[r2,U' l' U]"
-        ],
-        [
-            "U' 4Rw' r2 U' l' U r2 U' l U 4Rw U",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "U' 4Rw':[r2,U' l' U]"
         ]
     ],
     "LWA": [
@@ -51008,15 +51004,6 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "[U' l2 U,r]"
-        ]
-    ],
-    "LWX": [
-        [
-            "U' 4Rw r U' l' U r' U' l U 4Rw' U",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "U' 4Rw:[r,U' l' U]"
         ]
     ],
     "LXA": [
@@ -51092,15 +51079,6 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "D':[U' l2 U,r]"
-        ]
-    ],
-    "LXW": [
-        [
-            "U' 4Rw U' l' U r U' l U r' 4Rw' U",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "U' 4Rw:[U' l' U,r]"
         ]
     ],
     "LYC": [

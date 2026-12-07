@@ -8066,11 +8066,11 @@
             "U2 x U:[m,U2]"
         ],
         [
-            "U2 4Fw U2 m' U2 m 4Fw' U2",
+            "U2 4Fw' m' U2 m U2 4Fw U2",
             [
                 "Phoebe Tucker"
             ],
-            "U2 4Fw:[U2,m']"
+            "U2 4Fw':[m',U2]"
         ],
         [
             "U2 F' m' U2 m U2 F U2",
@@ -8182,7 +8182,6 @@
                 "Hana Nakano",
                 "Hyunseung Ko (고현승)",
                 "Kai Yamamoto (山本快)",
-                "Phoebe Tucker",
                 "Ziyi Xu (徐梓翼)"
             ],
             "[e,R' U' R]"
@@ -8191,7 +8190,8 @@
             "z' m' U' L' U m U' L U z",
             [
                 "Graham Siggins",
-                "Jonghyun Kim (김종현)"
+                "Jonghyun Kim (김종현)",
+                "Phoebe Tucker"
             ],
             "z':[m',U' L' U]"
         ]
@@ -9294,11 +9294,11 @@
             "U2 x U':[m,U2]"
         ],
         [
-            "U2 4Fw m' U2 m U2 4Fw' U2",
+            "U2 4Fw' U2 m' U2 m 4Fw U2",
             [
                 "Phoebe Tucker"
             ],
-            "U2 4Fw:[m',U2]"
+            "U2 4Fw':[U2,m']"
         ]
     ],
     "ATW": [
@@ -11043,7 +11043,6 @@
                 "Hana Nakano",
                 "Hyunseung Ko (고현승)",
                 "Kai Yamamoto (山本快)",
-                "Phoebe Tucker",
                 "Ziyi Xu (徐梓翼)"
             ],
             "[R' U' R,e]"
@@ -11052,7 +11051,8 @@
             "z' U' L' U m' U' L U m z",
             [
                 "Graham Siggins",
-                "Jonghyun Kim (김종현)"
+                "Jonghyun Kim (김종현)",
+                "Phoebe Tucker"
             ],
             "z':[U' L' U,m']"
         ]
