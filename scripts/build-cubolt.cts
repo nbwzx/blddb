@@ -106,10 +106,12 @@ async function runBuild() {
   await fs.rename(tempMarker, marker);
 }
 
-let inflight = null;
-function buildCuboltWorkers() {
-  inflight ??= runBuild().finally(() => {
+let inflight: Promise<void> | null = null;
+function buildCuboltWorkers(): Promise<void> {
+  // Run once per process; Next loads the config more than once. Retry on failure.
+  inflight ??= runBuild().catch((error: unknown) => {
     inflight = null;
+    throw error;
   });
   return inflight;
 }
