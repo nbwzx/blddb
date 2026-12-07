@@ -3290,6 +3290,7 @@
         [
             "U' 4Lw' R' u' R U R' u R U' 4Lw U",
             [
+                "Anto Kam (甘浩東)",
                 "Howie Craig",
                 "Michael Tripodi",
                 "Simon Praschl"
@@ -3333,13 +3334,6 @@
                 "Sebastiano Tronto"
             ],
             "D:[r,F' L F]"
-        ],
-        [
-            "f' 4Rw U' L u L' U L u' L' 4Rw' f",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "f' 4Rw:[U',L u L']"
         ],
         [
             "f' L F' L f L' F L f' L2 f",
@@ -3477,6 +3471,7 @@
             "Lw U R' u' R U2 R' u R U Lw'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -3525,13 +3520,6 @@
                 "Xin Shi (石欣)"
             ],
             "D:[L2,D r' D']"
-        ],
-        [
-            "S D' U' R' u R U R' u' R D S'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "S D':[U',R' u R]"
         ],
         [
             "3Lw U R' u' R U2 R' u R U 3Lw'",
@@ -6127,19 +6115,18 @@
             "U' x':[R U R',u']"
         ],
         [
-            "4Rw' F' R U R' u' R U' R' u F 4Rw",
-            [
-                "Gavriel Johann Arcilla",
-                "Phoebe Tucker"
-            ],
-            "4Rw' F':[R U R',u']"
-        ],
-        [
             "x' U2 l' D2 l U2 l' D2 l x",
             [
                 "Oliver Fritz"
             ],
             "x':[U2,l' D2 l]"
+        ],
+        [
+            "4Rw' F' R U R' u' R U' R' u F 4Rw",
+            [
+                "Gavriel Johann Arcilla"
+            ],
+            "4Rw' F':[R U R',u']"
         ]
     ],
     "AFO": [
@@ -10836,6 +10823,7 @@
         [
             "U' 4Lw' U R' u' R U' R' u R 4Lw U",
             [
+                "Anto Kam (甘浩東)",
                 "Howie Craig",
                 "Michael Tripodi",
                 "Simon Praschl"
@@ -10879,13 +10867,6 @@
                 "Sebastiano Tronto"
             ],
             "D:[F' L F,r]"
-        ],
-        [
-            "f' 4Rw L u L' U' L u' L' U 4Rw' f",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "f' 4Rw:[L u L',U']"
         ],
         [
             "f' L2 f L' F' L f' L' F L' f",
@@ -13495,6 +13476,7 @@
             "Lw U' R' u' R U2 R' u R U' Lw'",
             [
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Chenhao Sun (孙晨皓)",
                 "Daniel Lin",
                 "Daniel Wallin",
@@ -13543,13 +13525,6 @@
                 "Xin Shi (石欣)"
             ],
             "D:[D r' D',L2]"
-        ],
-        [
-            "S D' R' u R U' R' u' R U D S'",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "S D':[R' u R,U']"
         ],
         [
             "3Lw U' R' u' R U2 R' u R U' 3Lw'",
@@ -13689,19 +13664,18 @@
             "U' x':[u',R U R']"
         ],
         [
-            "4Rw' F' u' R U R' u R U' R' F 4Rw",
-            [
-                "Gavriel Johann Arcilla",
-                "Phoebe Tucker"
-            ],
-            "4Rw' F':[u',R U R']"
-        ],
-        [
             "x' l' D2 l U2 l' D2 l U2 x",
             [
                 "Oliver Fritz"
             ],
             "x':[l' D2 l,U2]"
+        ],
+        [
+            "4Rw' F' u' R U R' u R U' R' F 4Rw",
+            [
+                "Gavriel Johann Arcilla"
+            ],
+            "4Rw' F':[u',R U R']"
         ]
     ],
     "ANI": [
@@ -31762,6 +31736,23 @@
     ],
     "GAI": [
         [
+            "Lw U r' D2 r U' r' D2 r Lw'",
+            [
+                "Adrian Dębski",
+                "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
+                "Ethan Pan",
+                "Gavriel Johann Arcilla",
+                "Hyunseung Ko (고현승)",
+                "Kai Yamamoto (山本快)",
+                "Leonardo Ezequiel Cruz",
+                "Michael Tripodi",
+                "Sebastiano Tronto",
+                "Simon Praschl"
+            ],
+            "Lw:[U,r' D2 r]"
+        ],
+        [
             "3Lw U r' D2 r U' r' D2 4Lw'",
             [
                 "Chenhao Sun (孙晨皓)",
@@ -31779,22 +31770,6 @@
             "4Lw:[r U r',D2]"
         ],
         [
-            "Lw U r' D2 r U' r' D2 r Lw'",
-            [
-                "Adrian Dębski",
-                "Andrew Tan Jing Bang",
-                "Ethan Pan",
-                "Gavriel Johann Arcilla",
-                "Hyunseung Ko (고현승)",
-                "Kai Yamamoto (山本快)",
-                "Leonardo Ezequiel Cruz",
-                "Michael Tripodi",
-                "Sebastiano Tronto",
-                "Simon Praschl"
-            ],
-            "Lw:[U,r' D2 r]"
-        ],
-        [
             "4Lw D R' u' R D2 R' u R D 4Lw'",
             [
                 "Ryan Eckersley"
@@ -31807,13 +31782,6 @@
                 "Xin Shi (石欣)"
             ],
             "U' R:[l2,U R' U']"
-        ],
-        [
-            "D2 R' U' R U r2 U' R' U R r2 D2",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "D2 R':[U' R U,r2]"
         ],
         [
             "L F' L' b L F2 L' b' L F' L'",
@@ -33269,6 +33237,7 @@
             [
                 "Adrian Dębski",
                 "Andrew Tan Jing Bang",
+                "Anto Kam (甘浩東)",
                 "Gavriel Johann Arcilla",
                 "Hyunseung Ko (고현승)",
                 "Leonardo Ezequiel Cruz",
@@ -33290,13 +33259,6 @@
                 "Xin Shi (石欣)"
             ],
             "U' R:[U R' U',l2]"
-        ],
-        [
-            "D2 r2 R' U' R U r2 U' R' U R D2",
-            [
-                "Anto Kam (甘浩東)"
-            ],
-            "D2 R':[r2,U' R U]"
         ],
         [
             "L F L' b L F2 L' b' L F L'",
