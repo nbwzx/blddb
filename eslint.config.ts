@@ -265,6 +265,7 @@ const eslintConfig = defineConfig([
       ],
 
       "no-use-before-define": 0,
+      "no-useless-assignment": 0, // new in eslint 10 recommended; flags pre-existing dead inits in cube utils
       "no-useless-backreference": 2,
       "no-useless-call": 2,
       "no-useless-catch": 2,
