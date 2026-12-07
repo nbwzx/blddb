@@ -3,7 +3,6 @@ import requests
 import sys
 import time
 
-from bs4 import BeautifulSoup
 from loguru import logger
 
 HEADERS = {
@@ -13,18 +12,43 @@ HEADERS = {
     )
 }
 
+# WCA v0 person API: personal_records[eventId].single.best (centiseconds).
+PERSON_URL = "https://www.worldcubeassociation.org/api/v0/persons/{wca_id}"
+# WCA event id -> output key
+BLIND_EVENTS = {"333bf": "3bld", "444bf": "4bld"}
 
-def parse_time(time_str):
-    parts = time_str.split(":")
-    total = 0
-    num_parts = len(parts)
-    if num_parts >= 1:
-        total += int(float(parts[-1]) * 100)
-    if num_parts >= 2:
-        total += int(parts[-2]) * 6000
-    if num_parts == 3:
-        total += int(parts[-3]) * 360000
-    return total
+
+def load_json(path):
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {}
+
+
+def fetch_blind_records(wca_id, retries=3):
+    """Return {"3bld": cs, "4bld": cs} from the WCA v0 person API, or None on failure."""
+    url = PERSON_URL.format(wca_id=wca_id)
+    last_note = "unknown error"
+    for _ in range(retries):
+        try:
+            response = requests.get(url, headers=HEADERS, timeout=15)
+            if response.status_code != 200:
+                last_note = f"HTTP {response.status_code}"
+                time.sleep(5)
+                continue
+            records = {}
+            personal_records = response.json().get("personal_records") or {}
+            for event_id, key in BLIND_EVENTS.items():
+                single = (personal_records.get(event_id) or {}).get("single") or {}
+                if single.get("best") is not None:
+                    records[key] = single["best"]
+            return records
+        except Exception as e:
+            last_note = str(e)
+            time.sleep(5)
+    logger.warning(f"Person fetch failed for {wca_id}; {last_note}; keeping previous")
+    return None
 
 
 def main():
@@ -33,8 +57,8 @@ def main():
     with open("assets/json/sourceToUrl.json", "r", encoding="utf8") as file:
         algs_json = json.load(file)
 
-    results = {}
-    results_444 = {}
+    results = load_json("scripts/sourceToResult.json")
+    results_444 = load_json("scripts/bigbldSourceToResult.json")
 
     for name in algs_json:
         search_url = f"https://www.worldcubeassociation.org/api/v0/search?q={name}"
@@ -59,30 +83,14 @@ def main():
                 continue
 
             wca_id_text = search_result.get("wca_id")
-            person_url = f"https://www.worldcubeassociation.org/persons/{wca_id_text}"
-
-            while True:
-                try:
-                    response = requests.get(person_url, timeout=10, headers=HEADERS)
-
-                    if response.status_code == 200:
-                        soup = BeautifulSoup(response.text, "html.parser")
-                        links = soup.find_all("a")
-                        for link in links:
-                            if link.get("href") == "/results/rankings/333bf/single":
-                                results[name] = parse_time(link.text.strip())
-                            if link.get("href") == "/results/rankings/444bf/single":
-                                results_444[name] = parse_time(link.text.strip())
-                        break
-                    else:
-                        logger.warning(
-                            f"Request to {person_url} failed with status code: {response.status_code}"
-                        )
-                    time.sleep(10)
-                except Exception as e:
-                    logger.warning(e.__class__.__name__ +
-                                   " when opening " + person_url)
-                    time.sleep(10)
+            records = fetch_blind_records(wca_id_text)
+            if records is None:
+                logger.warning(f"Keeping previous result for {name}")
+            else:
+                if "3bld" in records:
+                    results[name] = records["3bld"]
+                if "4bld" in records:
+                    results_444[name] = records["4bld"]
 
         logger.info(
             f"{name}: 333bf: {results.get(name)}, 444bf: {results_444.get(name)}"
