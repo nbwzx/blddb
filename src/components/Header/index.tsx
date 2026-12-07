@@ -200,7 +200,12 @@ const Header = () => {
                                         setNavbarOpen(false);
                                       }}
                                       key={submenuIndex}
-                                      className="text-dark hover:text-primary dark:hover:text-primary block min-w-20 rounded py-1.5 pr-3 text-sm whitespace-nowrap dark:text-white"
+                                      className={`text-dark hover:text-primary dark:hover:text-primary min-w-20 rounded py-1.5 pr-3 text-sm whitespace-nowrap dark:text-white ${
+                                        // cubolt needs memory + COI unavailable on phones
+                                        submenuItem.path === "/cubolt"
+                                          ? "hidden lg:block"
+                                          : "block"
+                                      }`}
                                     >
                                       {t(submenuItem.title)}
                                     </Link>

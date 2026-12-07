@@ -582,7 +582,9 @@ const Table = ({
           type="button"
           onClick={(e) => openCubolt(cuboltAlg, e.currentTarget)}
           title={t("cubolt.solveWithCubolt")}
-          className="hover:text-primary cursor-pointer rounded-full border border-black/20 bg-white/70 px-2 py-0.5 text-xs font-medium text-black shadow-sm duration-200 ease-in-out hover:bg-white dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30"
+          // Phones/tablets (<lg) lack the memory + cross-origin isolation cubolt needs;
+          // keep the entry hidden there, matching the app's lg mobile/desktop boundary.
+          className="hover:text-primary hidden cursor-pointer rounded-full border border-black/20 bg-white/70 px-2 py-0.5 text-xs font-medium text-black shadow-sm duration-200 ease-in-out hover:bg-white lg:inline-block dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30"
         >
           Cubolt
         </button>
