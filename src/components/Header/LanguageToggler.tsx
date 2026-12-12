@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "@/i18n/client";
 import { useSetLocale } from "@/app/localeProvider";
 import { Locales, FALLBACK_LOCALE } from "@/i18n/settings";
+import { useClickOutside } from "@/hooks/useClickOutside";
 
 const langNames: Record<Locales, string> = {
   en: "English",
@@ -34,21 +35,10 @@ const LanguageToggler: React.FC = () => {
 
   const divRef = React.useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (!divRef.current?.contains(e.target as Node)) {
-        setIsDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener("click", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, []);
+  useClickOutside(divRef, () => setIsDropdownOpen(false));
 
   return (
+
     <div ref={divRef} className="language">
       <div
         className="status_circle"

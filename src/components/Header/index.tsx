@@ -11,6 +11,7 @@ import HeaderSearch from "./HeaderSearch";
 import SyncButton from "../SyncButton";
 import { useTranslation } from "@/i18n/client";
 import { updateMetadata } from "./updateMetadata";
+import { useClickOutside } from "@/hooks/useClickOutside";
 
 const Header = () => {
   const { t } = useTranslation();
@@ -46,20 +47,7 @@ const Header = () => {
   };
 
   const divRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (!divRef.current?.contains(e.target as Node)) {
-        setNavbarOpen(false);
-      }
-    };
-
-    document.addEventListener("click", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, []);
+  useClickOutside(divRef, () => setNavbarOpen(false));
 
   const pathname = usePathname();
 
