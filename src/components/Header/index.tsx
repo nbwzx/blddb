@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useId, useState, useRef } from "react";
 import ThemeToggler from "./ThemeToggler";
 import menuData from "./menuData";
 import LanguageToggler from "./LanguageToggler";
@@ -19,12 +19,13 @@ import { useAppContext } from "@/components/context";
 const NavPendingSignal = () => {
   const { pending } = useLinkStatus();
   const { setNavPending } = useAppContext();
+  const key = useId();
   useEffect(() => {
-    setNavPending(pending);
+    setNavPending(key, pending);
     return () => {
-      setNavPending(false);
+      setNavPending(key, false);
     };
-  }, [pending, setNavPending]);
+  }, [key, pending, setNavPending]);
   return null;
 };
 

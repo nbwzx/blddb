@@ -26,8 +26,8 @@ const SearchIcon = ({ className }: { className: string }) => (
 const HeaderSearch = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { bumpSearch } = useAppContext();
-  const [, startTransition] = useTransition();
+  const { setNavPending, bumpSearch } = useAppContext();
+  const [isPending, startTransition] = useTransition();
   // The box is always shown where the header has room for it (md to lg, while the
   // menu is collapsed, and 2xl up). Elsewhere the icon opens it as a panel.
   const [open, setOpen] = useState(false);
@@ -42,6 +42,13 @@ const HeaderSearch = () => {
       panelInputRef.current?.focus();
     }
   }, [open]);
+
+  useEffect(() => {
+    setNavPending("header-search", isPending);
+    return () => {
+      setNavPending("header-search", false);
+    };
+  }, [isPending, setNavPending]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

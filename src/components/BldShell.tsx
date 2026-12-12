@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Loading from "@/components/Loading";
@@ -29,6 +29,11 @@ export default function BldShell() {
     : null;
   const bldType = pathname.slice(1);
   const active = isBldShellRoute(pathname);
+  const pathnameRef = useRef(pathname);
+
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
 
   // Warm the sibling routes so switches commit from cache, not a fetch.
   useEffect(() => {
@@ -46,8 +51,20 @@ export default function BldShell() {
   }, [active, router]);
 
   useEffect(() => {
-    setNavPending(false);
-  }, [pathname, setNavPending]);
+    const handlePopState = () => {
+      if (pathnameRef.current !== window.location.pathname) {
+        setNavPending("popstate", true);
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [setNavPending]);
+
+  useEffect(() => {
+    setNavPending("popstate", false);
+  }, [pathname, search, setNavPending]);
 
   let sheet = null;
   if (customType) {

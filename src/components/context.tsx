@@ -25,7 +25,8 @@ type AppContextType = {
     patch: Partial<AppState> | ((prevState: AppState) => Partial<AppState>),
   ) => void;
   navPending: boolean;
-  setNavPending: React.Dispatch<React.SetStateAction<boolean>>;
+  // eslint-disable-next-line no-unused-vars
+  setNavPending: (_key: string, _pending: boolean) => void;
   searchNonce: number;
   bumpSearch: () => void;
 };
@@ -50,9 +51,26 @@ interface AppProviderProps {
 
 export function AppProvider({ children }: AppProviderProps) {
   const [state, setState] = useSetState(appState);
-  const [navPending, setNavPending] = useState(false);
+  const [pendingNavs, setPendingNavs] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
   const [searchNonce, setSearchNonce] = useState(0);
   const bumpSearch = useCallback(() => setSearchNonce((n) => n + 1), []);
+  const setNavPending = useCallback((key: string, pending: boolean) => {
+    setPendingNavs((prev) => {
+      if (prev.has(key) === pending) {
+        return prev;
+      }
+      const next = new Set(prev);
+      if (pending) {
+        next.add(key);
+      } else {
+        next.delete(key);
+      }
+      return next;
+    });
+  }, []);
+  const navPending = pendingNavs.size > 0;
 
   const value = useMemo(
     () => ({
@@ -63,7 +81,7 @@ export function AppProvider({ children }: AppProviderProps) {
       searchNonce,
       bumpSearch,
     }),
-    [state, setState, navPending, searchNonce, bumpSearch],
+    [state, setState, navPending, setNavPending, searchNonce, bumpSearch],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
