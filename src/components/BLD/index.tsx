@@ -1,7 +1,15 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, {
+  useCallback,
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from "react";
 import { useTranslation } from "react-i18next";
+import { supportedLocales } from "@/i18n/settings";
 import codeConverter, { canonicalCycleKey } from "@/utils/codeConverter";
 import bigbldCodeConverter from "@/utils/bigbldCodeConverter";
 import { BIGBLD_CODE_TYPES } from "@/utils/codeTypes";
@@ -21,9 +29,8 @@ import tracer from "@/utils/tracer";
 import tracer_555 from "@/utils/tracer_555";
 import rewrite from "@/utils/rewrite";
 import { useResumeTour } from "@/hooks/useResumeTour";
-import { loadJsonData } from "@/utils/syncData";
+import { isDesktop, loadJsonData } from "@/utils/syncData";
 import { useSync } from "@/components/SyncProvider";
-import { ALG_SEARCH_EVENT } from "@/utils/algSearch";
 
 type ManmadeRecord =
   | { [key: string]: [alg: string[], source: string[]][] }
@@ -64,17 +71,52 @@ const manmadeShowsAlg = (
 const nightmareHasAlg = (data: NightmareRecord, alg: string) =>
   Object.values(data).some((algs) => algs.includes(alg));
 
-const BLD = ({ codeType }: { codeType: string }) => {
+const BLD = ({
+  codeType,
+  search = "",
+  searchNonce = 0,
+}: {
+  codeType: string;
+  search?: string;
+  searchNonce?: number;
+}) => {
   const { i18n, t } = useTranslation();
   const { syncVersion } = useSync();
-  // Bumped by a header search that lands on this already-open page, so the
-  // address is read again.
-  const [searchVersion, setSearchVersion] = useState(0);
-  useEffect(() => {
-    const handleSearch = () => setSearchVersion((v) => v + 1);
-    window.addEventListener(ALG_SEARCH_EVENT, handleSearch);
-    return () => window.removeEventListener(ALG_SEARCH_EVENT, handleSearch);
+  const searchRef = useRef(search);
+  searchRef.current = search;
+  const ownSearchRef = useRef<string | null>(null);
+  const dataReadyRef = useRef(false);
+  const applyUrlRef = useRef<typeof applyUrl | null>(null);
+  const urlDirtyRef = useRef(false);
+  const updateUrl = useCallback((value: string, commit = false) => {
+    ownSearchRef.current = new URLSearchParams(
+      value.replace(/^\?/u, ""),
+    ).toString();
+    const firstWrite = !urlDirtyRef.current;
+    urlDirtyRef.current = true;
+    if (commit || firstWrite) {
+      window.history.pushState(null, "", value);
+    } else {
+      window.history.replaceState(null, "", value);
+    }
   }, []);
+  const manmadeDataRef = useRef<ManmadeRecord>({});
+  const nightmareDataRef = useRef<NightmareRecord>({});
+  const sourceResultsRef = useRef<SourceResults>(
+    require("public/data/sourceToResult.json"),
+  );
+  useEffect(() => {
+    if (!dataReadyRef.current) {
+      return;
+    }
+    if (ownSearchRef.current === search) {
+      ownSearchRef.current = null;
+      return;
+    }
+    ownSearchRef.current = null;
+    urlDirtyRef.current = false;
+    applyUrlRef.current?.(search);
+  }, [search, searchNonce]);
   const tableRef = useRef<HTMLTableElement>(null);
   const divRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -117,14 +159,14 @@ const BLD = ({ codeType }: { codeType: string }) => {
 
   const [highlightValue, setHighlightValue] = useState("");
   const skipModeSaveRef = useRef(false);
+  // Latest mode for the data-load effect; keeps it out of the dependency list.
+  const modeValueRef = useRef(modeValue);
+  modeValueRef.current = modeValue;
 
   // Personal alg set, keyed by canonical cycle. Reloaded on code-type change.
   const [customAlgs, setCustomAlgs] = useState<CustomAlgorithms>(() =>
     loadCustomAlgorithms(codeType),
   );
-  useEffect(() => {
-    setCustomAlgs(loadCustomAlgorithms(codeType));
-  }, [codeType]);
   const personalCycleToAlg = useMemo(() => {
     const map = new Map<string, string>();
     for (const [posKey, alg] of Object.entries(customAlgs)) {
@@ -161,148 +203,87 @@ const BLD = ({ codeType }: { codeType: string }) => {
   };
 
   useEffect(() => {
+    let active = true;
+    dataReadyRef.current = false;
+    urlDirtyRef.current = false;
     const loadData = async () => {
-      const manmadeModule = is3bld
-        ? await loadJsonData<ManmadeRecord>(
-            `public/data/${codeType}Manmade.json`,
-            () =>
-              import(`public/data/${codeType}Manmade.json`) as Promise<{
-                default: ManmadeRecord;
-              }>,
-          )
-        : await loadJsonData<ManmadeRecord>(
+      const manmadePromise = is3bld
+        ? loadJsonData<ManmadeRecord>(`public/data/${codeType}Manmade.json`)
+        : loadJsonData<ManmadeRecord>(
             `public/data/bigbld/${codeType}Manmade.json`,
-            () =>
-              import(`public/data/bigbld/${codeType}Manmade.json`) as Promise<{
-                default: ManmadeRecord;
-              }>,
           );
 
-      const nightmareModule = is3bld
-        ? await loadJsonData<NightmareRecord>(
-            `public/data/${codeType}Nightmare.json`,
-            () =>
-              import(`public/data/${codeType}Nightmare.json`) as Promise<{
-                default: NightmareRecord;
-              }>,
-          )
-        : { default: {} as NightmareRecord };
+      const nightmarePromise = is3bld
+        ? loadJsonData<NightmareRecord>(`public/data/${codeType}Nightmare.json`)
+        : Promise.resolve({ default: {} as NightmareRecord });
 
-      const nightmareSelectedModule =
+      const nightmareSelectedPromise =
         is3bld && codeType !== "ltct" && codeType !== "twists"
-          ? await loadJsonData<NightmareRecord>(
+          ? loadJsonData<NightmareRecord>(
               `public/data/${codeType}NightmareSelected.json`,
-              () =>
-                import(
-                  `public/data/${codeType}NightmareSelected.json`
-                ) as Promise<{
-                  default: NightmareRecord;
-                }>,
             )
-          : { default: {} as NightmareRecord };
+          : Promise.resolve({ default: {} as NightmareRecord });
 
-      setManmade(manmadeModule.default);
-      setNightmare(nightmareModule.default);
+      // Web already has these tables bundled; only desktop needs the synced copy.
+      const sourcePromise = isDesktop()
+        ? Promise.all([
+            loadJsonData("public/data/sourceToUrl.json", () =>
+              Promise.resolve({
+                default: require("public/data/sourceToUrl.json"),
+              }),
+            ),
+            loadJsonData("public/data/sourceToResult.json", () =>
+              Promise.resolve({
+                default: require("public/data/sourceToResult.json"),
+              }),
+            ),
+            loadJsonData("public/data/algToUrl.json", () =>
+              Promise.resolve({
+                default: require("public/data/algToUrl.json"),
+              }),
+            ),
+          ])
+        : null;
+
+      const [manmadeModule, nightmareModule, nightmareSelectedModule] =
+        await Promise.all([
+          manmadePromise,
+          nightmarePromise,
+          nightmareSelectedPromise,
+        ]);
+      if (!active) {
+        return;
+      }
+      manmadeDataRef.current = manmadeModule.default;
+      nightmareDataRef.current = nightmareModule.default;
+      setManmade(manmadeDataRef.current);
+      setNightmare(nightmareDataRef.current);
       setNightmareSelected(nightmareSelectedModule.default);
 
-      let sourceResults: SourceResults = require("public/data/sourceToResult.json");
-      // In the desktop shell, refresh the reference tables from the latest remote copy.
-      try {
-        const [s2u, s2r, a2u] = await Promise.all([
-          loadJsonData("public/data/sourceToUrl.json", () =>
-            Promise.resolve({
-              default: require("public/data/sourceToUrl.json"),
-            }),
-          ),
-          loadJsonData("public/data/sourceToResult.json", () =>
-            Promise.resolve({
-              default: require("public/data/sourceToResult.json"),
-            }),
-          ),
-          loadJsonData("public/data/algToUrl.json", () =>
-            Promise.resolve({ default: require("public/data/algToUrl.json") }),
-          ),
-        ]);
-        setSourceToUrl(s2u.default);
-        setSourceToResult(s2r.default);
-        sourceResults = s2r.default as SourceResults;
-        setAlgToUrl(a2u.default);
-      } catch {
-        /* keep bundled snapshot */
-      }
+      sourceResultsRef.current =
+        require("public/data/sourceToResult.json") as SourceResults;
 
-      const params = new URLSearchParams(window.location.search);
-      const positionParam = params.get("position") || "";
-      const highlightParam = params.get("highlight") || "";
-      // A search result lands here with a highlight but no mode: open the sheet
-      // that holds the alg, falling back to the preference when both or neither do.
-      let modeParam = params.get("mode") || modeValue;
-      let jumped = false;
-      let hiddenByFilter = false;
-      let notListed = false;
-      if (!params.get("mode") && highlightParam && is3bld) {
-        const settings = loadSettings();
-        // The table matches the highlight against mirrored algs, so look up the unmirrored one.
-        const storedAlg = settings.mirrorLR
-          ? rewrite.mirrorAxis(highlightParam, "M")
-          : highlightParam;
-        const inManmade = manmadeShowsAlg(
-          manmadeModule.default,
-          storedAlg,
-          sourceResults,
-          settings.show3BldAlgsUnderSecs,
-        );
-        const inNightmare = nightmareHasAlg(nightmareModule.default, storedAlg);
-        if (inManmade !== inNightmare) {
-          modeParam = inManmade ? "manmade" : "nightmare";
-          jumped = true;
-        } else if (
-          !inNightmare &&
-          manmadeHasAlg(manmadeModule.default, storedAlg)
-        ) {
-          // Only the user's time filter hides it: open manmade and say why it is missing.
-          modeParam = "manmade";
-          jumped = true;
-          hiddenByFilter = true;
-        } else if (!inNightmare && !inManmade) {
-          // A valid cycle that neither sheet lists: show its case and say so.
-          notListed = true;
+      if (sourcePromise) {
+        try {
+          const [s2u, s2r, a2u] = await sourcePromise;
+          if (!active) {
+            return;
+          }
+          setSourceToUrl(s2u.default);
+          setSourceToResult(s2r.default);
+          sourceResultsRef.current = s2r.default as SourceResults;
+          setAlgToUrl(a2u.default);
+        } catch {
+          /* keep bundled snapshot */
         }
       }
-
-      if (positionParam) {
-        const positions = positionParam.split("-");
-        setSelectValuesNew(positions);
-        const newInputValue = selectToInput(positions);
-        if (inputRef.current) {
-          inputRef.current.value = newInputValue;
-        }
-        checkForDuplicates(positions, modeParam);
+      if (!active) {
+        return;
       }
 
-      if (modeParam) {
-        // A one-off jump must not overwrite the saved preference. Compare against the
-        // live mode: the captured modeValue is stale when two loads overlap.
-        setModeValue((current: string) => {
-          skipModeSaveRef.current = jumped && modeParam !== current;
-          return modeParam;
-        });
-      }
-
-      if (highlightParam) {
-        setHighlightValue(highlightParam);
-      }
-
-      // Clear only a note left by an earlier search; other errors are not ours to drop.
-      setErrorKey((key) => {
-        if (hiddenByFilter) {
-          return "searchFiltered";
-        }
-        if (notListed) {
-          return "searchNotListed";
-        }
-        return key === "searchFiltered" || key === "searchNotListed" ? "" : key;
-      });
+      dataReadyRef.current = true;
+      ownSearchRef.current = null;
+      applyUrlRef.current?.(searchRef.current);
 
       let isStandard = true;
       const localStorageKey = is3bld ? "code" : "bigbldCode";
@@ -343,16 +324,10 @@ const BLD = ({ codeType }: { codeType: string }) => {
       setLoading(false);
     };
     loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    codeType,
-    is3bld,
-    converter,
-    defaultMode,
-    modeValue,
-    syncVersion,
-    searchVersion,
-  ]);
+    return () => {
+      active = false;
+    };
+  }, [codeType, is3bld, converter, syncVersion]);
 
   const modeToData = is3bld
     ? {
@@ -405,6 +380,34 @@ const BLD = ({ codeType }: { codeType: string }) => {
   );
   let selectValuesKey = [...selectValues];
   const compositionRef = useRef<boolean>(false);
+  const [prevCodeType, setPrevCodeType] = useState(codeType);
+
+  // Reused across code types: reset dependent state during render so the
+  // committed tree matches the new codeType (no stale-data crash, no flash).
+  if (prevCodeType !== codeType) {
+    setPrevCodeType(codeType);
+    skipModeSaveRef.current = false;
+    dataReadyRef.current = false;
+    selectRefs.current.length = 0;
+    const savedMode = loadSettings().mode;
+    setModeValue(
+      savedMode && availableModes.includes(savedMode) ? savedMode : defaultMode,
+    );
+    setCustomAlgs(loadCustomAlgorithms(codeType));
+    setSelectValues(Array(selectValuesLen).fill(""));
+    setManmade({});
+    setNightmare({});
+    setNightmareSelected({});
+    setHighlightValue("");
+    setErrorKey("");
+    setLoading(true);
+  }
+  // The letters box is uncontrolled; clear its DOM value before paint.
+  useLayoutEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.value = "";
+    }
+  }, [codeType]);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -418,22 +421,12 @@ const BLD = ({ codeType }: { codeType: string }) => {
     if (codeType !== "twists") {
       return selectValuesKey;
     }
+    const cwLabels = supportedLocales.map((lng) => t("twists.cw", { lng }));
+    const ccwLabels = supportedLocales.map((lng) => t("twists.ccw", { lng }));
     for (let i = 0; i < selectValuesKey.length; i++) {
-      if (
-        [
-          t("twists.cw", { lng: "en" }),
-          t("twists.cw", { lng: "zh-CN" }),
-          t("twists.cw", { lng: "ja" }),
-        ].includes(selectValuesKey[i])
-      ) {
+      if (cwLabels.includes(selectValuesKey[i])) {
         selectValuesKey[i] = "cw";
-      } else if (
-        [
-          t("twists.ccw", { lng: "en" }),
-          t("twists.ccw", { lng: "zh-CN" }),
-          t("twists.ccw", { lng: "ja" }),
-        ].includes(selectValuesKey[i])
-      ) {
+      } else if (ccwLabels.includes(selectValuesKey[i])) {
         selectValuesKey[i] = "ccw";
       }
     }
@@ -464,6 +457,84 @@ const BLD = ({ codeType }: { codeType: string }) => {
       }
     }
   };
+
+  const applyUrl = (value: string) => {
+    const params = new URLSearchParams(value);
+    const positionParam = params.get("position") || "";
+    const highlightParam = params.get("highlight") || "";
+    // A search result lands here with a highlight but no mode: open the sheet
+    // that holds the alg, falling back to the preference when both or neither do.
+    let modeParam = params.get("mode") || modeValueRef.current;
+    let jumped = false;
+    let hiddenByFilter = false;
+    let notListed = false;
+    if (!params.get("mode") && highlightParam && is3bld) {
+      const settings = loadSettings();
+      // The table matches the highlight against mirrored algs, so look up the unmirrored one.
+      const storedAlg = settings.mirrorLR
+        ? rewrite.mirrorAxis(highlightParam, "M")
+        : highlightParam;
+      const inManmade = manmadeShowsAlg(
+        manmadeDataRef.current,
+        storedAlg,
+        sourceResultsRef.current,
+        settings.show3BldAlgsUnderSecs,
+      );
+      const inNightmare = nightmareHasAlg(nightmareDataRef.current, storedAlg);
+      if (inManmade !== inNightmare) {
+        modeParam = inManmade ? "manmade" : "nightmare";
+        jumped = true;
+      } else if (
+        !inNightmare &&
+        manmadeHasAlg(manmadeDataRef.current, storedAlg)
+      ) {
+        // Only the user's time filter hides it: open manmade and say why it is missing.
+        modeParam = "manmade";
+        jumped = true;
+        hiddenByFilter = true;
+      } else if (!inNightmare && !inManmade) {
+        // A valid cycle that neither sheet lists: show its case and say so.
+        notListed = true;
+      }
+    }
+
+    if (positionParam) {
+      const positions = positionParam.split("-");
+      setSelectValuesNew(positions);
+      const newInputValue = selectToInput(positions);
+      if (inputRef.current) {
+        inputRef.current.value = newInputValue;
+      }
+      checkForDuplicates(positions, modeParam);
+    } else {
+      setSelectValues(Array(selectValuesLen).fill(""));
+      if (inputRef.current) {
+        inputRef.current.value = "";
+      }
+    }
+
+    if (modeParam) {
+      // A one-off jump must not overwrite the saved preference; compare the live mode.
+      setModeValue((current: string) => {
+        skipModeSaveRef.current = jumped && modeParam !== current;
+        return modeParam;
+      });
+    }
+
+    setHighlightValue(highlightParam);
+
+    // Clear only a note left by an earlier search; other errors are not ours to drop.
+    setErrorKey((key) => {
+      if (hiddenByFilter) {
+        return "searchFiltered";
+      }
+      if (notListed) {
+        return "searchNotListed";
+      }
+      return key === "searchFiltered" || key === "searchNotListed" ? "" : key;
+    });
+  };
+  applyUrlRef.current = applyUrl;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!compositionRef.current) {
@@ -496,7 +567,7 @@ const BLD = ({ codeType }: { codeType: string }) => {
         value === " " ? "" : value,
       );
       const newUrl = `?position=${newSelectValuesTrim.join("-")}&mode=${modeValue}`;
-      window.history.pushState({ path: newUrl }, "", newUrl);
+      updateUrl(newUrl);
     }
   };
 
@@ -540,7 +611,7 @@ const BLD = ({ codeType }: { codeType: string }) => {
     );
     const positionStr = newSelectValuesTrim.join("-");
     const newUrl = `?position=${positionStr}&mode=${modeValue}`;
-    window.history.pushState({ path: newUrl }, "", newUrl);
+    updateUrl(newUrl, true);
   };
 
   const handleModeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -552,7 +623,7 @@ const BLD = ({ codeType }: { codeType: string }) => {
     checkForDuplicates(selectValues, newModeValue);
     const positionStr = selectValues.join("-");
     const newUrl = `?position=${positionStr}&mode=${newModeValue}`;
-    window.history.pushState({ path: newUrl }, "", newUrl);
+    updateUrl(newUrl, true);
     scrollToTop();
   };
 
@@ -616,14 +687,14 @@ const BLD = ({ codeType }: { codeType: string }) => {
           value === " " ? "" : value,
         );
         const newUrl = `?position=${newSelectValuesTrim.join("-")}&mode=${modeValue}`;
-        window.history.pushState({ path: newUrl }, "", newUrl);
+        updateUrl(newUrl, true);
         e.preventDefault();
       }
     };
     document.addEventListener("paste", handleGlobalPaste);
     return () => document.removeEventListener("paste", handleGlobalPaste);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [codeType, modeValue, selectValuesLen, updateUrl, i18n.resolvedLanguage]);
 
   const getPosition = (matchedPosition: string[]) => {
     let positionText = "";
@@ -728,7 +799,11 @@ const BLD = ({ codeType }: { codeType: string }) => {
           onChange={(e) => handleSelectChange(e, index)}
           onClick={scrollToTop}
           ref={(ref) => {
-            selectRefs.current[index] = ref as HTMLSelectElement;
+            if (ref) {
+              selectRefs.current[index] = ref;
+            } else {
+              Reflect.deleteProperty(selectRefs.current, index);
+            }
           }}
           className="text-dark focus:border-primary dark:bg-gray-dark dark:focus:border-primary group-array border-b-[3px] border-gray-500 bg-inherit py-1 text-base font-medium outline-hidden transition-all duration-300 dark:border-gray-100 dark:text-white dark:shadow-none dark:focus:shadow-none"
         >

@@ -6,10 +6,6 @@ import commutator_555_final from "@/utils/commutator_555_final";
 import codeConverter from "@/utils/codeConverter";
 import bigbldCodeConverter from "@/utils/bigbldCodeConverter";
 
-// Fired after a search lands on the page already open, which stays mounted
-// and would otherwise never re-read the address.
-export const ALG_SEARCH_EVENT = "blddb:alg-search";
-
 // The table page that holds an alg, with its position and highlight, or null
 // when the alg is not a recognised 3BLD or BigBLD case.
 export const algSearchUrl = (term: string): string | null => {

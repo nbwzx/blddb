@@ -16,31 +16,27 @@ const ArrayTable = ({ codeType }: { codeType: string }) => {
     : require(`public/data/nightmare/${codeType}.ts`).default;
   const [dataCornerEdge, setDataCornerEdge] = useState<{
     [key: string]: string;
-  }>(() =>
-    isCornerEdge
-      ? require(`public/data/${codeType}NightmareSelected.json`)
-      : {},
-  );
+  }>({});
+  const [prevCodeType, setPrevCodeType] = useState(codeType);
+
+  if (prevCodeType !== codeType) {
+    setPrevCodeType(codeType);
+    setDataCornerEdge({});
+  }
 
   useEffect(() => {
     let mounted = true;
     if (isCornerEdge) {
       (async () => {
         try {
-          const m = await loadJsonData(
+          const m = await loadJsonData<Record<string, string>>(
             `public/data/${codeType}NightmareSelected.json`,
-            () =>
-              Promise.resolve({
-                default: require(
-                  `public/data/${codeType}NightmareSelected.json`,
-                ),
-              }),
           );
           if (mounted) {
             setDataCornerEdge(m.default);
           }
         } catch {
-          // ignore load failure
+          /* ignore load failure */
         }
       })();
     }

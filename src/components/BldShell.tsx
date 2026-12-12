@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import dynamic from "next/dynamic";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Loading from "@/components/Loading";
 import { useAppContext } from "@/components/context";
 import {
@@ -21,7 +21,8 @@ const Custom = dynamic(() => import("./Custom"), {
 export default function BldShell() {
   const pathname = usePathname();
   const router = useRouter();
-  const { navPending, setNavPending } = useAppContext();
+  const search = useSearchParams().toString();
+  const { navPending, setNavPending, searchNonce } = useAppContext();
   const customType = /^\/custom\/(corner|edge)$/u.exec(pathname)?.[1];
   const bigbldType = pathname.startsWith("/bigbld/")
     ? pathname.slice("/bigbld/".length)
@@ -52,9 +53,13 @@ export default function BldShell() {
   if (customType) {
     sheet = <Custom codeType={customType} />;
   } else if (bigbldType && BIGBLD_CODE_TYPES.includes(bigbldType)) {
-    sheet = <BLD codeType={bigbldType} />;
+    sheet = (
+      <BLD codeType={bigbldType} search={search} searchNonce={searchNonce} />
+    );
   } else if (BLD_CODE_TYPES.includes(bldType)) {
-    sheet = <BLD codeType={bldType} />;
+    sheet = (
+      <BLD codeType={bldType} search={search} searchNonce={searchNonce} />
+    );
   }
   if (!sheet) {
     return null;

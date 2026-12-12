@@ -1,9 +1,10 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import React, { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslation } from "react-i18next";
-import { ALG_SEARCH_EVENT, algSearchUrl } from "@/utils/algSearch";
+import { algSearchUrl } from "@/utils/algSearch";
+import { useAppContext } from "@/components/context";
 
 const SearchIcon = ({ className }: { className: string }) => (
   <svg
@@ -25,7 +26,8 @@ const SearchIcon = ({ className }: { className: string }) => (
 const HeaderSearch = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const pathname = usePathname();
+  const { bumpSearch } = useAppContext();
+  const [, startTransition] = useTransition();
   // The box is always shown where the header has room for it (md to lg, while the
   // menu is collapsed, and 2xl up). Elsewhere the icon opens it as a panel.
   const [open, setOpen] = useState(false);
@@ -89,13 +91,10 @@ const HeaderSearch = () => {
     }
     setOpen(false);
     inlineInputRef.current?.blur();
-    if (url.split("?")[0] === pathname) {
-      // The table page stays mounted, so update the address directly and tell it to re-read.
-      window.history.pushState(null, "", url);
-      window.dispatchEvent(new Event(ALG_SEARCH_EVENT));
-    } else {
-      router.push(url);
-    }
+    startTransition(() => {
+      bumpSearch();
+      router.push(url, { scroll: false });
+    });
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

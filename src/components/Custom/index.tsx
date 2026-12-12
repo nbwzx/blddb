@@ -47,6 +47,12 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
+type ImportStatus = {
+  key: string;
+  options?: Record<string, unknown>;
+  prefix?: boolean;
+};
+
 const SortableItem = ({ id }: { id: UniqueIdentifier }) => {
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({ id });
@@ -484,7 +490,7 @@ const Custom = ({ codeType = "corner" }) => {
     values: {},
     displayCodes: {},
   });
-  const [importStatus, setImportStatus] = useState<string | null>(null);
+  const [importStatus, setImportStatus] = useState<ImportStatus | null>(null);
   const { theme } = useTheme();
   const tableRef = useRef<HTMLTableElement>(null);
   const divRef = useRef<HTMLDivElement>(null);
@@ -518,6 +524,36 @@ const Custom = ({ codeType = "corner" }) => {
     Map<string, { commutator: string; thumb: string }>
   >(new Map());
   const lastChangedIndexRef = useRef<string | null>(null);
+  const createTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const [prevCodeType, setPrevCodeType] = useState(codeType);
+  const [prevSyncVersion, setPrevSyncVersion] = useState(syncVersion);
+
+  // BldShell reuses this instance across corner/edge; reset before paint.
+  if (prevCodeType !== codeType) {
+    setPrevCodeType(codeType);
+    for (const timer of createTimersRef.current) {
+      clearTimeout(timer);
+    }
+    createTimersRef.current.clear();
+    restoredRef.current = false;
+    lastChangedIndexRef.current = null;
+    setItems(piecePositions);
+    setMode(defaultMode);
+    setBuffer(codeType === "edge" ? "UF" : "UFR");
+    setState({ options: {}, values: {}, displayCodes: {} });
+    setNightmareData({});
+    setManmadeData({});
+    setLoadingRow(null);
+    setImportStatus(null);
+    setDataReady(false);
+    setLoading(true);
+  }
+
+  // A data refresh only needs the loading gate; keep the current selections.
+  if (prevSyncVersion !== syncVersion) {
+    setPrevSyncVersion(syncVersion);
+    setLoading(true);
+  }
 
   const useRegisterRef = (
     refs: React.RefObject<Record<string, HTMLTableCellElement>>,
@@ -582,26 +618,20 @@ const Custom = ({ codeType = "corner" }) => {
     let isMounted = true;
     const load = async () => {
       try {
-        const manmadeModule = is3bld
-          ? await loadJsonData(
-              `public/data/${codeType}Manmade.json`,
-              () => import(`public/data/${codeType}Manmade.json`),
-            )
-          : await loadJsonData(
-              `public/data/bigbld/${codeType}Manmade.json`,
-              () => import(`public/data/bigbld/${codeType}Manmade.json`),
-            );
+        const manmadePromise = is3bld
+          ? loadJsonData(`public/data/${codeType}Manmade.json`)
+          : loadJsonData(`public/data/bigbld/${codeType}Manmade.json`);
+        const nightmarePromise = is3bld
+          ? loadJsonData(`public/data/${codeType}Nightmare.json`)
+          : Promise.resolve({ default: {} });
+        const manmadeModule = await manmadePromise;
         const manmade = transformManmadeData(
           manmadeModule.default as Record<string, [string[], string[]][]>,
         );
-        let nightmare: Record<string, string[]> = {};
-        if (is3bld) {
-          const nightmareModule = await loadJsonData(
-            `public/data/${codeType}Nightmare.json`,
-            () => import(`public/data/${codeType}Nightmare.json`),
-          );
-          nightmare = nightmareModule.default as Record<string, string[]>;
-        }
+        const nightmare = (await nightmarePromise).default as Record<
+          string,
+          string[]
+        >;
         if (isMounted) {
           setManmadeData(manmade);
           setNightmareData(nightmare);
@@ -639,7 +669,6 @@ const Custom = ({ codeType = "corner" }) => {
         }
       }
     };
-    setLoading(true);
     setDataReady(false);
     load();
     return () => {
@@ -697,7 +726,8 @@ const Custom = ({ codeType = "corner" }) => {
   const handleCreate = useCallback(
     (inputValue: string, index: string) => {
       setLoadingRow(index);
-      setTimeout(() => {
+      const timer = setTimeout(() => {
+        createTimersRef.current.delete(timer);
         try {
           const newOption = createOption(
             commutator.expand({ algorithm: inputValue }),
@@ -714,9 +744,20 @@ const Custom = ({ codeType = "corner" }) => {
           setLoadingRow(null);
         }
       }, 100);
+      createTimersRef.current.add(timer);
     },
     [updateValue],
   );
+
+  useEffect(() => {
+    const timers = createTimersRef.current;
+    return () => {
+      for (const timer of timers) {
+        clearTimeout(timer);
+      }
+      timers.clear();
+    };
+  }, []);
 
   const customIsValidNewOption = useCallback(
     (
@@ -927,7 +968,13 @@ const Custom = ({ codeType = "corner" }) => {
           return a - b;
         }
       }
-      return posA.localeCompare(posB);
+      if (posA < posB) {
+        return -1;
+      }
+      if (posA > posB) {
+        return 1;
+      }
+      return 0;
     },
     [currentOrder, items],
   );
@@ -968,7 +1015,7 @@ const Custom = ({ codeType = "corner" }) => {
     XLSX.writeFile(wb, `${exportName}.xlsx`);
   };
 
-  const processWorkbook = (workbook: XLSX.WorkBook): string => {
+  const processWorkbook = (workbook: XLSX.WorkBook): ImportStatus => {
     const algMap: Record<string, Set<string>> = {};
     let totalRows = 0;
 
@@ -1083,30 +1130,29 @@ const Custom = ({ codeType = "corner" }) => {
     }));
     persistAlgorithms(newValues);
 
-    return t("custom.importStatus", {
-      totalRows,
-      selectedCount,
-      letter: t("custom.letter"),
-    });
+    return {
+      key: "custom.importStatus",
+      options: { totalRows, selectedCount },
+    };
   };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) {
-      setImportStatus(t("custom.noFileSelected"));
+      setImportStatus({ key: "custom.noFileSelected" });
       return;
     }
 
     event.target.value = "";
 
-    setImportStatus(t("custom.readingFile"));
+    setImportStatus({ key: "custom.readingFile" });
 
     const reader = new FileReader();
     const isExcel = file.name.endsWith(".xlsx") || file.name.endsWith(".xls");
     const isCSV = file.name.endsWith(".csv") || file.name.endsWith(".tsv");
 
     if (!isExcel && !isCSV) {
-      setImportStatus(t("custom.unsupportedFileType"));
+      setImportStatus({ key: "custom.unsupportedFileType" });
       return;
     }
 
@@ -1114,7 +1160,7 @@ const Custom = ({ codeType = "corner" }) => {
       try {
         const result = e.target?.result;
         if (!result) {
-          setImportStatus(t("custom.noDataRead"));
+          setImportStatus({ key: "custom.noDataRead" });
           return;
         }
         const workbook = isExcel
@@ -1123,14 +1169,15 @@ const Custom = ({ codeType = "corner" }) => {
         const status = processWorkbook(workbook);
         setImportStatus(status);
       } catch (err) {
-        setImportStatus(
-          t("custom.importError", { message: (err as Error).message }),
-        );
+        setImportStatus({
+          key: "custom.importError",
+          options: { message: (err as Error).message },
+        });
       }
     };
 
     reader.onerror = () => {
-      setImportStatus(t("custom.readFailed"));
+      setImportStatus({ key: "custom.readFailed" });
     };
 
     if (isExcel) {
@@ -1296,7 +1343,13 @@ const Custom = ({ codeType = "corner" }) => {
       </div>
       {importStatus && (
         <div className="mb-2 text-sm text-gray-700 dark:text-gray-300">
-          {importStatus}
+          {importStatus.prefix ? t("error.prefix") : ""}
+          {t(importStatus.key, {
+            ...importStatus.options,
+            ...(importStatus.key === "custom.importStatus"
+              ? { letter: t("custom.letter") }
+              : {}),
+          })}
         </div>
       )}
       <div ref={divRef}>

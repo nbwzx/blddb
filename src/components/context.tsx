@@ -2,6 +2,7 @@
 
 import React, {
   createContext,
+  useCallback,
   useContext,
   useMemo,
   useState,
@@ -25,6 +26,8 @@ type AppContextType = {
   ) => void;
   navPending: boolean;
   setNavPending: React.Dispatch<React.SetStateAction<boolean>>;
+  searchNonce: number;
+  bumpSearch: () => void;
 };
 
 const defaultSetState: AppContextType["setState"] = () => {
@@ -36,6 +39,8 @@ export const AppContext = createContext<AppContextType>({
   setState: defaultSetState,
   navPending: false,
   setNavPending: () => undefined,
+  searchNonce: 0,
+  bumpSearch: () => undefined,
 });
 AppContext.displayName = "AppContext";
 
@@ -46,6 +51,8 @@ interface AppProviderProps {
 export function AppProvider({ children }: AppProviderProps) {
   const [state, setState] = useSetState(appState);
   const [navPending, setNavPending] = useState(false);
+  const [searchNonce, setSearchNonce] = useState(0);
+  const bumpSearch = useCallback(() => setSearchNonce((n) => n + 1), []);
 
   const value = useMemo(
     () => ({
@@ -53,8 +60,10 @@ export function AppProvider({ children }: AppProviderProps) {
       setState,
       navPending,
       setNavPending,
+      searchNonce,
+      bumpSearch,
     }),
-    [state, setState, navPending],
+    [state, setState, navPending, searchNonce, bumpSearch],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

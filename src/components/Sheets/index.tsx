@@ -25,6 +25,11 @@ interface Users {
   };
 }
 
+type SourceTimes = Record<
+  string,
+  { wca_id?: string; "3bld"?: number; "4bld"?: number }
+>;
+
 const Sheets = () => {
   const { t } = useTranslation();
   const { syncVersion } = useSync();
@@ -37,20 +42,15 @@ const Sheets = () => {
   useResponsiveTable(tableRef, divRef);
 
   useEffect(() => {
+    let active = true;
     const fetchUsers = async () => {
       setLoading(true);
-      const response = await loadJsonData(
-        "public/data/sourceToUrl.json",
-        () => import("public/data/sourceToUrl.json"),
-      );
-      const timeData = (await loadJsonData(
-        "public/data/sourceToResult.json",
-        () => import("public/data/sourceToResult.json"),
-      )) as {
-        default: {
-          [key: string]: { wca_id?: string; "3bld"?: number; "4bld"?: number };
-        };
-      };
+      const [response, timeData] = await Promise.all([
+        loadJsonData<Record<string, Record<string, string>>>(
+          "public/data/sourceToUrl.json",
+        ),
+        loadJsonData<SourceTimes>("public/data/sourceToResult.json"),
+      ]);
 
       const userEntries = Object.entries(response.default).map(
         ([user, urls]) => ({
@@ -64,11 +64,16 @@ const Sheets = () => {
           },
         }),
       );
-      setUsers(Object.assign({}, ...userEntries));
-      setLoading(false);
+      if (active) {
+        setUsers(Object.assign({}, ...userEntries));
+        setLoading(false);
+      }
     };
 
     fetchUsers();
+    return () => {
+      active = false;
+    };
   }, [syncVersion]);
 
   const getLink = (key: string, value?: string) => {
