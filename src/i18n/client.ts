@@ -9,9 +9,6 @@ import resourcesToBackend from "i18next-resources-to-backend";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { getOptions, supportedLocales, normalizeLocale } from "./settings";
 import { useLocale } from "../app/localeProvider";
-import { getItem, setItem } from "@/utils/settings";
-import codeConverter from "@/utils/codeConverter";
-import bigbldCodeConverter from "@/utils/bigbldCodeConverter";
 
 const runsOnServerSide = typeof window === "undefined";
 
@@ -119,17 +116,6 @@ i18next
       }
     },
   );
-
-if (!runsOnServerSide) {
-  if (getItem("code") === null) {
-    const browserLanguage = navigator.language;
-    const isChinese = browserLanguage.startsWith("zh");
-    if (!isChinese) {
-      setItem("code", codeConverter.letteringSchemes["Speffz"]);
-      setItem("bigbldCode", bigbldCodeConverter.letteringSchemes["Speffz"]);
-    }
-  }
-}
 
 export function useTranslation() {
   const lng = useLocale();
