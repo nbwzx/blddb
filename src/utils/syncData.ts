@@ -83,22 +83,53 @@ export async function getLastSync(): Promise<number | null> {
   return v ? Number(v) : null;
 }
 
-// Load JSON from the local cache (IndexedDB, written by syncNow) or the
-// bundled build-time snapshot. Never blocks on the network — syncing is
-// syncNow's job, so page loads stay instant even on a bad connection.
+// Same-origin URL of a deployed public/ file (web only).
+const webDataUrl = (logicalPath: string): string =>
+  `/${logicalPath.replace(/^public\//u, "")}`;
+
+// Desktop reads the synced cache first; web fetches the static file. A bundled snapshot is an optional last resort.
 export async function loadJsonData<T = unknown>(
   logicalPath: string,
-  bundledLoader: () => Promise<{ default: T }>,
+  bundledLoader?: () => Promise<{ default: T }>,
 ): Promise<{ default: T }> {
-  const cached = await idbGet(logicalPath);
-  if (cached !== null) {
-    try {
-      return { default: JSON.parse(cached) as T };
-    } catch {
-      /* corrupt cache; fall through to bundled */
+  if (isDesktop()) {
+    const cached = await idbGet(logicalPath);
+    if (cached !== null) {
+      try {
+        return { default: JSON.parse(cached) as T };
+      } catch {
+        /* corrupt cache; fall through */
+      }
+    }
+    if (bundledLoader) {
+      return bundledLoader();
     }
   }
-  return bundledLoader();
+  const url = webDataUrl(logicalPath);
+  try {
+    const res = await fetch(url);
+    if (res.ok) {
+      return { default: (await res.json()) as T };
+    }
+  } catch {
+    /* fall through to stale cache */
+  }
+  // Network failed: serve the stale copy the browser keeps for this URL.
+  try {
+    const res = await fetch(url, {
+      cache: "only-if-cached",
+      mode: "same-origin",
+    });
+    if (res.ok) {
+      return { default: (await res.json()) as T };
+    }
+  } catch {
+    /* no stale copy; fall through */
+  }
+  if (bundledLoader) {
+    return bundledLoader();
+  }
+  throw new Error(`Failed to load ${logicalPath}`);
 }
 
 // Background refresh of the local cache from GitHub Raw. Each request is
