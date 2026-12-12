@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useLayoutEffect } from "react";
+import React, { useEffect } from "react";
 import Features from "@/components/Features";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import Script from "next/script";
 
 export default function Home() {
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then((registrations) => {
         registrations.forEach((registration) => {
