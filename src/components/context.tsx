@@ -1,6 +1,11 @@
 "use client";
 
-import React, { createContext, useContext, useMemo } from "react";
+import React, {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 import { useSetState } from "react-use";
 
 import { AppState } from "./types";
@@ -18,6 +23,8 @@ type AppContextType = {
     // eslint-disable-next-line no-unused-vars
     patch: Partial<AppState> | ((prevState: AppState) => Partial<AppState>),
   ) => void;
+  navPending: boolean;
+  setNavPending: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const defaultSetState: AppContextType["setState"] = () => {
@@ -27,6 +34,8 @@ const defaultSetState: AppContextType["setState"] = () => {
 export const AppContext = createContext<AppContextType>({
   state: appState,
   setState: defaultSetState,
+  navPending: false,
+  setNavPending: () => undefined,
 });
 AppContext.displayName = "AppContext";
 
@@ -36,13 +45,16 @@ interface AppProviderProps {
 
 export function AppProvider({ children }: AppProviderProps) {
   const [state, setState] = useSetState(appState);
+  const [navPending, setNavPending] = useState(false);
 
   const value = useMemo(
     () => ({
       state,
       setState,
+      navPending,
+      setNavPending,
     }),
-    [state, setState],
+    [state, setState, navPending],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

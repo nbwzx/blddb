@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import ThemeToggler from "./ThemeToggler";
@@ -12,6 +12,21 @@ import SyncButton from "../SyncButton";
 import { useTranslation } from "react-i18next";
 import { updateMetadata } from "./updateMetadata";
 import { useClickOutside } from "@/hooks/useClickOutside";
+import { useAppContext } from "@/components/context";
+
+// Next only exposes navigation intent to <Link> descendants; relay it to the
+// layout shell so a slow route swap cannot freeze the previous sheet silently.
+const NavPendingSignal = () => {
+  const { pending } = useLinkStatus();
+  const { setNavPending } = useAppContext();
+  useEffect(() => {
+    setNavPending(pending);
+    return () => {
+      setNavPending(false);
+    };
+  }, [pending, setNavPending]);
+  return null;
+};
 
 const Header = () => {
   const { t } = useTranslation();
@@ -67,6 +82,7 @@ const Header = () => {
                   sticky ? "py-4 lg:py-4" : "py-6"
                 } `}
               >
+                <NavPendingSignal />
                 <Image
                   src="/images/logo/logo-2.svg"
                   alt="logo"
@@ -135,6 +151,7 @@ const Header = () => {
                                 : "text-dark hover:text-primary dark:hover:text-primary dark:text-white"
                             }`}
                           >
+                            <NavPendingSignal />
                             {t(menuItem.title)}
                           </Link>
                         ) : (
@@ -193,6 +210,7 @@ const Header = () => {
                                           : "block"
                                       }`}
                                     >
+                                      <NavPendingSignal />
                                       {t(submenuItem.title)}
                                     </Link>
                                   ),

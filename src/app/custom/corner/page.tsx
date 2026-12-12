@@ -1,4 +1,3 @@
-import Custom from "@/components/Custom";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,7 +8,8 @@ export const metadata: Metadata = {
 };
 
 const CustoCornerPage = () => {
-  return <Custom codeType="corner" />;
+  // Rendered persistently by BldShell in the layout.
+  return null;
 };
 
 export default CustoCornerPage;

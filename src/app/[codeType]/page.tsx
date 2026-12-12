@@ -1,4 +1,3 @@
-import BLD from "@/components/BLD";
 import { BLD_CODE_TYPES } from "@/utils/codeTypes";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -37,5 +36,6 @@ export default async function Page({
   if (!codeTypes.includes(codeType)) {
     return notFound();
   }
-  return <BLD codeType={codeType} />;
+  // Rendered persistently by BldShell in the layout.
+  return null;
 }

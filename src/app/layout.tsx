@@ -1,5 +1,5 @@
 import PageChrome from "@/components/PageChrome";
-import React from "react";
+import React, { Suspense } from "react";
 import "../styles/index.css";
 import { Providers } from "./providers";
 import { LocaleProvider } from "./localeProvider";
@@ -7,6 +7,7 @@ import { getLocale } from "../i18n/server";
 import ErrorBoundary from "./ErrorBoundary";
 import { AppProvider } from "../components/context";
 import MultiRouteWrapper from "../components/Wrapper";
+import BldShell from "@/components/BldShell";
 
 export default async function RootLayout({
   children,
@@ -32,6 +33,9 @@ export default async function RootLayout({
               <AppProvider>
                 <MultiRouteWrapper>
                   <PageChrome />
+                  <Suspense fallback={null}>
+                    <BldShell />
+                  </Suspense>
                   {children}
                 </MultiRouteWrapper>
               </AppProvider>
