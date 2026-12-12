@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import PageSection from "@/components/PageSection";
 
 const Donate = () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import tracer from "@/utils/tracer";
 import commutator from "@/utils/commutator";
 import commutator_555 from "@/utils/commutator_555";

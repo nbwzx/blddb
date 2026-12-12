@@ -1,29 +1,38 @@
 import type { TFunction } from "i18next";
 
-export function updateMetadata(document: Document, t: TFunction) {
-  const apply = (): boolean => {
+const noop = (): void => undefined;
+
+const isTitleNode = (node: Node): boolean =>
+  node.nodeName === "TITLE" || node.parentElement?.nodeName === "TITLE";
+
+export function updateMetadata(document: Document, t: TFunction): () => void {
+  const apply = (): void => {
     const metaTitleLocales = document.querySelector(
       "meta[name='title_locales']",
     );
     if (metaTitleLocales instanceof HTMLMetaElement) {
-      document.title = t(metaTitleLocales.content);
-      return true;
+      const next = t(metaTitleLocales.content);
+      // Assigning an identical title still mutates <head>, re-triggering us.
+      if (document.title !== next) {
+        document.title = next;
+      }
     }
-    return false;
   };
-
-  if (apply()) {
-    return;
-  }
+  apply();
   if (typeof MutationObserver === "undefined") {
-    return;
+    return noop;
   }
-  const observer = new MutationObserver(() => {
-    if (apply()) {
-      observer.disconnect();
+  // Stay connected; skip our own <title> writes.
+  const observer = new MutationObserver((records) => {
+    if (records.some((r) => !isTitleNode(r.target))) {
+      apply();
     }
   });
-  observer.observe(document.head, { childList: true, subtree: true });
-  // Stop watching if the tag never shows up.
-  setTimeout(() => observer.disconnect(), 2000);
+  observer.observe(document.head, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["content"],
+  });
+  return () => observer.disconnect();
 }

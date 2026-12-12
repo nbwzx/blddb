@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Feature } from "@/types/feature";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import Link from "next/link";
 
 const SingleFeature = ({ feature }: { feature: Feature }) => {

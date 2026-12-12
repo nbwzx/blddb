@@ -1,71 +1,68 @@
 "use client";
 
-import React, {
-  createContext,
-  useContext,
-  useMemo,
-  useState,
-  useEffect,
-} from "react";
-import { FALLBACK_LOCALE, Locales, supportedLocales } from "../i18n/settings";
-import i18next from "i18next";
-import { persistLocale, loadPersistedLocale } from "@/i18n/client";
-
-type LocaleContextValue = {
-  locale: Locales;
-  // eslint-disable-next-line no-unused-vars
-  setLocale: (locale: Locales) => void;
-};
-
-const Context = createContext<LocaleContextValue>({
-  locale: FALLBACK_LOCALE,
-  setLocale: () => undefined,
-});
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { I18nextProvider, useTranslation } from "react-i18next";
+import { normalizeLocale, type Locales } from "../i18n/settings";
+import {
+  getDesktopLocale,
+  persistLocale,
+  readStoredLocale,
+} from "@/i18n/client";
+import { createI18nInstance } from "@/i18n/instance";
+import { isDesktop } from "@/utils/syncData";
 
 export function LocaleProvider({
   children,
   value,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   value: Locales;
 }) {
-  const [locale, setLocaleState] = useState<Locales>(() => {
-    if (typeof window === "undefined") {
-      return value;
-    }
-    const persisted = loadPersistedLocale();
-    return (
-      persisted && supportedLocales.includes(persisted as Locales)
-        ? persisted
-        : value
-    ) as Locales;
-  });
-  const setLocale = (next: Locales) => {
-    setLocaleState(next);
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = next;
-    }
-    if (typeof window !== "undefined") {
-      i18next.changeLanguage(next);
-    }
-    persistLocale(next);
-  };
+  const [i18n] = useState(() => createI18nInstance(value));
+
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = locale;
+    if (isDesktop()) {
+      const next = getDesktopLocale();
+      if (i18n.resolvedLanguage !== next) {
+        i18n.changeLanguage(next);
+      }
+      return;
     }
-  }, [locale]);
-  const ctx = useMemo<LocaleContextValue>(
-    () => ({ locale, setLocale }),
-    [locale],
-  );
-  return <Context.Provider value={ctx}>{children}</Context.Provider>;
+    // Cookie mirrors localStorage for SSR; refresh it each visit.
+    // Switch in place: a reload would drop the current page state.
+    const stored = normalizeLocale(readStoredLocale() || value);
+    persistLocale(stored);
+    if (i18n.resolvedLanguage !== stored) {
+      i18n.changeLanguage(stored);
+    }
+  }, [i18n, value]);
+
+  useEffect(() => {
+    const syncHtmlLang = (lng: string) => {
+      document.documentElement.lang = normalizeLocale(lng);
+    };
+    syncHtmlLang(i18n.resolvedLanguage ?? value);
+    i18n.on("languageChanged", syncHtmlLang);
+    return () => {
+      i18n.off("languageChanged", syncHtmlLang);
+    };
+  }, [i18n, value]);
+
+  return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
 }
 
-export function useLocale() {
-  return useContext(Context).locale;
+export function useLocale(): Locales {
+  const { i18n } = useTranslation();
+  return normalizeLocale(i18n.resolvedLanguage);
 }
 
 export function useSetLocale() {
-  return useContext(Context).setLocale;
+  const { i18n } = useTranslation();
+  return useCallback(
+    (locale: Locales) => {
+      persistLocale(locale);
+      i18n.changeLanguage(locale);
+    },
+    [i18n],
+  );
 }

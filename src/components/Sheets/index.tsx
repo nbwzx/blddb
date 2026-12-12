@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import useResponsiveTable from "@/utils/useResponsiveTable";
 import { loadJsonData } from "@/utils/syncData";
 import { useSync } from "@/components/SyncProvider";

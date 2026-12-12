@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMount } from "react-use";
 import { useAppContext } from "./context";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import { Joyride, EventData, EVENTS, type Styles } from "react-joyride";
 import React, { useMemo } from "react";
 

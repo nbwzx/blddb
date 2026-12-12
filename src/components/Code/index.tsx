@@ -5,7 +5,7 @@ import codeConverter from "@/utils/codeConverter";
 import bigbldCodeConverter from "@/utils/bigbldCodeConverter";
 import tracer from "@/utils/tracer";
 import tracer_555 from "@/utils/tracer_555";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import Loading from "@/app/loading";
 import PageSection from "@/components/PageSection";
 import { useResumeTour } from "@/hooks/useResumeTour";

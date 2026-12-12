@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import { ALG_SEARCH_EVENT, algSearchUrl } from "@/utils/algSearch";
 
 const SearchIcon = ({ className }: { className: string }) => (

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { algSearchUrl } from "@/utils/algSearch";

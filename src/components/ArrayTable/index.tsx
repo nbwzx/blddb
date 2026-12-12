@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import { JSX, useEffect, useState } from "react";
 import codeConverter from "@/utils/codeConverter";
 import { loadJsonData } from "@/utils/syncData";

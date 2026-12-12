@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import Loading from "@/app/loading";
 import codeConverter from "@/utils/codeConverter";
 import PageSection from "@/components/PageSection";

@@ -9,7 +9,7 @@ import menuData from "./menuData";
 import LanguageToggler from "./LanguageToggler";
 import HeaderSearch from "./HeaderSearch";
 import SyncButton from "../SyncButton";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import { updateMetadata } from "./updateMetadata";
 import { useClickOutside } from "@/hooks/useClickOutside";
 
@@ -24,17 +24,15 @@ const Header = () => {
 
   // Sticky Navbar
   const [sticky, setSticky] = useState(false);
-  const handleStickyNavbar = () => {
-    if (window.scrollY >= 25) {
-      setSticky(true);
-    } else {
-      setSticky(false);
-    }
-  };
+
   useEffect(() => {
+    const handleStickyNavbar = () => setSticky(window.scrollY >= 25);
     window.addEventListener("scroll", handleStickyNavbar);
-    updateMetadata(document, t);
-  });
+    return () => window.removeEventListener("scroll", handleStickyNavbar);
+  }, []);
+
+  // Keep the document title in sync with routes and the active language.
+  useEffect(() => updateMetadata(document, t), [t]);
 
   // submenu handler
   const [openIndex, setOpenIndex] = useState(-1);

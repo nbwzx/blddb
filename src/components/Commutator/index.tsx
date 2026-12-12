@@ -1,7 +1,7 @@
 "use client";
 
 import React, { CSSProperties, useEffect, useState, useRef } from "react";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import Loading from "@/app/loading";
 import PageSection from "@/components/PageSection";
 import commutator from "@/utils/commutator";

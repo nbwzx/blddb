@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { useSearchParams } from "next/navigation";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import {
   DEFAULT_CUBOLT_SUBGROUP,
   DEFAULT_MAX_DEPTH,
@@ -325,7 +325,7 @@ const CUBOLT_ERROR_KEYS: [RegExp, string][] = [
 ];
 
 export default function CuboltSolver() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const params = useSearchParams();
   const scrambleParam = params.get("scramble");
   const embedded = params.get("embed") === "1";
@@ -1150,7 +1150,7 @@ export default function CuboltSolver() {
               {t("cubolt.optimalDepth")}: {meta.depth >= 0 ? meta.depth : "-"}
             </span>
             <span className={PILL_CLASS}>
-              {t("cubolt.nodes")}: {meta.nodes.toLocaleString()}
+              {t("cubolt.nodes")}: {meta.nodes.toLocaleString(i18n.language)}
             </span>
             <span className={PILL_CLASS}>
               {t("cubolt.seconds")}:{" "}

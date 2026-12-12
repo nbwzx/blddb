@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 
 export default function CopyPopup({ show }: { show: boolean }) {
   const { t } = useTranslation();

@@ -9,7 +9,7 @@ import codeConverter, {
 } from "@/utils/codeConverter";
 import bigbldCodeConverter from "@/utils/bigbldCodeConverter";
 import { BIGBLD_CODE_TYPES, BLD_CODE_TYPES } from "@/utils/codeTypes";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 import rewrite from "@/utils/rewrite";
 import { loadSettings } from "@/utils/settings";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";

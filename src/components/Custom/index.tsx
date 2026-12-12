@@ -2,8 +2,8 @@
 
 import Loading from "@/app/loading";
 import PageSection from "@/components/PageSection";
-import { useTranslation } from "@/i18n/client";
-import { isCJK as isCJKLocale, FALLBACK_LOCALE } from "@/i18n/settings";
+import { useTranslation } from "react-i18next";
+import { useLocale } from "@/app/localeProvider";
 import codeConverter from "@/utils/codeConverter";
 import commutator from "@/utils/commutator";
 import finger from "@/utils/finger";
@@ -420,9 +420,10 @@ const allowedOrders = ["Chichu", "Speffz", "Alphabetical"] as const;
 type OrderOfAlgsType = (typeof allowedOrders)[number];
 
 const Custom = ({ codeType = "corner" }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { syncVersion } = useSync();
-  const isCJK = isCJKLocale(i18n.resolvedLanguage ?? FALLBACK_LOCALE);
+  const locale = useLocale();
+  const isCJK = locale === "zh-CN" || locale === "ja";
   const colWidths = isCJK
     ? [
         { width: "7.5%", minWidth: "4em" },

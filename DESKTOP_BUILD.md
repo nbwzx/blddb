@@ -5,7 +5,7 @@ This wraps the Next.js site in a Tauri shell after a static export, producing a 
 ## How it works
 
 - **`next.config.js`**: with `STATIC_EXPORT=1` it sets `output: 'export'` + `images.unoptimized` and exports the site to `out/`. Without that flag (the normal Vercel `next build`) behavior is unchanged.
-- **`src/i18n/server.ts`**: a static export has no request context, so during export `getLocale()` returns `FALLBACK_LOCALE` (currently `en`). At runtime the browser-side i18n (LanguageDetector + `changeLanguage`) selects the language from local cache / system locale, and the user can manually switch to `zh-CN` / `ja`.
+- **`src/i18n/server.ts`**: a static export has no request context, so during export `getLocale()` returns `FALLBACK_LOCALE` (currently `en`). At runtime `LocaleProvider` selects the language from local cache / system locale and switches the page's own i18next instance; the user can manually switch to `zh-CN` / `ja`.
 - **`src-tauri/`**: the Tauri v2 desktop shell. `frontendDist: "../out"` points at the static export, rendered with the system's built-in WebView2. **No Chromium is bundled, so the installer is small.**
 
 ## Data sync (desktop only)

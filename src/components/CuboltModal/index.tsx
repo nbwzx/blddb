@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 
 export function postCuboltSet(target: Window | null, scramble: string): void {
   target?.postMessage({ type: "cubolt-set", scramble }, window.location.origin);

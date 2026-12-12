@@ -3,7 +3,7 @@
 import SectionTitle from "../Common/SectionTitle";
 import SingleFeature from "./SingleFeature";
 import featuresData from "./featuresData";
-import { useTranslation } from "@/i18n/client";
+import { useTranslation } from "react-i18next";
 
 const Features = () => {
   const { t } = useTranslation();

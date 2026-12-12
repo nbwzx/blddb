@@ -1,30 +1,25 @@
-import type { InitOptions } from "i18next";
+export const LOCALES = {
+  en: { label: "English", flag: "en" },
+  "zh-CN": { label: "简体中文", flag: "zh" },
+  ja: { label: "日本語", flag: "ja" },
+} as const;
 
-export const FALLBACK_LOCALE = "en";
-export const supportedLocales = ["en", "zh-CN", "ja"] as const;
-export type Locales = (typeof supportedLocales)[number];
-
-export function getOptions(lang = FALLBACK_LOCALE): InitOptions {
-  return {
-    // debug: true, // Set to true to see console logs
-    fallbackLng: FALLBACK_LOCALE,
-    lng: lang,
-  };
-}
+export type Locales = keyof typeof LOCALES;
+export const supportedLocales = Object.keys(LOCALES) as Locales[];
+export const FALLBACK_LOCALE: Locales = "en";
+export const LOCALE_COOKIE = "blddb_locale";
+export const LOCALE_STORAGE_KEY = "blddb.locale";
 
 export function normalizeLocale(lng: string | null | undefined): Locales {
   if (!lng) {
     return FALLBACK_LOCALE;
   }
-  if (lng.startsWith("zh")) {
+  const lower = lng.toLowerCase();
+  if (lower.startsWith("zh")) {
     return "zh-CN";
   }
-  if (lng.startsWith("ja")) {
+  if (lower.startsWith("ja")) {
     return "ja";
   }
   return FALLBACK_LOCALE;
-}
-
-export function isCJK(locale: string): boolean {
-  return locale.startsWith("zh") || locale.startsWith("ja");
 }
