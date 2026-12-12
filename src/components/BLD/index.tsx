@@ -13,7 +13,7 @@ import {
 } from "@/utils/settings";
 import Table from "@/components/Table";
 import useResponsiveTable from "@/utils/useResponsiveTable";
-import Loading from "@/app/loading";
+import Loading from "@/components/Loading";
 import PageSection from "@/components/PageSection";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import CopyPopup from "@/components/CopyPopup";

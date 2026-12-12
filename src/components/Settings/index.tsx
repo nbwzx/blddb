@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import Loading from "@/app/loading";
+import Loading from "@/components/Loading";
 import codeConverter from "@/utils/codeConverter";
 import PageSection from "@/components/PageSection";
 import { loadSettings, saveSettings, buildDefaults } from "@/utils/settings";

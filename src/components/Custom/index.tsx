@@ -1,6 +1,6 @@
 "use client";
 
-import Loading from "@/app/loading";
+import Loading from "@/components/Loading";
 import PageSection from "@/components/PageSection";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "@/app/localeProvider";

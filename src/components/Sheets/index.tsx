@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import useResponsiveTable from "@/utils/useResponsiveTable";
 import { loadJsonData } from "@/utils/syncData";
 import { useSync } from "@/components/SyncProvider";
-import Loading from "@/app/loading";
+import Loading from "@/components/Loading";
 import PageSection from "@/components/PageSection";
 
 interface UserUrls {
