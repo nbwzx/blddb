@@ -34,19 +34,19 @@ function matchesPattern(patterns: string[], str: string): boolean {
 }
 
 async function isInChina(): Promise<boolean> {
-  return new Promise((resolve) => {
-    const img = new Image();
-    const timeout = setTimeout(() => resolve(true), 500);
-    img.onload = () => {
-      clearTimeout(timeout);
-      resolve(false);
-    };
-    img.onerror = () => {
-      clearTimeout(timeout);
-      resolve(true);
-    };
-    img.src = `https://www.google.com/favicon.ico?_=${Date.now()}`;
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 500);
+  try {
+    await fetch(`https://www.google.com/favicon.ico?_=${Date.now()}`, {
+      mode: "no-cors",
+      signal: controller.signal,
+    });
+    return false;
+  } catch {
+    return true;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 const Table = ({
