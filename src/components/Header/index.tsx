@@ -170,7 +170,13 @@ const Header = () => {
                               }
                             >
                               {t(menuItem.title)}
-                              <span>
+                              <span
+                                className={`transition-transform duration-200 lg:group-hover:rotate-180 ${
+                                  openIndex === menuIndex && navbarOpen
+                                    ? "max-lg:rotate-180"
+                                    : ""
+                                }`}
+                              >
                                 <svg width="25" height="24" viewBox="0 0 25 24">
                                   <path
                                     fillRule="evenodd"
@@ -182,9 +188,9 @@ const Header = () => {
                               </span>
                             </p>
                             <div
-                              className={`submenu dark:bg-dark relative top-full left-0 rounded-sm bg-white transition-[top] duration-300 lg:invisible lg:absolute lg:top-[110%] lg:block lg:bg-gray-100 lg:p-2 lg:opacity-0 lg:shadow-[1px_1px_3px_1px_rgba(0,0,0,0.2)] lg:dark:bg-gray-700 ${
+                              className={`submenu before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] relative top-full left-0 z-30 min-w-[176px] bg-white transition-[opacity,transform] duration-150 dark:bg-dark lg:absolute lg:-left-3.5 lg:invisible lg:-translate-y-1 lg:rounded-lg lg:border lg:border-stroke-stroke lg:bg-white lg:p-1.5 lg:opacity-0 lg:shadow-lg lg:dark:border-stroke-dark lg:dark:bg-gray-dark lg:dark:shadow-black/40 ${
                                 openIndex === menuIndex && navbarOpen
-                                  ? "block group-hover:opacity-100 lg:group-hover:visible lg:group-hover:top-full"
+                                  ? "block lg:group-hover:visible lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
                                   : "hidden"
                               }`}
                             >
@@ -204,7 +210,7 @@ const Header = () => {
                                         setNavbarOpen(false);
                                       }}
                                       key={submenuIndex}
-                                      className={`text-dark hover:text-primary dark:hover:text-primary min-w-20 rounded py-1.5 pr-3 text-sm whitespace-nowrap dark:text-white ${
+                                      className={`text-dark hover:bg-primary/10 hover:text-primary dark:hover:bg-white/10 dark:hover:text-primary block rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors dark:text-white ${
                                         // cubolt needs memory + COI unavailable on phones
                                         submenuItem.path === "/cubolt"
                                           ? "hidden lg:block"
