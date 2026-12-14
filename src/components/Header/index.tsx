@@ -102,13 +102,13 @@ const Header = () => {
                 />
               </Link>
             </div>
-            <div className="flex w-full items-center justify-between px-0 lg:px-4">
+            <div className="flex w-full items-center justify-between px-0 xl:px-4">
               <div ref={divRef}>
                 <button
                   onClick={navbarToggleHandler}
                   id="navbarToggler"
                   aria-label="Mobile Menu"
-                  className="ring-primary absolute top-1/2 right-4 z-1 block translate-y-[-50%] rounded-lg px-3 py-[6px] focus:ring-2 lg:hidden"
+                  className="ring-primary absolute top-1/2 right-4 z-1 block translate-y-[-50%] rounded-lg px-3 py-[6px] focus:ring-2 xl:hidden"
                 >
                   <span
                     className={`relative my-1.5 block h-0.5 w-[30px] bg-black transition-all duration-300 dark:bg-white ${
@@ -128,13 +128,13 @@ const Header = () => {
                 </button>
                 <nav
                   id="navbarCollapse"
-                  className={`navbar border-body-color/50 dark:border-body-color/20 dark:bg-dark absolute right-0 z-30 w-[210px] rounded border-[.5px] bg-white px-6 py-4 duration-300 lg:visible lg:static lg:w-auto lg:border-none lg:!bg-transparent lg:p-0 lg:opacity-100 ${
+                  className={`navbar border-body-color/50 dark:border-body-color/50 dark:bg-dark absolute right-0 z-30 w-[210px] rounded border bg-white px-3 py-3 duration-300 xl:visible xl:static xl:w-auto xl:border-none xl:!bg-transparent xl:p-0 xl:opacity-100 ${
                     navbarOpen
-                      ? "visibility top-full opacity-100"
+                      ? "visibility top-[calc(100%-16px)] opacity-100"
                       : "invisible top-[120%] opacity-0"
                   }`}
                 >
-                  <ul className="block lg:flex lg:space-x-2">
+                  <ul className="block xl:flex xl:space-x-2">
                     {menuData.map((menuItem, menuIndex) => (
                       <li key={menuIndex} className="group relative">
                         {menuItem.path ? (
@@ -146,7 +146,7 @@ const Header = () => {
                                 : "_self"
                             }
                             onClick={() => setNavbarOpen(false)}
-                            className={`flex py-2 text-base font-bold whitespace-nowrap lg:mr-0 lg:inline-flex lg:px-1 lg:font-medium ${
+                            className={`flex py-2 text-base font-bold whitespace-nowrap xl:mr-0 xl:inline-flex xl:px-1 xl:font-medium ${
                               pathname === menuItem.path
                                 ? "text-primary dark:text-white"
                                 : "text-dark hover:text-primary dark:hover:text-primary dark:text-white"
@@ -160,20 +160,20 @@ const Header = () => {
                             <p
                               onClick={() => handleSubmenu(menuIndex)}
                               onMouseOver={() => {
-                                if (window.innerWidth >= 992) {
+                                if (window.innerWidth >= 1200) {
                                   setOpenIndex(menuIndex);
                                   setNavbarOpen(true);
                                 }
                               }}
                               className={
-                                "text-dark group-hover:text-primary dark:group-hover:text-primary flex cursor-pointer items-center justify-between py-2 text-base font-bold whitespace-nowrap lg:mr-0 lg:inline-flex lg:px-1 lg:font-medium dark:text-white"
+                                "text-dark group-hover:text-primary dark:group-hover:text-primary flex cursor-pointer items-center justify-between py-2 text-base font-bold whitespace-nowrap xl:mr-0 xl:inline-flex xl:px-1 xl:font-medium dark:text-white"
                               }
                             >
                               {t(menuItem.title)}
                               <span
-                                className={`transition-transform duration-200 lg:group-hover:rotate-180 ${
+                                className={`transition-transform duration-200 xl:group-hover:rotate-180 ${
                                   openIndex === menuIndex && navbarOpen
-                                    ? "max-lg:rotate-180"
+                                    ? "max-xl:rotate-180"
                                     : ""
                                 }`}
                               >
@@ -188,9 +188,9 @@ const Header = () => {
                               </span>
                             </p>
                             <div
-                              className={`submenu before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] relative top-full left-0 z-30 min-w-[176px] bg-white transition-[opacity,transform] duration-150 dark:bg-dark lg:absolute lg:-left-3.5 lg:invisible lg:-translate-y-1 lg:rounded-lg lg:border lg:border-stroke-stroke lg:bg-white lg:p-1.5 lg:opacity-0 lg:shadow-lg lg:dark:border-stroke-dark lg:dark:bg-gray-dark lg:dark:shadow-black/40 ${
+                              className={`submenu before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] relative top-full left-0 z-30 min-w-[176px] bg-white transition-[opacity,transform] duration-150 dark:bg-dark xl:absolute xl:-left-3.5 xl:invisible xl:-translate-y-1 xl:rounded-lg xl:border xl:border-stroke-stroke xl:bg-white xl:p-1.5 xl:opacity-0 xl:shadow-lg xl:dark:border-stroke-dark xl:dark:bg-gray-dark xl:dark:shadow-black/40 ${
                                 openIndex === menuIndex && navbarOpen
-                                  ? "block lg:group-hover:visible lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+                                  ? "block xl:group-hover:visible xl:group-hover:translate-y-0 xl:group-hover:opacity-100"
                                   : "hidden"
                               }`}
                             >
@@ -230,7 +230,7 @@ const Header = () => {
                   </ul>
                 </nav>
               </div>
-              <div className="flex shrink-0 items-center justify-end pr-16 lg:pr-0">
+              <div className="flex shrink-0 items-center justify-end pr-16 xl:pr-0">
                 {/* The homepage has its own large search box. */}
                 {pathname !== "/" && <HeaderSearch />}
                 <SyncButton />
