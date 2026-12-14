@@ -199,7 +199,6 @@
                 "Chenhao Sun (孙晨皓)",
                 "Dhruv Ambastha",
                 "Elliott Kobelansky",
-                "Gavriel Johann Arcilla",
                 "Heejun Kim (김희준)",
                 "Hyunseung Ko (고현승)",
                 "Phoebe Tucker",
@@ -11351,6 +11350,17 @@
     "GAAN": [
         [
             [
+                "D' R U' R' D2 R' D' R2 D R' U D' R'"
+            ],
+            [
+                "Andrew Tan Jing Bang",
+                "Andy Wong",
+                "Gavriel Johann Arcilla",
+                "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
                 "D R U' D' R U R' D R2 U' R U R D'"
             ],
             [
@@ -11358,28 +11368,9 @@
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)"
             ]
-        ],
-        [
-            [
-                "D' R U' R' D2 R' D' R2 D R' U D' R'"
-            ],
-            [
-                "Andrew Tan Jing Bang",
-                "Andy Wong",
-                "Jonghyun Kim (김종현)"
-            ]
         ]
     ],
     "GAAO": [
-        [
-            [
-                "U' R U R' D2 R' D' R2 D R' U D' R' D' R U2 R' U"
-            ],
-            [
-                "Andrew Tan Jing Bang",
-                "Andy Wong"
-            ]
-        ],
         [
             [
                 "D2 R' U' D' R2 U R' D R U' D' R2 D R U R D2"
@@ -11387,6 +11378,15 @@
             [
                 "Jonghyun Kim (김종현)",
                 "Yangyang Shen (沈炀炀)"
+            ]
+        ],
+        [
+            [
+                "U' R U R' D2 R' D' R2 D R' U D' R' D' R U2 R' U"
+            ],
+            [
+                "Andrew Tan Jing Bang",
+                "Andy Wong"
             ]
         ],
         [
@@ -11453,6 +11453,7 @@
                 "Andrew Tan Jing Bang",
                 "Andy Wong",
                 "Dhruv Ambastha",
+                "Gavriel Johann Arcilla",
                 "Jonghyun Kim (김종현)"
             ]
         ],
@@ -11558,6 +11559,7 @@
             [
                 "Andrew Tan Jing Bang",
                 "Andy Wong",
+                "Gavriel Johann Arcilla",
                 "Jonghyun Kim (김종현)"
             ]
         ],
@@ -11923,18 +11925,18 @@
         ],
         [
             [
-                "R U D R2 U' R U R2 D' R U R U R' U' R2 U' R'"
-            ],
-            [
-                "Yangyang Shen (沈炀炀)"
-            ]
-        ],
-        [
-            [
                 "R U' R2 F D R2 D' R' U D R' D' R U' R' F' R U R'"
             ],
             [
                 "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
+                "R U D R2 U' R U R2 D' R U R U R' U' R2 U' R'"
+            ],
+            [
+                "Yangyang Shen (沈炀炀)"
             ]
         ],
         [
@@ -12002,20 +12004,20 @@
     "GADT": [
         [
             [
-                "L U' R' U L' U' R U2 R' U' R U2 R' U' R U2"
-            ],
-            [
-                "Andrew Tan Jing Bang",
-                "Andy Wong"
-            ]
-        ],
-        [
-            [
                 "D2 R' D R U R' D' R F R U R' U R U2 R' F' D2"
             ],
             [
                 "Jonghyun Kim (김종현)",
                 "Yangyang Shen (沈炀炀)"
+            ]
+        ],
+        [
+            [
+                "L U' R' U L' U' R U2 R' U' R U2 R' U' R U2"
+            ],
+            [
+                "Andrew Tan Jing Bang",
+                "Andy Wong"
             ]
         ],
         [
@@ -12107,18 +12109,18 @@
         ],
         [
             [
-                "D' R' U2 R U' F R' U2 R U2 F' U2 R' U R U' D"
-            ],
-            [
-                "Yangyang Shen (沈炀炀)"
-            ]
-        ],
-        [
-            [
                 "U' D' R U2 R' L' U R U2 R' U L U' R U' R' U2 D"
             ],
             [
                 "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
+                "D' R' U2 R U' F R' U2 R U2 F' U2 R' U R U' D"
+            ],
+            [
+                "Yangyang Shen (沈炀炀)"
             ]
         ],
         [
@@ -12158,31 +12160,22 @@
         ],
         [
             [
-                "U2 D' R' D F R2 U' R' U' R U R' F' R U R' U R' D' R D"
-            ],
-            [
-                "Yangyang Shen (沈炀炀)"
-            ]
-        ],
-        [
-            [
                 "U R U' R' U2 F' R U R' U' R' F R U R U2 R' U2"
             ],
             [
                 "Jonghyun Kim (김종현)"
             ]
+        ],
+        [
+            [
+                "U2 D' R' D F R2 U' R' U' R U R' F' R U R' U R' D' R D"
+            ],
+            [
+                "Yangyang Shen (沈炀炀)"
+            ]
         ]
     ],
     "GADZ": [
-        [
-            [
-                "U M' U R U' r' U' R U B U' B' U2 R' U"
-            ],
-            [
-                "Andrew Tan Jing Bang",
-                "Andy Wong"
-            ]
-        ],
         [
             [
                 "D' R' D R U R' D' R F R U R' U R U2 R' F' D"
@@ -12190,6 +12183,15 @@
             [
                 "Jonghyun Kim (김종현)",
                 "Yangyang Shen (沈炀炀)"
+            ]
+        ],
+        [
+            [
+                "U M' U R U' r' U' R U B U' B' U2 R' U"
+            ],
+            [
+                "Andrew Tan Jing Bang",
+                "Andy Wong"
             ]
         ],
         [
@@ -12462,6 +12464,14 @@
         ],
         [
             [
+                "x' R2 U2 R' U2 R' F R F' L F' L' F R' F' x"
+            ],
+            [
+                "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
                 "R U R' F' R U R' U R' D' R U R' D R U R' F R2 U' R' U'"
             ],
             [
@@ -12482,14 +12492,6 @@
             ],
             [
                 "Yangyang Shen (沈炀炀)"
-            ]
-        ],
-        [
-            [
-                "x' R2 U2 R' U2 R' F R F' L F' L' F R' F' x"
-            ],
-            [
-                "Jonghyun Kim (김종현)"
             ]
         ]
     ],
@@ -12536,20 +12538,20 @@
     "GAGN": [
         [
             [
-                "U D R U' R' U2 R' D' R U' R' D R U R U' R' U2 D'"
-            ],
-            [
-                "Max Hilliard",
-                "Yangyang Shen (沈炀炀)"
-            ]
-        ],
-        [
-            [
                 "D R' D' R2 U R' F' R U R' U' R' F R2 U' R' U' R' D R D'"
             ],
             [
                 "Daniel Wallin",
                 "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
+                "U D R U' R' U2 R' D' R U' R' D R U R U' R' U2 D'"
+            ],
+            [
+                "Max Hilliard",
+                "Yangyang Shen (沈炀炀)"
             ]
         ],
         [
@@ -12621,20 +12623,20 @@
         ],
         [
             [
-                "U' D' R U R U' R2 D R' U R U' D' R U D"
-            ],
-            [
-                "Yangyang Shen (沈炀炀)",
-                "Yifan Wang (王逸帆)"
-            ]
-        ],
-        [
-            [
                 "R' D2 R2 U R' F' R U R' U' R' F R2 U' R' U' R' D2 R"
             ],
             [
                 "Gavriel Johann Arcilla",
                 "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
+                "U' D' R U R U' R2 D R' U R U' D' R U D"
+            ],
+            [
+                "Yangyang Shen (沈炀炀)",
+                "Yifan Wang (王逸帆)"
             ]
         ],
         [
@@ -12861,18 +12863,18 @@
         ],
         [
             [
-                "D' R D R' D' R U' R' U R' F2 R2 U' R2 U F2 D"
-            ],
-            [
-                "Yangyang Shen (沈炀炀)"
-            ]
-        ],
-        [
-            [
                 "D' R' U' R D2 R D R2 D' R U' D R D R' U2 R D"
             ],
             [
                 "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
+                "D' R D R' D' R U' R' U R' F2 R2 U' R2 U F2 D"
+            ],
+            [
+                "Yangyang Shen (沈炀炀)"
             ]
         ],
         [
@@ -14923,20 +14925,20 @@
     "GAWP": [
         [
             [
-                "D2 R U' D R2 U' R U R2 U' D' R U R' U R' D2"
-            ],
-            [
-                "Daniel Wallin",
-                "Tobias Peter"
-            ]
-        ],
-        [
-            [
                 "D2 R U' D R2 U' R D' R' U D R2 D' R' U R' D2"
             ],
             [
                 "Andy Wong",
                 "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
+                "D2 R U' D R2 U' R U R2 U' D' R U R' U R' D2"
+            ],
+            [
+                "Daniel Wallin",
+                "Tobias Peter"
             ]
         ],
         [
@@ -15154,20 +15156,20 @@
     "GAXM": [
         [
             [
-                "D R U' D R2 U' R U R2 U' D' R U R' U R' D'"
-            ],
-            [
-                "Daniel Wallin",
-                "Tobias Peter"
-            ]
-        ],
-        [
-            [
                 "D R U' D R2 U' R D' R' U D R2 D' R' U R' D'"
             ],
             [
                 "Graham Siggins",
                 "Jonghyun Kim (김종현)"
+            ]
+        ],
+        [
+            [
+                "D R U' D R2 U' R U R2 U' D' R U R' U R' D'"
+            ],
+            [
+                "Daniel Wallin",
+                "Tobias Peter"
             ]
         ],
         [
@@ -16626,7 +16628,8 @@
             [
                 "Gavriel Johann Arcilla",
                 "Howie Craig",
-                "Israel Fraga da Silva"
+                "Israel Fraga da Silva",
+                "Rehan Cedrick L. Pascor"
             ]
         ],
         [
@@ -18395,7 +18398,8 @@
             ],
             [
                 "Howie Craig",
-                "Israel Fraga da Silva"
+                "Israel Fraga da Silva",
+                "Rehan Cedrick L. Pascor"
             ]
         ],
         [
