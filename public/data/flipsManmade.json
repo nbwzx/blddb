@@ -2520,25 +2520,6 @@
     "EY": [
         [
             [
-                "L E2 L' U' L E2 L2 E L U L' E' L"
-            ],
-            [
-                "Andrew Tan Jing Bang",
-                "Deni Mintsaev",
-                "Elliott Kobelansky",
-                "Kai Yamamoto (山本快)",
-                "Keiichiro Taira (平佳一郎)",
-                "Max Hilliard",
-                "Michael Tripodi",
-                "Neel Gore",
-                "Yuki Tsuneyoshi (恒吉優紀)"
-            ],
-            [
-                "L E2 L':[U',L E2 L2 E L]"
-            ]
-        ],
-        [
-            [
                 "L' E L U' L' E' L2 E2 L' U L E2 L'"
             ],
             [
@@ -2554,6 +2535,25 @@
             ],
             [
                 "L' E L:[U',L' E' L2 E2 L']"
+            ]
+        ],
+        [
+            [
+                "L E2 L' U' L E2 L2 E L U L' E' L"
+            ],
+            [
+                "Andrew Tan Jing Bang",
+                "Deni Mintsaev",
+                "Elliott Kobelansky",
+                "Kai Yamamoto (山本快)",
+                "Keiichiro Taira (平佳一郎)",
+                "Max Hilliard",
+                "Michael Tripodi",
+                "Neel Gore",
+                "Yuki Tsuneyoshi (恒吉優紀)"
+            ],
+            [
+                "L E2 L':[U',L E2 L2 E L]"
             ]
         ],
         [
@@ -3307,6 +3307,7 @@
                 "Keiichiro Taira (平佳一郎)",
                 "Michael Tripodi",
                 "Neel Gore",
+                "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
                 "Tobias Peter",
@@ -3328,8 +3329,7 @@
                 "Daniel Wallin",
                 "Elliott Kobelansky",
                 "Jonghyun Kim (김종현)",
-                "Max Hilliard",
-                "Phoebe Tucker"
+                "Max Hilliard"
             ],
             [
                 "U R' E R:[U',R' E' R2 E2 R']"
@@ -4103,7 +4103,6 @@
                 "Daniel Wallin",
                 "Graham Siggins",
                 "Jonghyun Kim (김종현)",
-                "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
                 "Tobias Peter"
@@ -4153,6 +4152,18 @@
         ],
         [
             [
+                "S' R E' R2 E R2 B2 R' S' R B2 R' S2"
+            ],
+            [
+                "Dylan Wang",
+                "Phoebe Tucker"
+            ],
+            [
+                "Not found."
+            ]
+        ],
+        [
+            [
                 "u E' L' E' L2 E L' E L' E L2 E' L' u'"
             ],
             [
@@ -4182,17 +4193,6 @@
             ],
             [
                 "E':[E' L' E' L,L E L' E]"
-            ]
-        ],
-        [
-            [
-                "S' R E' R2 E R2 B2 R' S' R B2 R' S2"
-            ],
-            [
-                "Dylan Wang"
-            ],
-            [
-                "Not found."
             ]
         ]
     ],
@@ -4812,14 +4812,16 @@
         ],
         [
             [
-                "S' U R' S' R U R' S R2 S2 R' U' R S2 R' U' S"
+                "S L' E L2 E' L2 B2 L S L' B2 L S2",
+                "S L' E L2 E' r' L' U2 r S r' U2 r S2"
             ],
             [
-                "Hyunseung Ko (고현승)",
+                "Dylan Wang",
                 "Phoebe Tucker"
             ],
             [
-                "S' U R' S' R:[U,R' S R2 S2 R']"
+                "Not found.",
+                "Not found."
             ]
         ],
         [
@@ -4868,13 +4870,13 @@
         ],
         [
             [
-                "S L' E L2 E' L2 B2 L S L' B2 L S2"
+                "S' U R' S' R U R' S R2 S2 R' U' R S2 R' U' S"
             ],
             [
-                "Dylan Wang"
+                "Hyunseung Ko (고현승)"
             ],
             [
-                "Not found."
+                "S' U R' S' R:[U,R' S R2 S2 R']"
             ]
         ]
     ],

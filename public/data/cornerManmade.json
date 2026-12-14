@@ -1427,7 +1427,6 @@
                 "Masato Fujiwara (藤原正人)",
                 "Max Hilliard",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
                 "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
@@ -1436,6 +1435,18 @@
             ],
             [
                 "U R' U:[R D' R',U2]"
+            ]
+        ],
+        [
+            [
+                "R U R' U R D' R' U2 R D R' U R U' R'"
+            ],
+            [
+                "Phoebe Tucker",
+                "Yifan Wang (王逸帆)"
+            ],
+            [
+                "R U R' U:[R D' R',U2]"
             ]
         ],
         [
@@ -1460,17 +1471,6 @@
             ],
             [
                 "F:[R' D2 R,U2]"
-            ]
-        ],
-        [
-            [
-                "R U R' U R D' R' U2 R D R' U R U' R'"
-            ],
-            [
-                "Yifan Wang (王逸帆)"
-            ],
-            [
-                "R U R' U:[R D' R',U2]"
             ]
         ],
         [
@@ -3251,17 +3251,6 @@
         ],
         [
             [
-                "F' R U R D2 R' U' R D2 R2 F"
-            ],
-            [
-                "Yiwei Liu (刘伊玮)"
-            ],
-            [
-                "F' R:[U,R D2 R']"
-            ]
-        ],
-        [
-            [
                 "U2 D' R' U R U' R' D R U R' U' D' R U2 D"
             ],
             [
@@ -3269,6 +3258,17 @@
             ],
             [
                 "U2 D' R' U:[R U' R',D]"
+            ]
+        ],
+        [
+            [
+                "F' R U R D2 R' U' R D2 R2 F"
+            ],
+            [
+                "Yiwei Liu (刘伊玮)"
+            ],
+            [
+                "F' R:[U,R D2 R']"
             ]
         ],
         [
@@ -6581,7 +6581,6 @@
                 "Masato Fujiwara (藤原正人)",
                 "Max Hilliard",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
                 "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
@@ -6590,6 +6589,18 @@
             ],
             [
                 "U R' U':[R D' R',U2]"
+            ]
+        ],
+        [
+            [
+                "R U R' U' R D' R' U2 R D R' U' R U' R'"
+            ],
+            [
+                "Phoebe Tucker",
+                "Yifan Wang (王逸帆)"
+            ],
+            [
+                "R U R' U':[R D' R',U2]"
             ]
         ],
         [
@@ -6626,17 +6637,6 @@
             ],
             [
                 "F:[U2,R' D2 R]"
-            ]
-        ],
-        [
-            [
-                "R U R' U' R D' R' U2 R D R' U' R U' R'"
-            ],
-            [
-                "Yifan Wang (王逸帆)"
-            ],
-            [
-                "R U R' U':[R D' R',U2]"
             ]
         ],
         [
@@ -25125,26 +25125,6 @@
     "GCT": [
         [
             [
-                "R' U' R2 D R' U R D' R' U' R' U R"
-            ],
-            [
-                "Andrew Tan Jing Bang",
-                "Chenhao Sun (孙晨皓)",
-                "Elliott Kobelansky",
-                "Graham Siggins",
-                "Hyunseung Ko (고현승)",
-                "Phoebe Tucker",
-                "Yangyang Shen (沈炀炀)",
-                "Yifan Wang (王逸帆)",
-                "Yiwei Liu (刘伊玮)",
-                "Yuki Tsuneyoshi (恒吉優紀)"
-            ],
-            [
-                "R' U' R:[R D R',U]"
-            ]
-        ],
-        [
-            [
                 "U' D R U R D' R' U' R D R2 U D'"
             ],
             [
@@ -25161,6 +25141,26 @@
             ],
             [
                 "U' D R:[U,R D' R']"
+            ]
+        ],
+        [
+            [
+                "R' U' R2 D R' U R D' R' U' R' U R"
+            ],
+            [
+                "Andrew Tan Jing Bang",
+                "Chenhao Sun (孙晨皓)",
+                "Elliott Kobelansky",
+                "Graham Siggins",
+                "Hyunseung Ko (고현승)",
+                "Phoebe Tucker",
+                "Yangyang Shen (沈炀炀)",
+                "Yifan Wang (王逸帆)",
+                "Yiwei Liu (刘伊玮)",
+                "Yuki Tsuneyoshi (恒吉優紀)"
+            ],
+            [
+                "R' U' R:[R D R',U]"
             ]
         ],
         [
@@ -33698,18 +33698,6 @@
         ],
         [
             [
-                "U D R U' R2 D R U2 R' D' R U2 R U R' U' D'"
-            ],
-            [
-                "Rehan Cedrick L. Pascor",
-                "Yangyang Shen (沈炀炀)"
-            ],
-            [
-                "U D R U' R':[R' D R,U2]"
-            ]
-        ],
-        [
-            [
                 "R' F' D2 R U' R' D2 R U R' F R"
             ],
             [
@@ -33718,6 +33706,18 @@
             ],
             [
                 "R' F':[D2,R U' R']"
+            ]
+        ],
+        [
+            [
+                "U D R U' R2 D R U2 R' D' R U2 R U R' U' D'"
+            ],
+            [
+                "Rehan Cedrick L. Pascor",
+                "Yangyang Shen (沈炀炀)"
+            ],
+            [
+                "U D R U' R':[R' D R,U2]"
             ]
         ],
         [
@@ -33934,20 +33934,6 @@
         ],
         [
             [
-                "U D2 R U R' D2 R U' R' U'"
-            ],
-            [
-                "Gavriel Johann Arcilla",
-                "Marcell Endrey",
-                "Phoebe Tucker",
-                "Rehan Cedrick L. Pascor"
-            ],
-            [
-                "U:[D2,R U R']"
-            ]
-        ],
-        [
-            [
                 "R U' R' U' R D' R' U R U D R'"
             ],
             [
@@ -33958,6 +33944,20 @@
             ],
             [
                 "R U':[R' U' R,D']"
+            ]
+        ],
+        [
+            [
+                "U D2 R U R' D2 R U' R' U'"
+            ],
+            [
+                "Gavriel Johann Arcilla",
+                "Marcell Endrey",
+                "Phoebe Tucker",
+                "Rehan Cedrick L. Pascor"
+            ],
+            [
+                "U:[D2,R U R']"
             ]
         ],
         [
@@ -37276,17 +37276,6 @@
         ],
         [
             [
-                "R' D R' F' R D' R' D F D' R2"
-            ],
-            [
-                "Yangyang Shen (沈炀炀)"
-            ],
-            [
-                "R' D R':[F',R D' R' D]"
-            ]
-        ],
-        [
-            [
                 "l U D' R D R' U' R D' R' D l'"
             ],
             [
@@ -37294,6 +37283,17 @@
             ],
             [
                 "l D':[U,R D R']"
+            ]
+        ],
+        [
+            [
+                "R' D R' F' R D' R' D F D' R2"
+            ],
+            [
+                "Yangyang Shen (沈炀炀)"
+            ],
+            [
+                "R' D R':[F',R D' R' D]"
             ]
         ],
         [
@@ -37339,18 +37339,6 @@
         ],
         [
             [
-                "U D R U' R' U2 R' D R U2 R' D' R2 U R' U' D'"
-            ],
-            [
-                "Rehan Cedrick L. Pascor",
-                "Yangyang Shen (沈炀炀)"
-            ],
-            [
-                "U D R U' R':[U2,R' D R]"
-            ]
-        ],
-        [
-            [
                 "R' F' R U' R' D2 R U R' D2 F R"
             ],
             [
@@ -37359,6 +37347,18 @@
             ],
             [
                 "R' F':[R U' R',D2]"
+            ]
+        ],
+        [
+            [
+                "U D R U' R' U2 R' D R U2 R' D' R2 U R' U' D'"
+            ],
+            [
+                "Rehan Cedrick L. Pascor",
+                "Yangyang Shen (沈炀炀)"
+            ],
+            [
+                "U D R U' R':[U2,R' D R]"
             ]
         ],
         [
@@ -40415,20 +40415,6 @@
         ],
         [
             [
-                "U R U R' D2 R U' R' U' D2"
-            ],
-            [
-                "Gavriel Johann Arcilla",
-                "Marcell Endrey",
-                "Phoebe Tucker",
-                "Rehan Cedrick L. Pascor"
-            ],
-            [
-                "U:[R U R',D2]"
-            ]
-        ],
-        [
-            [
                 "R U' D' R' U' R D R' U R U R'"
             ],
             [
@@ -40439,6 +40425,20 @@
             ],
             [
                 "R U':[D',R' U' R]"
+            ]
+        ],
+        [
+            [
+                "U R U R' D2 R U' R' U' D2"
+            ],
+            [
+                "Gavriel Johann Arcilla",
+                "Marcell Endrey",
+                "Phoebe Tucker",
+                "Rehan Cedrick L. Pascor"
+            ],
+            [
+                "U:[R U R',D2]"
             ]
         ],
         [
@@ -42729,6 +42729,7 @@
                 "Max Hilliard",
                 "Neel Gore",
                 "Oliver Fritz",
+                "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
                 "Timothy Loh",
                 "Tobias Peter",
@@ -42761,7 +42762,6 @@
                 "Jack Cai",
                 "Lucas Benito Rolando",
                 "Mengfei Shen (沈梦非)",
-                "Rehan Cedrick L. Pascor",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)"
             ],
             [
@@ -45522,24 +45522,6 @@
         ],
         [
             [
-                "f' U R' D R U2 R' D' R U f"
-            ],
-            [
-                "Aleksander Bober",
-                "Alex Kwok",
-                "Anto Kam (甘浩東)",
-                "Daniel Lin",
-                "Dhruv Ambastha",
-                "Hyunseung Ko (고현승)",
-                "Phoebe Tucker",
-                "Rehan Cedrick L. Pascor"
-            ],
-            [
-                "f' U:[R' D R,U2]"
-            ]
-        ],
-        [
-            [
                 "R' D' R U' D R' D' R U2 R' D R U' D' R' D R"
             ],
             [
@@ -45554,6 +45536,24 @@
             ],
             [
                 "R' D' R U' D:[R' D' R,U2]"
+            ]
+        ],
+        [
+            [
+                "f' U R' D R U2 R' D' R U f"
+            ],
+            [
+                "Aleksander Bober",
+                "Alex Kwok",
+                "Anto Kam (甘浩東)",
+                "Daniel Lin",
+                "Dhruv Ambastha",
+                "Hyunseung Ko (고현승)",
+                "Phoebe Tucker",
+                "Rehan Cedrick L. Pascor"
+            ],
+            [
+                "f' U:[R' D R,U2]"
             ]
         ],
         [
@@ -47251,6 +47251,7 @@
                 "Mengfei Shen (沈梦非)",
                 "Neel Gore",
                 "Oliver Fritz",
+                "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
                 "Timothy Loh",
                 "Tobias Peter",
@@ -47283,7 +47284,6 @@
                 "Liren Sun (孙立仁)",
                 "Lucas Benito Rolando",
                 "Mengfei Shen (沈梦非)",
-                "Rehan Cedrick L. Pascor",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)"
             ],
             [
@@ -47901,6 +47901,7 @@
                 "Rehan Cedrick L. Pascor",
                 "Roman Strakhov",
                 "Shuto Ueno (上野柊斗)",
+                "Tobias Peter",
                 "Tommy Cherry",
                 "Xi Lu (鲁曦)",
                 "Xin Shi (石欣)",
@@ -47911,24 +47912,6 @@
             ],
             [
                 "R' U D R:[R U' R',D']"
-            ]
-        ],
-        [
-            [
-                "R' U' D' R' U' R' D R U R' D' R2 U D R"
-            ],
-            [
-                "Abhijeet Ghodgaonkar (अभिजीत घोडगावकर)",
-                "Graham Siggins",
-                "Keiichiro Taira (平佳一郎)",
-                "Masato Fujiwara (藤原正人)",
-                "Oliver Fritz",
-                "Shinji Mochizuki (望月真司)",
-                "Tobias Peter",
-                "Vishwanath Jeyaraman"
-            ],
-            [
-                "R' U' D' R':[U',R' D R]"
             ]
         ],
         [
@@ -47947,6 +47930,23 @@
             ],
             [
                 "R D R':[R' D2 R,U2]"
+            ]
+        ],
+        [
+            [
+                "R' U' D' R' U' R' D R U R' D' R2 U D R"
+            ],
+            [
+                "Abhijeet Ghodgaonkar (अभिजीत घोडगावकर)",
+                "Graham Siggins",
+                "Keiichiro Taira (平佳一郎)",
+                "Masato Fujiwara (藤原正人)",
+                "Oliver Fritz",
+                "Shinji Mochizuki (望月真司)",
+                "Vishwanath Jeyaraman"
+            ],
+            [
+                "R' U' D' R':[U',R' D R]"
             ]
         ],
         [
@@ -50094,6 +50094,7 @@
                 "Max Hilliard",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Phoebe Tucker",
                 "Ryota Futagami (二神亮太)",
                 "Sebastiano Tronto",
@@ -50136,7 +50137,6 @@
                 "Leonardo Ezequiel Cruz",
                 "Mark Rivers",
                 "Mengfei Shen (沈梦非)",
-                "Neel Gore",
                 "Rehan Cedrick L. Pascor",
                 "Roman Strakhov",
                 "Ryota Futagami (二神亮太)",
@@ -52033,7 +52033,6 @@
                 "Max Hilliard",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
-                "Neel Gore",
                 "Oliver Fritz",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
@@ -52090,6 +52089,7 @@
                 "Hongjie Zhang (张鸿杰)",
                 "Israel Fraga da Silva",
                 "Kevin Matthews",
+                "Neel Gore",
                 "Phoebe Tucker",
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)",
@@ -53059,8 +53059,10 @@
                 "Keiichiro Taira (平佳一郎)",
                 "Kevin Matthews",
                 "Mengfei Shen (沈梦非)",
+                "Neel Gore",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
+                "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)",
                 "Yuki Tsuneyoshi (恒吉優紀)",
@@ -53091,9 +53093,7 @@
                 "Mark Rivers",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
-                "Neel Gore",
                 "Shinji Mochizuki (望月真司)",
-                "Tobias Peter",
                 "Vishwanath Jeyaraman",
                 "Xi Lu (鲁曦)",
                 "Xin Shi (石欣)"
@@ -53215,6 +53215,7 @@
                 "Michael Tripodi",
                 "Neel Gore",
                 "Oliver Fritz",
+                "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
                 "Tobias Peter",
                 "Xi Lu (鲁曦)",
@@ -53240,7 +53241,6 @@
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
-                "Rehan Cedrick L. Pascor",
                 "Sebastiano Tronto",
                 "Yangyang Shen (沈炀炀)",
                 "Yiwei Liu (刘伊玮)",
@@ -57444,6 +57444,7 @@
                 "Max Hilliard",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Phoebe Tucker",
                 "Ryota Futagami (二神亮太)",
                 "Sebastiano Tronto",
@@ -57485,7 +57486,6 @@
                 "Leonardo Ezequiel Cruz",
                 "Mark Rivers",
                 "Mengfei Shen (沈梦非)",
-                "Neel Gore",
                 "Rehan Cedrick L. Pascor",
                 "Roman Strakhov",
                 "Ryota Futagami (二神亮太)",
@@ -58112,10 +58112,12 @@
                 "Masato Fujiwara (藤原正人)",
                 "Max Hilliard",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Oliver Fritz",
                 "Shuto Ueno (上野柊斗)",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
                 "Timothy Loh",
+                "Tobias Peter",
                 "Tommy Cherry",
                 "Vishwanath Jeyaraman",
                 "Xin Shi (石欣)",
@@ -58137,10 +58139,8 @@
                 "Heejun Kim (김희준)",
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
-                "Neel Gore",
                 "Roman Strakhov",
                 "Sebastiano Tronto",
-                "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
                 "Yuki Tsuneyoshi (恒吉優紀)",
                 "Zhi Qiao (乔智)"
@@ -59353,6 +59353,7 @@
                 "Rehan Cedrick L. Pascor",
                 "Roman Strakhov",
                 "Shuto Ueno (上野柊斗)",
+                "Tobias Peter",
                 "Tommy Cherry",
                 "Xi Lu (鲁曦)",
                 "Xin Shi (石欣)",
@@ -59393,7 +59394,6 @@
                 "Keiichiro Taira (平佳一郎)",
                 "Oliver Fritz",
                 "Shinji Mochizuki (望月真司)",
-                "Tobias Peter",
                 "Vishwanath Jeyaraman"
             ],
             [
@@ -61958,6 +61958,7 @@
                 "Neel Gore",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
+                "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)",
                 "Yuki Tsuneyoshi (恒吉優紀)",
@@ -61989,7 +61990,6 @@
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
                 "Shinji Mochizuki (望月真司)",
-                "Tobias Peter",
                 "Vishwanath Jeyaraman",
                 "Xi Lu (鲁曦)",
                 "Xin Shi (石欣)"
@@ -62389,6 +62389,7 @@
                 "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
+                "Tobias Peter",
                 "Xin Shi (石欣)",
                 "Ziyi Xu (徐梓翼)"
             ],
@@ -62409,7 +62410,6 @@
                 "Leonardo Ezequiel Cruz",
                 "Mengfei Shen (沈梦非)",
                 "Oliver Fritz",
-                "Tobias Peter",
                 "Tommy Cherry",
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
@@ -63069,7 +63069,6 @@
                 "Sebastiano Tronto",
                 "Shuto Ueno (上野柊斗)",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
-                "Tobias Peter",
                 "Tommy Cherry",
                 "Vishwanath Jeyaraman",
                 "Xi Lu (鲁曦)",
@@ -63103,6 +63102,7 @@
                 "Kevin Matthews",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
+                "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)",
                 "Yiwei Liu (刘伊玮)",
@@ -63923,6 +63923,7 @@
                 "Michael Tripodi",
                 "Neel Gore",
                 "Oliver Fritz",
+                "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
                 "Tobias Peter",
                 "Xi Lu (鲁曦)",
@@ -63948,7 +63949,6 @@
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
-                "Rehan Cedrick L. Pascor",
                 "Sebastiano Tronto",
                 "Yangyang Shen (沈炀炀)",
                 "Yiwei Liu (刘伊玮)",
@@ -64362,6 +64362,7 @@
                 "Jonghyun Kim (김종현)",
                 "Keiichiro Taira (平佳一郎)",
                 "Leonardo Ezequiel Cruz",
+                "Neel Gore",
                 "Oliver Fritz",
                 "Rehan Cedrick L. Pascor",
                 "Roman Strakhov",
@@ -64389,7 +64390,6 @@
                 "Masato Fujiwara (藤原正人)",
                 "Max Hilliard",
                 "Michael Tripodi",
-                "Neel Gore",
                 "Rehan Cedrick L. Pascor",
                 "Sebastiano Tronto",
                 "Vishwanath Jeyaraman",
@@ -66697,6 +66697,7 @@
                 "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
+                "Tobias Peter",
                 "Xin Shi (石欣)",
                 "Ziyi Xu (徐梓翼)"
             ],
@@ -66717,7 +66718,6 @@
                 "Leonardo Ezequiel Cruz",
                 "Mengfei Shen (沈梦非)",
                 "Oliver Fritz",
-                "Tobias Peter",
                 "Tommy Cherry",
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
@@ -67065,6 +67065,7 @@
                 "Kevin Matthews",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
@@ -67095,7 +67096,6 @@
                 "Leonardo Ezequiel Cruz",
                 "Masato Fujiwara (藤原正人)",
                 "Mengfei Shen (沈梦非)",
-                "Neel Gore",
                 "Oliver Fritz",
                 "Sebastiano Tronto",
                 "Shuto Ueno (上野柊斗)",
@@ -67600,6 +67600,7 @@
                 "Max Hilliard",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Oliver Fritz",
                 "Shuto Ueno (上野柊斗)",
                 "Tobias Peter",
@@ -67648,6 +67649,7 @@
                 "Jonghyun Kim (김종현)",
                 "Kevin Matthews",
                 "Phoebe Tucker",
+                "Rehan Cedrick L. Pascor",
                 "Yifan Wang (王逸帆)",
                 "Yiwei Liu (刘伊玮)",
                 "Zhi Qiao (乔智)"
@@ -67680,19 +67682,6 @@
         ],
         [
             [
-                "U D' R2 U' R' D R U R' D' R' U' D"
-            ],
-            [
-                "Bpaul Paul",
-                "Heejun Kim (김희준)",
-                "Neel Gore"
-            ],
-            [
-                "U D' R:[R U' R',D]"
-            ]
-        ],
-        [
-            [
                 "R B R' U2 R' D' R U' R' D R U' R B' R'"
             ],
             [
@@ -67702,6 +67691,18 @@
             ],
             [
                 "R B R' U:[U,R' D' R]"
+            ]
+        ],
+        [
+            [
+                "U D' R2 U' R' D R U R' D' R' U' D"
+            ],
+            [
+                "Bpaul Paul",
+                "Heejun Kim (김희준)"
+            ],
+            [
+                "U D' R:[R U' R',D]"
             ]
         ],
         [
@@ -69363,6 +69364,7 @@
                 "Max Hilliard",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Oliver Fritz",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
@@ -69396,7 +69398,6 @@
                 "Hyunseung Ko (고현승)",
                 "Jack Cai",
                 "Mengfei Shen (沈梦非)",
-                "Neel Gore",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
                 "Tommy Cherry",
                 "Xin Shi (石欣)"
@@ -69461,6 +69462,7 @@
                 "Joey Gouly",
                 "Leonardo Ezequiel Cruz",
                 "Mengfei Shen (沈梦非)",
+                "Neel Gore",
                 "Oliver Fritz",
                 "Sebastiano Tronto",
                 "Vishwanath Jeyaraman",
@@ -69520,18 +69522,6 @@
         ],
         [
             [
-                "l U' D R D' R' U2 R D R' U' D' l'"
-            ],
-            [
-                "Kevin Matthews",
-                "Neel Gore"
-            ],
-            [
-                "l U' D:[R D' R',U2]"
-            ]
-        ],
-        [
-            [
                 "x' U2 D' R' D R U' R' D' R U' D x"
             ],
             [
@@ -69562,6 +69552,17 @@
             ],
             [
                 "D' R' U:[D',R U R']"
+            ]
+        ],
+        [
+            [
+                "l U' D R D' R' U2 R D R' U' D' l'"
+            ],
+            [
+                "Kevin Matthews"
+            ],
+            [
+                "l U' D:[R D' R',U2]"
             ]
         ]
     ],
@@ -69942,6 +69943,7 @@
                 "Masato Fujiwara (藤原正人)",
                 "Max Hilliard",
                 "Mengfei Shen (沈梦非)",
+                "Neel Gore",
                 "Rehan Cedrick L. Pascor",
                 "Sebastiano Tronto",
                 "Shuto Ueno (上野柊斗)",
@@ -69973,7 +69975,6 @@
                 "Joey Gouly",
                 "Marcell Endrey",
                 "Mengfei Shen (沈梦非)",
-                "Neel Gore",
                 "Phoebe Tucker",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
                 "Timothy Loh"
@@ -70961,6 +70962,7 @@
                 "Shuto Ueno (上野柊斗)",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
                 "Timothy Loh",
+                "Tobias Peter",
                 "Tommy Cherry",
                 "Vishwanath Jeyaraman",
                 "Xin Shi (石欣)",
@@ -70984,7 +70986,6 @@
                 "Jonghyun Kim (김종현)",
                 "Roman Strakhov",
                 "Sebastiano Tronto",
-                "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
                 "Yuki Tsuneyoshi (恒吉優紀)",
                 "Zhi Qiao (乔智)"
@@ -75503,6 +75504,7 @@
                 "Kevin Matthews",
                 "Masato Fujiwara (藤原正人)",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
                 "Shuto Ueno (上野柊斗)",
@@ -75532,7 +75534,6 @@
                 "Joey Gouly",
                 "Leonardo Ezequiel Cruz",
                 "Mengfei Shen (沈梦非)",
-                "Neel Gore",
                 "Oliver Fritz",
                 "Sebastiano Tronto",
                 "Ziyi Xu (徐梓翼)"
@@ -75653,6 +75654,7 @@
                 "Max Hilliard",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Oliver Fritz",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
@@ -75684,7 +75686,6 @@
                 "Heejun Kim (김희준)",
                 "Hyunseung Ko (고현승)",
                 "Jack Cai",
-                "Neel Gore",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
                 "Tommy Cherry",
                 "Xin Shi (石欣)"
@@ -77707,6 +77708,7 @@
                 "Joey Gouly",
                 "Leonardo Ezequiel Cruz",
                 "Mengfei Shen (沈梦非)",
+                "Neel Gore",
                 "Oliver Fritz",
                 "Sebastiano Tronto",
                 "Vishwanath Jeyaraman",
@@ -77766,18 +77768,6 @@
         ],
         [
             [
-                "l U D R D' R' U2 R D R' U D' l'"
-            ],
-            [
-                "Kevin Matthews",
-                "Neel Gore"
-            ],
-            [
-                "l U D:[R D' R',U2]"
-            ]
-        ],
-        [
-            [
                 "U R' U2 D' R D R' U2 R D' R' D R U'"
             ],
             [
@@ -77818,6 +77808,17 @@
             ],
             [
                 "x' D:[R D R',U]"
+            ]
+        ],
+        [
+            [
+                "l U D R D' R' U2 R D R' U D' l'"
+            ],
+            [
+                "Kevin Matthews"
+            ],
+            [
+                "l U D:[R D' R',U2]"
             ]
         ],
         [
@@ -81982,7 +81983,6 @@
                 "Shuto Ueno (上野柊斗)",
                 "Tanai Chaikraveephand (ธนัย ชัยกระวีพันธ์)",
                 "Timothy Loh",
-                "Tobias Peter",
                 "Tommy Cherry",
                 "Vishwanath Jeyaraman",
                 "Xi Lu (鲁曦)",
@@ -82015,6 +82015,7 @@
                 "Kevin Matthews",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
+                "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)",
                 "Yiwei Liu (刘伊玮)",
@@ -84479,6 +84480,7 @@
                 "Masato Fujiwara (藤原正人)",
                 "Max Hilliard",
                 "Michael Tripodi",
+                "Neel Gore",
                 "Oliver Fritz",
                 "Shuto Ueno (上野柊斗)",
                 "Tobias Peter",
@@ -84547,6 +84549,7 @@
                 "Jonghyun Kim (김종현)",
                 "Kevin Matthews",
                 "Phoebe Tucker",
+                "Rehan Cedrick L. Pascor",
                 "Xi Lu (鲁曦)",
                 "Yifan Wang (王逸帆)",
                 "Yiwei Liu (刘伊玮)",
@@ -84555,19 +84558,6 @@
             [
                 "R2 U':[D',R' U R]",
                 "l2 D':[U',R' D R]"
-            ]
-        ],
-        [
-            [
-                "U D' R D R U' R' D' R U R2 U' D"
-            ],
-            [
-                "Bpaul Paul",
-                "Heejun Kim (김희준)",
-                "Neel Gore"
-            ],
-            [
-                "U D' R:[D,R U' R']"
             ]
         ],
         [
@@ -84581,6 +84571,18 @@
             ],
             [
                 "R B R' U:[R' D' R,U]"
+            ]
+        ],
+        [
+            [
+                "U D' R D R U' R' D' R U R2 U' D"
+            ],
+            [
+                "Bpaul Paul",
+                "Heejun Kim (김희준)"
+            ],
+            [
+                "U D' R:[D,R U' R']"
             ]
         ],
         [
@@ -85757,7 +85759,6 @@
                 "Max Hilliard",
                 "Mengfei Shen (沈梦非)",
                 "Michael Tripodi",
-                "Neel Gore",
                 "Oliver Fritz",
                 "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
@@ -85814,6 +85815,7 @@
                 "Hongjie Zhang (张鸿杰)",
                 "Israel Fraga da Silva",
                 "Kevin Matthews",
+                "Neel Gore",
                 "Phoebe Tucker",
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)",
