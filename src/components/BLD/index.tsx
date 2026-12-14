@@ -45,6 +45,10 @@ const manmadeHasAlg = (data: ManmadeRecord, alg: string) =>
   );
 
 type SourceResults = { [name: string]: { "3bld"?: number } };
+type AlgToUrlRecord = Record<
+  string,
+  Array<{ url: string; width: string; height: string }>
+>;
 
 // Same source-time filter as the Table, so a search only counts algs the manmade sheet shows.
 const manmadeShowsAlg = (
@@ -224,6 +228,14 @@ const BLD = ({
             )
           : Promise.resolve({ default: {} as NightmareRecord });
 
+      const algToUrlPromise = loadJsonData<AlgToUrlRecord>(
+        "public/data/algToUrl.json",
+        () =>
+          import("public/data/algToUrl.json") as Promise<{
+            default: AlgToUrlRecord;
+          }>,
+      );
+
       // Web already has these tables bundled; only desktop needs the synced copy.
       const sourcePromise = isDesktop()
         ? Promise.all([
@@ -237,20 +249,20 @@ const BLD = ({
                 default: require("public/data/sourceToResult.json"),
               }),
             ),
-            loadJsonData("public/data/algToUrl.json", () =>
-              Promise.resolve({
-                default: require("public/data/algToUrl.json"),
-              }),
-            ),
           ])
         : null;
 
-      const [manmadeModule, nightmareModule, nightmareSelectedModule] =
-        await Promise.all([
-          manmadePromise,
-          nightmarePromise,
-          nightmareSelectedPromise,
-        ]);
+      const [
+        manmadeModule,
+        nightmareModule,
+        nightmareSelectedModule,
+        algToUrlModule,
+      ] = await Promise.all([
+        manmadePromise,
+        nightmarePromise,
+        nightmareSelectedPromise,
+        algToUrlPromise,
+      ]);
       if (!active) {
         return;
       }
@@ -259,20 +271,20 @@ const BLD = ({
       setManmade(manmadeDataRef.current);
       setNightmare(nightmareDataRef.current);
       setNightmareSelected(nightmareSelectedModule.default);
+      setAlgToUrl(algToUrlModule.default);
 
       sourceResultsRef.current =
         require("public/data/sourceToResult.json") as SourceResults;
 
       if (sourcePromise) {
         try {
-          const [s2u, s2r, a2u] = await sourcePromise;
+          const [s2u, s2r] = await sourcePromise;
           if (!active) {
             return;
           }
           setSourceToUrl(s2u.default);
           setSourceToResult(s2r.default);
           sourceResultsRef.current = s2r.default as SourceResults;
-          setAlgToUrl(a2u.default);
         } catch {
           /* keep bundled snapshot */
         }
@@ -356,9 +368,7 @@ const BLD = ({
   const [sourceToResult, setSourceToResult] = useState(() =>
     require("public/data/sourceToResult.json"),
   );
-  const [algToUrl, setAlgToUrl] = useState(() =>
-    require("public/data/algToUrl.json"),
-  );
+  const [algToUrl, setAlgToUrl] = useState<AlgToUrlRecord>({});
 
   useResponsiveTable(tableRef, divRef, { inputRef, selectRefs, modeRef });
 
