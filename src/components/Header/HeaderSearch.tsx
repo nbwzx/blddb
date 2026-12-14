@@ -150,7 +150,7 @@ const HeaderSearch = () => {
         aria-label={t("common.search")}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="bg-gray-2 dark:bg-dark-bg flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-black md:hidden lg:flex lg:h-14 lg:w-14 2xl:hidden dark:text-white"
+        className="bg-gray-2 dark:bg-dark-bg hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full text-black sm:flex md:hidden lg:flex lg:h-14 lg:w-14 2xl:hidden dark:text-white"
       >
         <SearchIcon className="h-5 w-5 lg:h-6 lg:w-6" />
       </button>
