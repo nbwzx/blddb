@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 export const dynamicParams = false;
 const bigbldCodeTypes = ["wing", "xcenter", "tcenter", "midge"];
 
@@ -35,6 +36,13 @@ export default async function Page({
   if (!bigbldCodeTypes.includes(codeType)) {
     return notFound();
   }
-  // Rendered persistently by BldShell in the layout.
+  preload("/data/algToUrl.json", {
+    as: "fetch",
+    crossOrigin: "anonymous",
+  });
+  preload(`/data/bigbld/${codeType}Manmade.json`, {
+    as: "fetch",
+    crossOrigin: "anonymous",
+  });
   return null;
 }
