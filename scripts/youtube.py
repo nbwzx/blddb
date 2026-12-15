@@ -21,6 +21,7 @@ warnings.filterwarnings("ignore")
 
 MAX_STM = 20
 MAX_CELL_LEN = 60
+SHORT_LINK_HOSTS = ("bit.ly", "tinyurl.com")
 
 
 def main():
@@ -221,17 +222,23 @@ def main():
             urls = re.findall(r'(https?://[^\s\\\u200b]+)', desc)
 
             for url_name in urls:
-                if "alg.cubing.net" not in url_name and "bit.ly" not in url_name and "tinyurl.com" not in url_name:
+                if "alg.cubing.net" not in url_name and not any(host in url_name for host in SHORT_LINK_HOSTS):
                     continue
                 while True:
                     try:
-                        response = requests.get(url_name, verify=False, timeout=10)
-                        response.raise_for_status()
-                        resp = response.url
+                        resp = url_name
+                        for _ in range(5):
+                            response = requests.head(resp, verify=False, timeout=10, allow_redirects=False)
+                            location = response.headers.get("Location")
+                            if not location:
+                                break
+                            resp = requests.compat.urljoin(resp, location)
+                            if not any(host in resp for host in SHORT_LINK_HOSTS):
+                                break
                         break
                     except (requests.exceptions.HTTPError, requests.exceptions.ConnectionError) as e:
                         logger.warning(str(e) + " when opening " + url_name)
-                        resp = response.url
+                        resp = url_name
                         break
                     except Exception as e:
                         logger.warning(str(e) + " when opening " + url_name)
