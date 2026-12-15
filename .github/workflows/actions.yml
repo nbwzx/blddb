@@ -10,42 +10,51 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout repo content
+        timeout-minutes: 10
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: setup python
+        timeout-minutes: 10
         uses: actions/setup-python@v6
         with:
           python-version: "pypy3.11"
 
       - name: install python packages
+        timeout-minutes: 10
         run: |
           pypy -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
 
       - name: execute result.py
+        timeout-minutes: 10
         run: pypy scripts/result.py
 
       - name: execute youtube.py
+        timeout-minutes: 20
         env:
           SERVICE_ACCOUNT: ${{ secrets.SERVICE_ACCOUNT }}
         run: pypy scripts/youtube.py
 
       - name: execute main.py
+        timeout-minutes: 90
         env:
           SERVICE_ACCOUNT: ${{ secrets.SERVICE_ACCOUNT }}
         run: pypy scripts/main.py
 
       - name: execute main_555.py
+        timeout-minutes: 60
         env:
           SERVICE_ACCOUNT: ${{ secrets.SERVICE_ACCOUNT }}
         run: pypy scripts/main_555.py
 
       - name: execute result_post.py
+        timeout-minutes: 10
         run: pypy scripts/result_post.py
 
       - name: commit files
+        timeout-minutes: 10
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
@@ -53,41 +62,49 @@ jobs:
           git diff-index --quiet HEAD || (git commit -a -m "actions: update manmade algs" --allow-empty)
 
       - name: push changes
+        timeout-minutes: 10
         uses: ad-m/github-push-action@v1.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: v2
 
       - name: copy sourceToUrl.json to main branch
+        timeout-minutes: 10
         run: |
           git checkout main
           git checkout v2 -- public/data/sourceToUrl.json
           mv public/data/sourceToUrl.json assets/json/sourceToUrl.json
 
       - name: setup python
+        timeout-minutes: 10
         uses: actions/setup-python@v6
         with:
           python-version: "pypy3.11"
 
       - name: install python packages
+        timeout-minutes: 10
         run: |
           pypy -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
 
       - name: execute result.py
+        timeout-minutes: 10
         run: pypy scripts/result.py
 
       - name: execute main.py
+        timeout-minutes: 90
         env:
           SERVICE_ACCOUNT: ${{ secrets.SERVICE_ACCOUNT }}
         run: pypy scripts/main.py
 
       - name: execute main_555.py
+        timeout-minutes: 60
         env:
           SERVICE_ACCOUNT: ${{ secrets.SERVICE_ACCOUNT }}
         run: pypy scripts/main_555.py
 
       - name: commit files
+        timeout-minutes: 10
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
@@ -95,6 +112,7 @@ jobs:
           git diff-index --quiet HEAD || (git commit -a -m "actions: update manmade algs" --allow-empty)
 
       - name: push changes
+        timeout-minutes: 10
         uses: ad-m/github-push-action@v1.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
