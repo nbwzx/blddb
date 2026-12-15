@@ -56,7 +56,7 @@ def sum_of_kinch(source: list, result_json: dict) -> float:
 
 
 def main():
-    def crawl_spreadsheet(spreadsheet: gs.Spreadsheet, name: str, isInverse: bool) -> None:
+    def crawl_spreadsheet(spreadsheet: gs.Spreadsheet, name: str, isInverse: bool, data_cache: dict) -> None:
         def crawl_cell(cell: str, output_type_from_pattern: str = "", code_from_pattern: list = []) -> None:
             cell_is5bld = False
             for line in re.split(r'[\n\r]+| if | or | and ', cell.strip("\n\r")):
@@ -129,13 +129,15 @@ def main():
                     algs_json[output_type][code].sort(
                         key=lambda line: -len(line[1]))
 
-        while True:
-            try:
-                worksheets = spreadsheet.worksheets()
-                break
-            except (TransportError, APIError, ConnectionError, ProxyError, ReadTimeout) as e:
-                logger.warning(str(e) + " when getting the worksheets.")
-                time.sleep(10)
+        if "worksheets" not in data_cache:
+            while True:
+                try:
+                    data_cache["worksheets"] = spreadsheet.worksheets()
+                    break
+                except (TransportError, APIError, ConnectionError, ProxyError, ReadTimeout) as e:
+                    logger.warning(str(e) + " when getting the worksheets.")
+                    time.sleep(10)
+        worksheets = data_cache["worksheets"]
 
         for worksheet in worksheets:
             start_time = time.time()
@@ -216,17 +218,20 @@ def main():
                             start_time, 2)) + " seconds." + " Ignored because it contains disallowed word.")
                 continue
 
-            while True:
-                try:
-                    values = worksheet.get_values()
-                    if name in IGNORE_NOTE_NAMES:
-                        notes = [[]]
-                    else:
-                        notes = worksheet.get_notes()
-                    break
-                except (TransportError, APIError, ConnectionError, ProxyError, ReadTimeout) as e:
-                    logger.warning(str(e) + " when trying to get values from the spreadsheet.")
-                    time.sleep(10)
+            if worksheet.id not in data_cache:
+                while True:
+                    try:
+                        values = worksheet.get_values()
+                        if name in IGNORE_NOTE_NAMES:
+                            notes = [[]]
+                        else:
+                            notes = worksheet.get_notes()
+                        data_cache[worksheet.id] = (values, notes)
+                        break
+                    except (TransportError, APIError, ConnectionError, ProxyError, ReadTimeout) as e:
+                        logger.warning(str(e) + " when trying to get values from the spreadsheet.")
+                        time.sleep(10)
+            values, notes = data_cache[worksheet.id]
             is5bld = False
             if (is_pattern(patterns_midge, title)) or (is_pattern(patterns_tcenter, title)):
                 is5bld = True
@@ -329,10 +334,11 @@ def main():
             if key not in output_types and key != "bigbld" and key != "bld":
                 logger.info("Ignored because it is not in the output types.")
                 continue
+            data_cache = {}
             logger.info("\tOriginal:")
-            crawl_spreadsheet(spreadsheet, name, False)
+            crawl_spreadsheet(spreadsheet, name, False, data_cache)
             logger.info("\tInverse:")
-            crawl_spreadsheet(spreadsheet, name, True)
+            crawl_spreadsheet(spreadsheet, name, True, data_cache)
 
         if not url_json_new[name]:
             del url_json_new[name]

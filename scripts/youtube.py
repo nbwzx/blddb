@@ -85,8 +85,8 @@ def main():
                     if alg == all_algs[0]:
                         is_new = False
                 if is_new:
-                    algs_json[output_type][code].append([alg, commutator.search(
-                        alg)[0], url_name, video[0], video[1]])
+                    comm = commutator.search(alg)[0]
+                    algs_json[output_type][code].append([alg, comm, url_name, video[0], video[1]])
                     if output_type == "edge":
                         position = "-".join([edgeCodeToPos[char]
                                             for char in code])
@@ -115,8 +115,8 @@ def main():
                         position = "-".join([edgeCodeToPos[char] for char in code[0:2]]) + ", " + "-".join(
                             [cornerCodeToPos[char] for char in code[2:4]]) + "[" + cornerCodeToPos[code[4]] + "]"
 
-                    full_list[output_type].append([position, alg, commutator.search(
-                        alg)[0], url_name, '=HIPERLINK("' + video[1] + '";"' + video[0] + '")'])
+                    full_list[output_type].append([position, alg, comm, url_name,
+                                                   '=HIPERLINK("' + video[1] + '";"' + video[0] + '")'])
                 return True
         return False
 
@@ -151,6 +151,11 @@ def main():
         "UBL", "UBR", "UFL", "UFR", "LUB", "LUF", "LDB", "LDF", "FUL", "FUR", "FDL", "FDR",
         "RUF", "RUB", "RDF", "RDB", "BUR", "BUL", "BDR", "BDL", "DFL", "DFR", "DBL", "DBR"
     ]
+    edge_buffer_rank = {pos: i for i, pos in enumerate(edge_order_buffer)}
+    corner_buffer_rank = {pos: i for i, pos in enumerate(corner_order_buffer)}
+    edge_rank = {pos: i for i, pos in enumerate(edge_order)}
+    corner_rank = {pos: i for i, pos in enumerate(corner_order)}
+    missing_rank = 10 ** 6
     edgeCodeToPos = {
         "E": "UB",
         "C": "UL",
@@ -339,15 +344,15 @@ def main():
                 time.sleep(10)
 
         full_list["edge"] = sorted(full_list["edge"], key=lambda x: (
-            edge_order_buffer.index(x[0].split("-")[0]), edge_order.index(x[0].split("-")[1]), edge_order.index(x[0].split("-")[2])))
+            edge_buffer_rank.get(x[0].split("-")[0], missing_rank), edge_rank.get(x[0].split("-")[1], missing_rank), edge_rank.get(x[0].split("-")[2], missing_rank)))
         full_list["corner"] = sorted(full_list["corner"], key=lambda x: (
-            corner_order_buffer.index(x[0].split("-")[0]), corner_order.index(x[0].split("-")[1]), corner_order.index(x[0].split("-")[2])))
+            corner_buffer_rank.get(x[0].split("-")[0], missing_rank), corner_rank.get(x[0].split("-")[1], missing_rank), corner_rank.get(x[0].split("-")[2], missing_rank)))
         full_list["flips"] = sorted(full_list["flips"], key=lambda x: (
-            edge_order_buffer.index(x[0].split("&")[0].strip()), edge_order.index(x[0].split("&")[1].strip())))
+            edge_buffer_rank.get(x[0].split("&")[0].strip(), missing_rank), edge_rank.get(x[0].split("&")[1].strip(), missing_rank)))
         full_list["twists"] = sorted(full_list["twists"], key=lambda x: (
-            corner_order_buffer.index(x[0].split("&")[0].strip()), corner_order.index(x[0].split("&")[1].strip())))
+            corner_buffer_rank.get(x[0].split("&")[0].strip(), missing_rank), corner_rank.get(x[0].split("&")[1].strip(), missing_rank)))
         full_list["parity"] = sorted(full_list["parity"], key=lambda x: (
-            edge_order_buffer.index(x[0].split(",")[0].strip().split("-")[0]), edge_order.index(x[0].split(",")[0].strip().split("-")[1]), corner_order_buffer.index(x[0].split(",")[1].strip().split("-")[0]), corner_order.index(x[0].split(",")[1].strip().split("-")[1])))
+            edge_buffer_rank.get(x[0].split(",")[0].strip().split("-")[0], missing_rank), edge_rank.get(x[0].split(",")[0].strip().split("-")[1], missing_rank), corner_buffer_rank.get(x[0].split(",")[1].strip().split("-")[0], missing_rank), corner_rank.get(x[0].split(",")[1].strip().split("-")[1], missing_rank)))
         # It has some bugs in columns_auto_size, so I have to do it manually.
         full_list["edge"].insert(
             0, ["Position" + " " * 10, "Alg" + " " * 70, "Commutator" + " " * 20, "Reconstruction Link", "Youtube Link"])
