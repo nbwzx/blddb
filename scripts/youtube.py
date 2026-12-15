@@ -24,6 +24,50 @@ MAX_CELL_LEN = 60
 SHORT_LINK_HOSTS = ("bit.ly", "tinyurl.com")
 
 
+def get_video_description(session, api_key, ctx, video_id):
+    """Fetch a video description via the inner next API, or None if absent."""
+    while True:
+        try:
+            response = session.post(
+                "https://www.youtube.com/youtubei/v1/next",
+                params={"key": api_key},
+                json={"context": ctx, "videoId": video_id},
+                timeout=10,
+            )
+            data = response.json()
+            stack = [data]
+            while stack:
+                node = stack.pop()
+                if isinstance(node, dict):
+                    for key, value in node.items():
+                        if key == "attributedDescription" and isinstance(value, dict) and "content" in value:
+                            return value["content"]
+                        stack.append(value)
+                elif isinstance(node, list):
+                    stack.extend(node)
+            return None
+        except Exception as e:
+            logger.warning(str(e) + " when getting description of " + video_id)
+            time.sleep(10)
+
+
+def get_inner_context(session, channel_username):
+    """Extract the inner API key and client context from a channel page."""
+    while True:
+        try:
+            html = scrapetube.scrapetube.get_initial_data(
+                session, "https://www.youtube.com/@" + channel_username + "/videos?view=0&flow=grid")
+            api_key = scrapetube.scrapetube.get_json_from_html(html, "innertubeApiKey", 3)
+            ctx = json.loads(
+                scrapetube.scrapetube.get_json_from_html(html, "INNERTUBE_CONTEXT", 2, '"}},') + '"}}')
+            session.headers["X-YouTube-Client-Name"] = "1"
+            session.headers["X-YouTube-Client-Version"] = ctx["client"]["clientVersion"]
+            return api_key, ctx
+        except Exception as e:
+            logger.warning(str(e) + " when getting context for " + channel_username)
+            time.sleep(10)
+
+
 def main():
     def crawl_cell(cell: str) -> bool:
         for line in re.split(r'[\n\r]+| if | or | and ', cell.strip("\n\r")):
@@ -189,35 +233,13 @@ def main():
 
         logger.info(name)
         logger.info("Total videos: " + str(len(video_list)))
+        session = scrapetube.scrapetube.get_session()
+        api_key, ctx = get_inner_context(session, url_json[name][0])
         for video in video_list:
-            # nednoodlehead
-            full_html = ""
-            while True:
-                try:
-                    full_html = requests.get(video[1], timeout=10).text
-                    break
-                except Exception as e:
-                    logger.warning(str(e) + " when opening " + video[1])
-                    time.sleep(10)
-            y = re.search(r'attributedDescription":{"content":"', full_html)
-            desc = ""
-            if y is None:
-                # no description
+            video_id = video[1].split("v=")[1]
+            desc = get_video_description(session, api_key, ctx, video_id)
+            if not desc:
                 continue
-            count = y.start() + 35  # adding the length of the attributedDescription":{"content":"
-            while True:
-                # get the letter at current index in text
-                letter = full_html[count]
-                if letter == "\"":
-                    if full_html[count - 1] == "\\":
-                        # this is case where the letter before is a backslash, meaning it is not real end of description
-                        desc += letter
-                        count += 1
-                    else:
-                        break
-                else:
-                    desc += letter
-                    count += 1
 
             urls = re.findall(r'(https?://[^\s\\\u200b]+)', desc)
 
