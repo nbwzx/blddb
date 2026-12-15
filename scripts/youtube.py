@@ -282,7 +282,7 @@ def main():
                 logger.warning(str(e) + " when opening the spreadsheet.")
                 time.sleep(10)
             except (SpreadsheetNotFound, PermissionError) as e:
-                logger.error(e + " when opening the spreadsheet.")
+                logger.error(str(e) + " when opening the spreadsheet.")
                 break
         if not issuccess:
             logger.error("Failed to open the spreadsheet.")
