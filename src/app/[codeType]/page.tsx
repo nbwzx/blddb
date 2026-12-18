@@ -1,7 +1,6 @@
 import { BLD_CODE_TYPES } from "@/utils/codeTypes";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { preload } from "react-dom";
 export const dynamicParams = false;
 const codeTypes = BLD_CODE_TYPES;
 
@@ -37,16 +36,6 @@ export default async function Page({
   if (!codeTypes.includes(codeType)) {
     return notFound();
   }
-  const dataFiles = [
-    "/data/algToUrl.json",
-    `/data/${codeType}Manmade.json`,
-    `/data/${codeType}Nightmare.json`,
-  ];
-  if (codeType !== "ltct" && codeType !== "twists") {
-    dataFiles.push(`/data/${codeType}NightmareSelected.json`);
-  }
-  for (const href of dataFiles) {
-    preload(href, { as: "fetch", crossOrigin: "anonymous" });
-  }
+  // Rendered persistently by BldShell in the layout.
   return null;
 }
