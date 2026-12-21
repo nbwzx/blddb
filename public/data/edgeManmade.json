@@ -4781,7 +4781,6 @@
                 "Dylan Wang",
                 "Heejun Kim (김희준)",
                 "Max Hilliard",
-                "Phoebe Tucker",
                 "Sebastiano Tronto",
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)",
@@ -4798,6 +4797,7 @@
             [
                 "Hana Nakano",
                 "Hyunseung Ko (고현승)",
+                "Phoebe Tucker",
                 "Tommy Cherry"
             ],
             [
@@ -5391,19 +5391,6 @@
         ],
         [
             [
-                "M2 u' M u2 M u' M2"
-            ],
-            [
-                "Bertie Longden",
-                "Bpaul Paul",
-                "Grzegorz Jałocha"
-            ],
-            [
-                "Not found."
-            ]
-        ],
-        [
-            [
                 "U' R U' R U R U R U' R' U' R2 U"
             ],
             [
@@ -5425,6 +5412,18 @@
             ],
             [
                 "U M2 U:[M',U2]"
+            ]
+        ],
+        [
+            [
+                "M2 u' M u2 M u' M2"
+            ],
+            [
+                "Bertie Longden",
+                "Grzegorz Jałocha"
+            ],
+            [
+                "Not found."
             ]
         ],
         [
@@ -13216,6 +13215,17 @@
         ],
         [
             [
+                "U R D' R' S' R D R' S U'"
+            ],
+            [
+                "Hyunseung Ko (고현승)"
+            ],
+            [
+                "U:[R D' R',S']"
+            ]
+        ],
+        [
+            [
                 "l' U' L' U M' U' L U M2 L"
             ],
             [
@@ -14782,17 +14792,6 @@
             ],
             [
                 "U l':[E,L U L']"
-            ]
-        ],
-        [
-            [
-                "D' L F' E L2 E' L2 F L' D"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "D' L F':[E,L2]"
             ]
         ]
     ],
@@ -19190,7 +19189,6 @@
                 "Alex Kwok",
                 "Andrew Tan Jing Bang",
                 "Bertie Longden",
-                "Bpaul Paul",
                 "Charlie Eggins",
                 "Chenhao Sun (孙晨皓)",
                 "Christopher Morris",
@@ -19352,7 +19350,6 @@
                 "Andrew Tan Jing Bang",
                 "Anto Kam (甘浩東)",
                 "Bertie Longden",
-                "Bpaul Paul",
                 "Daniel Wallin",
                 "Deni Mintsaev",
                 "Dhruv Ambastha",
@@ -22786,18 +22783,6 @@
         ],
         [
             [
-                "U D' R' E' R U2 R' E R U D"
-            ],
-            [
-                "Bowen Xiao (肖博文)",
-                "Bpaul Paul"
-            ],
-            [
-                "U D':[R' E' R,U2]"
-            ]
-        ],
-        [
-            [
                 "M U R' F' R S R' F R S' U' M'"
             ],
             [
@@ -22810,13 +22795,13 @@
         ],
         [
             [
-                "U' D L' E' L U2 L' E L U' D'"
+                "U D' R' E' R U2 R' E R U D"
             ],
             [
-                "Bpaul Paul"
+                "Bowen Xiao (肖博文)"
             ],
             [
-                "U' D:[L' E' L,U2]"
+                "U D':[R' E' R,U2]"
             ]
         ],
         [
@@ -31880,7 +31865,6 @@
                 "S U L E' L2 E L U' S'"
             ],
             [
-                "Bpaul Paul",
                 "Dong Zhu (朱栋)",
                 "Hyunseung Ko (고현승)",
                 "Ishaan Agrawal",
@@ -37094,17 +37078,6 @@
         ],
         [
             [
-                "U' R E L2 E' R' L2 U"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "U' R:[E,L2]"
-            ]
-        ],
-        [
-            [
                 "F R2 E' R' U' R E R' U R' F'"
             ],
             [
@@ -40207,7 +40180,6 @@
                 "Heejun Kim (김희준)",
                 "Max Hilliard",
                 "Morimichi Kikuchi (菊地守道)",
-                "Phoebe Tucker",
                 "Sebastiano Tronto",
                 "Yangyang Shen (沈炀炀)",
                 "Yifan Wang (王逸帆)",
@@ -40215,6 +40187,19 @@
             ],
             [
                 "U' R F:[E',R2]"
+            ]
+        ],
+        [
+            [
+                "S R' E2 R U' R' E2 R U S'"
+            ],
+            [
+                "Hana Nakano",
+                "Hyunseung Ko (고현승)",
+                "Phoebe Tucker"
+            ],
+            [
+                "S:[R' E2 R,U']"
             ]
         ],
         [
@@ -40239,18 +40224,6 @@
             ],
             [
                 "r U:[U,r E' r']"
-            ]
-        ],
-        [
-            [
-                "S R' E2 R U' R' E2 R U S'"
-            ],
-            [
-                "Hana Nakano",
-                "Hyunseung Ko (고현승)"
-            ],
-            [
-                "S:[R' E2 R,U']"
             ]
         ],
         [
@@ -41746,17 +41719,6 @@
         ],
         [
             [
-                "S' D' r2 E' r' U r E r' U' r' D S"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "S' D' r2:[E',r' U r]"
-            ]
-        ],
-        [
-            [
                 "F2 L S' L' F L S L' F"
             ],
             [
@@ -41891,17 +41853,6 @@
             ],
             [
                 "U' R:[E',R2 E R2]"
-            ]
-        ],
-        [
-            [
-                "U' R L2 E L2 E' R' U"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "U' R:[L2,E]"
             ]
         ],
         [
@@ -43557,7 +43508,6 @@
                 "Anto Kam (甘浩東)",
                 "Bertie Longden",
                 "Bowen Xiao (肖博文)",
-                "Bpaul Paul",
                 "Charlie Eggins",
                 "Chenhao Sun (孙晨皓)",
                 "Christopher Morris",
@@ -47599,17 +47549,6 @@
             [
                 "R2 F':[R U' R',E]"
             ]
-        ],
-        [
-            [
-                "D' L F' L2 E L2 E' F L' D"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "D' L F':[L2,E]"
-            ]
         ]
     ],
     "AZK": [
@@ -49681,7 +49620,6 @@
                 "Jonghyun Kim (김종현)",
                 "Keiichiro Taira (平佳一郎)",
                 "Leonardo Ezequiel Cruz",
-                "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
                 "Sebastiano Tronto",
                 "Yangyang Shen (沈炀炀)",
@@ -49718,6 +49656,7 @@
             ],
             [
                 "Hyunseung Ko (고현승)",
+                "Phoebe Tucker",
                 "Tommy Cherry"
             ],
             [
@@ -53356,6 +53295,7 @@
                 "Jonghyun Kim (김종현)",
                 "Keiichiro Taira (平佳一郎)",
                 "Max Hilliard",
+                "Phoebe Tucker",
                 "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
                 "Yuki Tsuneyoshi (恒吉優紀)"
@@ -53404,17 +53344,6 @@
             ],
             [
                 "z L':[U M' U',L']"
-            ]
-        ],
-        [
-            [
-                "D' r U r' S r U' r' S' D"
-            ],
-            [
-                "Phoebe Tucker"
-            ],
-            [
-                "D':[r U r',S]"
             ]
         ]
     ],
@@ -55753,7 +55682,6 @@
                 "Jonghyun Kim (김종현)",
                 "Keiichiro Taira (平佳一郎)",
                 "Leonardo Ezequiel Cruz",
-                "Phoebe Tucker",
                 "Rehan Cedrick L. Pascor",
                 "Sebastiano Tronto",
                 "Yangyang Shen (沈炀炀)",
@@ -55790,6 +55718,7 @@
             ],
             [
                 "Hyunseung Ko (고현승)",
+                "Phoebe Tucker",
                 "Tommy Cherry"
             ],
             [
@@ -56669,17 +56598,6 @@
             ],
             [
                 "M2:[L' E L,U]"
-            ]
-        ],
-        [
-            [
-                "S R' U' M U R U' M' U S'"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "S:[R',U' M U]"
             ]
         ]
     ],
@@ -58653,6 +58571,7 @@
                 "Jonghyun Kim (김종현)",
                 "Keiichiro Taira (平佳一郎)",
                 "Max Hilliard",
+                "Phoebe Tucker",
                 "Tobias Peter",
                 "Yangyang Shen (沈炀炀)",
                 "Yuki Tsuneyoshi (恒吉優紀)"
@@ -58701,17 +58620,6 @@
             ],
             [
                 "z L':[L',U M' U']"
-            ]
-        ],
-        [
-            [
-                "D' S r U r' S' r U' r' D"
-            ],
-            [
-                "Phoebe Tucker"
-            ],
-            [
-                "D':[S,r U r']"
             ]
         ]
     ],
@@ -59988,17 +59896,6 @@
             ],
             [
                 "U':[R U' R',E]"
-            ]
-        ],
-        [
-            [
-                "R S R E R2 E' R S' R'"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "R S R:[E,R2]"
             ]
         ]
     ],
@@ -61677,7 +61574,6 @@
             ],
             [
                 "Andrew Tan Jing Bang",
-                "Bpaul Paul",
                 "Elliott Kobelansky",
                 "Gavriel Johann Arcilla",
                 "Graham Siggins",
@@ -62412,17 +62308,6 @@
             ],
             [
                 "u':[R U' R',E']"
-            ]
-        ],
-        [
-            [
-                "R S R' E R2 E' R' S' R'"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "R S R':[E,R2]"
             ]
         ]
     ],
@@ -64752,7 +64637,6 @@
             ],
             [
                 "Andrew Tan Jing Bang",
-                "Bpaul Paul",
                 "Elliott Kobelansky",
                 "Gavriel Johann Arcilla",
                 "Graham Siggins",
@@ -65342,17 +65226,6 @@
             ],
             [
                 "M2:[U,L' E L]"
-            ]
-        ],
-        [
-            [
-                "S U' M U R' U' M' U R S'"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "S:[U' M U,R']"
             ]
         ]
     ],
@@ -66461,17 +66334,6 @@
         ],
         [
             [
-                "f' U' R U M U' R' U M' f"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "f':[U' R U,M]"
-            ]
-        ],
-        [
-            [
                 "U' R U' M' U2 M U' R' U"
             ],
             [
@@ -66490,7 +66352,6 @@
             [
                 "Andrew Tan Jing Bang",
                 "Anto Kam (甘浩東)",
-                "Bpaul Paul",
                 "Chenhao Sun (孙晨皓)",
                 "Dhruv Ambastha",
                 "Diego Meneghetti",
@@ -74198,17 +74059,6 @@
         ],
         [
             [
-                "f' M U' R U M' U' R' U f"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "f':[M,U' R U]"
-            ]
-        ],
-        [
-            [
                 "U' R U M' U2 M U R' U"
             ],
             [
@@ -74949,7 +74799,6 @@
             [
                 "Andrew Tan Jing Bang",
                 "Anto Kam (甘浩東)",
-                "Bpaul Paul",
                 "Chenhao Sun (孙晨皓)",
                 "Dhruv Ambastha",
                 "Diego Meneghetti",
@@ -86520,6 +86369,18 @@
         ],
         [
             [
+                "R' U F R S R' F' R S' R' U' R"
+            ],
+            [
+                "Guoqiao Wang (王国桥)",
+                "Phoebe Tucker"
+            ],
+            [
+                "R' U:[F,R S R']"
+            ]
+        ],
+        [
+            [
                 "U F R S R2 S' R F' U'"
             ],
             [
@@ -86582,17 +86443,6 @@
             ],
             [
                 "U L' F':[E,L2]"
-            ]
-        ],
-        [
-            [
-                "R' U F R S R' F' R S' R' U' R"
-            ],
-            [
-                "Guoqiao Wang (王国桥)"
-            ],
-            [
-                "R' U:[F,R S R']"
             ]
         ],
         [
@@ -87229,6 +87079,7 @@
             [
                 "Andrew Tan Jing Bang",
                 "Anto Kam (甘浩東)",
+                "Bpaul Paul",
                 "Chenhao Sun (孙晨皓)",
                 "Elliott Kobelansky",
                 "Gavriel Johann Arcilla",
@@ -87249,17 +87100,6 @@
             ],
             [
                 "[S,R2]"
-            ]
-        ],
-        [
-            [
-                "R D R' S R2 S' R' D' R'"
-            ],
-            [
-                "Bpaul Paul"
-            ],
-            [
-                "R D R':[S,R2]"
             ]
         ]
     ],
@@ -90969,7 +90809,6 @@
             ],
             [
                 "Andrew Tan Jing Bang",
-                "Bpaul Paul",
                 "Chenhao Sun (孙晨皓)",
                 "Elliott Kobelansky",
                 "Graham Siggins",
@@ -90997,6 +90836,7 @@
             ],
             [
                 "Anto Kam (甘浩東)",
+                "Bpaul Paul",
                 "Dhruv Ambastha",
                 "Gavriel Johann Arcilla",
                 "Guoqiao Wang (王国桥)",
@@ -91144,7 +90984,6 @@
             [
                 "Andrew Tan Jing Bang",
                 "Anto Kam (甘浩東)",
-                "Bpaul Paul",
                 "Chenhao Sun (孙晨皓)",
                 "Dhruv Ambastha",
                 "Diego Meneghetti",
@@ -94446,7 +94285,6 @@
             [
                 "Andrew Tan Jing Bang",
                 "Anto Kam (甘浩東)",
-                "Bpaul Paul",
                 "Chenhao Sun (孙晨皓)",
                 "Dhruv Ambastha",
                 "Diego Meneghetti",
@@ -94569,7 +94407,6 @@
             [
                 "Andrew Tan Jing Bang",
                 "Anto Kam (甘浩東)",
-                "Bpaul Paul",
                 "Carter Kucala",
                 "Elliott Kobelansky",
                 "Gavriel Johann Arcilla",
@@ -96386,7 +96223,6 @@
             [
                 "Andrew Tan Jing Bang",
                 "Anto Kam (甘浩東)",
-                "Bpaul Paul",
                 "Carter Kucala",
                 "Elliott Kobelansky",
                 "Gavriel Johann Arcilla",
@@ -112806,6 +112642,18 @@
         ],
         [
             [
+                "R' U R S R' F R S' R' F' U' R"
+            ],
+            [
+                "Guoqiao Wang (王国桥)",
+                "Phoebe Tucker"
+            ],
+            [
+                "R' U:[R S R',F]"
+            ]
+        ],
+        [
+            [
                 "U F R' S R2 S' R' F' U'"
             ],
             [
@@ -112857,17 +112705,6 @@
             ],
             [
                 "E l U':[M',U2]"
-            ]
-        ],
-        [
-            [
-                "R' U R S R' F R S' R' F' U' R"
-            ],
-            [
-                "Guoqiao Wang (王国桥)"
-            ],
-            [
-                "R' U:[R S R',F]"
             ]
         ],
         [
@@ -124576,17 +124413,14 @@
         ],
         [
             [
-                "R B R2 E R2 E' B' R'",
-                "l U R2 S' R2 S U' l'"
+                "R B R2 E R2 E' B' R'"
             ],
             [
-                "Bpaul Paul",
                 "Phoebe Tucker",
                 "Yifan Wang (王逸帆)"
             ],
             [
-                "R B:[R2,E]",
-                "l U:[R2,S']"
+                "R B:[R2,E]"
             ]
         ]
     ],
@@ -126161,17 +125995,14 @@
         ],
         [
             [
-                "R B E R2 E' R2 B' R'",
-                "l U S' R2 S R2 U' l'"
+                "R B E R2 E' R2 B' R'"
             ],
             [
-                "Bpaul Paul",
                 "Phoebe Tucker",
                 "Yifan Wang (王逸帆)"
             ],
             [
-                "R B:[E,R2]",
-                "l U:[S',R2]"
+                "R B:[E,R2]"
             ]
         ]
     ],
@@ -130230,7 +130061,6 @@
             ],
             [
                 "Andrew Tan Jing Bang",
-                "Bpaul Paul",
                 "Diego Meneghetti",
                 "Elliott Kobelansky",
                 "Gavriel Johann Arcilla",
@@ -130340,20 +130170,17 @@
         ],
         [
             [
-                "l' U R S R2 S' R U' l",
-                "R' F R E R2 E' R F' R"
+                "l' U R S R2 S' R U' l"
             ],
             [
                 "Andrew Tan Jing Bang",
-                "Bpaul Paul",
                 "Elliott Kobelansky",
                 "Jonghyun Kim (김종현)",
                 "Yangyang Shen (沈炀炀)",
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
             [
-                "l' U R:[S,R2]",
-                "R' F R:[E,R2]"
+                "l' U R:[S,R2]"
             ]
         ],
         [
@@ -132761,7 +132588,6 @@
             ],
             [
                 "Andrew Tan Jing Bang",
-                "Bpaul Paul",
                 "Diego Meneghetti",
                 "Elliott Kobelansky",
                 "Gavriel Johann Arcilla",
@@ -133235,20 +133061,17 @@
         ],
         [
             [
-                "l' U R' S R2 S' R' U' l",
-                "R' F R' E R2 E' R' F' R"
+                "l' U R' S R2 S' R' U' l"
             ],
             [
                 "Andrew Tan Jing Bang",
-                "Bpaul Paul",
                 "Elliott Kobelansky",
                 "Jonghyun Kim (김종현)",
                 "Yangyang Shen (沈炀炀)",
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
             [
-                "l' U R':[S,R2]",
-                "R' F R':[E,R2]"
+                "l' U R':[S,R2]"
             ]
         ],
         [
@@ -136005,7 +135828,6 @@
                 "F E' R' U' R E R' U R F'"
             ],
             [
-                "Bpaul Paul",
                 "Rehan Cedrick L. Pascor",
                 "Yifan Wang (王逸帆)"
             ],
@@ -137019,7 +136841,6 @@
                 "F R' U' R E' R' U R E F'"
             ],
             [
-                "Bpaul Paul",
                 "Rehan Cedrick L. Pascor",
                 "Yifan Wang (王逸帆)"
             ],

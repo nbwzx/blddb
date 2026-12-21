@@ -282,7 +282,6 @@
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
-                "Phoebe Tucker",
                 "Ryan Eckersley",
                 "Ziyi Xu (徐梓翼)"
             ],
@@ -311,6 +310,13 @@
                 "Andrew Tan Jing Bang"
             ],
             "3Rw' U':[m',U' R' U]"
+        ],
+        [
+            "U' D Rw U Rw' U m U2 m' U Rw U' Rw' D' U",
+            [
+                "Phoebe Tucker"
+            ],
+            "U' D Rw U Rw' U:[m,U2]"
         ]
     ],
     "ACP": [
@@ -2446,7 +2452,6 @@
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Ryan Eckersley"
             ],
             "U' 3Rw':[m,U R U']"
@@ -2473,6 +2478,13 @@
                 "Kevin Matthews"
             ],
             "U' x':[m,U R U']"
+        ],
+        [
+            "D' S' U m D' m' U' m D m' S D",
+            [
+                "Phoebe Tucker"
+            ],
+            "D' S':[U,m D' m']"
         ]
     ],
     "AIO": [
@@ -2753,13 +2765,6 @@
                 "Andrew Tan Jing Bang"
             ],
             "3Lw' D':[U2,m]"
-        ],
-        [
-            "Rw B' Rw' m' U2 m U2 Rw B Rw'",
-            [
-                "Phoebe Tucker"
-            ],
-            "Rw B' Rw':[m',U2]"
         ]
     ],
     "AIY": [
@@ -3092,28 +3097,28 @@
     ],
     "AJO": [
         [
-            "U' R2 U m' U' R2 U m",
-            [
-                "Graham Siggins",
-                "Hana Nakano",
-                "Hyunseung Ko (고현승)",
-                "Jonghyun Kim (김종현)",
-                "Phoebe Tucker",
-                "Roman Strakhov",
-                "Ziyi Xu (徐梓翼)"
-            ],
-            "[U' R2 U,m']"
-        ],
-        [
             "Rw U' R U m' U' R' U 3Rw'",
             [
                 "Andrew Tan Jing Bang",
                 "Daniel Wallin",
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
-                "Michael Tripodi"
+                "Michael Tripodi",
+                "Phoebe Tucker"
             ],
             "Rw:[U' R U,m']"
+        ],
+        [
+            "U' R2 U m' U' R2 U m",
+            [
+                "Graham Siggins",
+                "Hana Nakano",
+                "Hyunseung Ko (고현승)",
+                "Jonghyun Kim (김종현)",
+                "Roman Strakhov",
+                "Ziyi Xu (徐梓翼)"
+            ],
+            "[U' R2 U,m']"
         ]
     ],
     "AJP": [
@@ -5315,7 +5320,6 @@
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Ryan Eckersley"
             ],
             "U' 3Rw':[U R U',m]"
@@ -5342,6 +5346,13 @@
                 "Kevin Matthews"
             ],
             "U' x':[U R U',m]"
+        ],
+        [
+            "D' S' m D' m' U m D m' U' S D",
+            [
+                "Phoebe Tucker"
+            ],
+            "D' S':[m D' m',U]"
         ]
     ],
     "ANJ": [
@@ -5764,7 +5775,6 @@
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
-                "Phoebe Tucker",
                 "Ryan Eckersley",
                 "Ziyi Xu (徐梓翼)"
             ],
@@ -5793,6 +5803,13 @@
                 "Andrew Tan Jing Bang"
             ],
             "3Rw' U':[U' R' U,m']"
+        ],
+        [
+            "U' D Rw U Rw' U' m U2 m' U' Rw U' Rw' D' U",
+            [
+                "Phoebe Tucker"
+            ],
+            "U' D Rw U Rw' U':[m,U2]"
         ]
     ],
     "AOD": [
@@ -5908,28 +5925,28 @@
     ],
     "AOJ": [
         [
-            "m' U' R2 U m U' R2 U",
-            [
-                "Graham Siggins",
-                "Hana Nakano",
-                "Hyunseung Ko (고현승)",
-                "Jonghyun Kim (김종현)",
-                "Phoebe Tucker",
-                "Roman Strakhov",
-                "Ziyi Xu (徐梓翼)"
-            ],
-            "[m',U' R2 U]"
-        ],
-        [
             "3Rw U' R U m U' R' U Rw'",
             [
                 "Andrew Tan Jing Bang",
                 "Daniel Wallin",
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
-                "Michael Tripodi"
+                "Michael Tripodi",
+                "Phoebe Tucker"
             ],
             "Rw:[m',U' R U]"
+        ],
+        [
+            "m' U' R2 U m U' R2 U",
+            [
+                "Graham Siggins",
+                "Hana Nakano",
+                "Hyunseung Ko (고현승)",
+                "Jonghyun Kim (김종현)",
+                "Roman Strakhov",
+                "Ziyi Xu (徐梓翼)"
+            ],
+            "[m',U' R2 U]"
         ]
     ],
     "AOK": [
@@ -10134,13 +10151,6 @@
                 "Andrew Tan Jing Bang"
             ],
             "3Lw' D':[m,U2]"
-        ],
-        [
-            "Rw B' Rw' U2 m' U2 m Rw B Rw'",
-            [
-                "Phoebe Tucker"
-            ],
-            "Rw B' Rw':[U2,m']"
         ]
     ],
     "AXJ": [
@@ -11975,13 +11985,19 @@
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Roman Strakhov",
                 "Ryan Eckersley",
                 "Yuki Tsuneyoshi (恒吉優紀)",
                 "Ziyi Xu (徐梓翼)"
             ],
             "[U,m D2 m']"
+        ],
+        [
+            "Rw U Rw' U' m' U2 m U' Rw U' Rw'",
+            [
+                "Phoebe Tucker"
+            ],
+            "Rw U Rw' U':[m',U2]"
         ]
     ],
     "GAJ": [
@@ -12019,7 +12035,6 @@
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
-                "Phoebe Tucker",
                 "Ryan Eckersley",
                 "Ziyi Xu (徐梓翼)"
             ],
@@ -12048,6 +12063,13 @@
                 "Andrew Tan Jing Bang"
             ],
             "3Lw U:[U L U',m']"
+        ],
+        [
+            "Rw U Rw' D' U m U2 m' U D Rw U' Rw'",
+            [
+                "Phoebe Tucker"
+            ],
+            "Rw U Rw' D' U:[m,U2]"
         ]
     ],
     "GAL": [
@@ -12161,6 +12183,13 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "D':[R' e' R,U']"
+        ],
+        [
+            "3Rw' U2 m' U' R U m U' R' U' 3Rw",
+            [
+                "Phoebe Tucker"
+            ],
+            "3Rw' U:[U m' U',R]"
         ],
         [
             "U' m R' U R U' m' U R' U' R U",
@@ -12557,7 +12586,6 @@
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Ryan Eckersley",
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
@@ -12570,6 +12598,13 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "U' R':[U' R U,m]"
+        ],
+        [
+            "U Lw' U' L U m' U' L' U 3Lw U'",
+            [
+                "Phoebe Tucker"
+            ],
+            "U Lw':[U' L U,m']"
         ]
     ],
     "GBE": [
@@ -13300,7 +13335,6 @@
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Ryan Eckersley",
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
@@ -13313,6 +13347,13 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "U' R':[m,U' R U]"
+        ],
+        [
+            "U 3Lw' U' L U m U' L' U Lw U'",
+            [
+                "Phoebe Tucker"
+            ],
+            "U Lw':[m',U' L U]"
         ]
     ],
     "GEA": [
@@ -13439,13 +13480,19 @@
                 "Kai Yamamoto (山本快)",
                 "Kevin Matthews",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Roman Strakhov",
                 "Ryan Eckersley",
                 "Yuki Tsuneyoshi (恒吉優紀)",
                 "Ziyi Xu (徐梓翼)"
             ],
             "[m D2 m',U]"
+        ],
+        [
+            "Rw U Rw' U m' U2 m U Rw U' Rw'",
+            [
+                "Phoebe Tucker"
+            ],
+            "Rw U Rw' U:[m',U2]"
         ]
     ],
     "GIB": [
@@ -13579,7 +13626,6 @@
                 "Hyunseung Ko (고현승)",
                 "Jonghyun Kim (김종현)",
                 "Kai Yamamoto (山本快)",
-                "Phoebe Tucker",
                 "Ryan Eckersley",
                 "Ziyi Xu (徐梓翼)"
             ],
@@ -13608,6 +13654,13 @@
                 "Andrew Tan Jing Bang"
             ],
             "3Lw U:[m',U L U']"
+        ],
+        [
+            "Rw U Rw' D' U' m U2 m' U' D Rw U' Rw'",
+            [
+                "Phoebe Tucker"
+            ],
+            "Rw U Rw' D' U':[m,U2]"
         ]
     ],
     "GKB": [
@@ -13820,6 +13873,13 @@
                 "Ziyi Xu (徐梓翼)"
             ],
             "D':[U',R' e' R]"
+        ],
+        [
+            "3Rw' U R U m' U' R' U m U2 3Rw",
+            [
+                "Phoebe Tucker"
+            ],
+            "3Rw' U:[R,U m' U']"
         ],
         [
             "U' R' U R U' m U R' U' R m' U",
