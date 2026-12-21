@@ -3073,7 +3073,6 @@
         [
             "M' d2 l U l' d2 l U' l' M",
             [
-                "Phoebe Tucker",
                 "Stanley Chapel",
                 "Yuki Tsuneyoshi (恒吉優紀)"
             ],
@@ -3088,6 +3087,14 @@
             "U':[r2,D l2 D']"
         ],
         [
+            "r l' d2 l U l' d2 l U' r'",
+            [
+                "Phoebe Tucker",
+                "Ziyi Xu (徐梓翼)"
+            ],
+            "r:[l' d2 l,U]"
+        ],
+        [
             "U' 3Lw U l' U' r2 U l U' r2 3Lw' U",
             [
                 "Hill Pong Yong Feng"
@@ -3100,13 +3107,6 @@
                 "Michael Tripodi"
             ],
             "r':[l u2 l',U]"
-        ],
-        [
-            "r l' d2 l U l' d2 l U' r'",
-            [
-                "Ziyi Xu (徐梓翼)"
-            ],
-            "r:[l' d2 l,U]"
         ],
         [
             "4Uw' r2 D l2 D' r2 D l2 y",
@@ -7308,11 +7308,11 @@
             "R U' u:[r' U' r,u2]"
         ],
         [
-            "Fw' r u r' U2 r u' r' U2 Fw",
+            "f' r u r' U2 r u' r' U2 f",
             [
                 "Phoebe Tucker"
             ],
-            "Fw':[r u r',U2]"
+            "f':[r u r',U2]"
         ],
         [
             "R y' u2 r' U' r u2 r' U r y R'",
@@ -9683,6 +9683,16 @@
     ],
     "DQY": [
         [
+            "r U' r d' r' U2 r d r' U' r'",
+            [
+                "Michael Tripodi",
+                "Phoebe Tucker",
+                "Stanley Chapel",
+                "Yuki Tsuneyoshi (恒吉優紀)"
+            ],
+            "r U':[r d' r',U2]"
+        ],
+        [
             "Rw U' r d' r' U2 r d r' U' Rw'",
             [
                 "Hana Nakano",
@@ -9691,15 +9701,6 @@
                 "Timo Norrkniivilä"
             ],
             "Rw U':[r d' r',U2]"
-        ],
-        [
-            "r U' r d' r' U2 r d r' U' r'",
-            [
-                "Michael Tripodi",
-                "Stanley Chapel",
-                "Yuki Tsuneyoshi (恒吉優紀)"
-            ],
-            "r U':[r d' r',U2]"
         ],
         [
             "L' d r U2 r' d' r U2 r' L",
@@ -9715,13 +9716,6 @@
                 "Adrian Dębski"
             ],
             "x:[l U2 l',d']"
-        ],
-        [
-            "F' r2 d' r' U r d r' U' r' F",
-            [
-                "Phoebe Tucker"
-            ],
-            "F' r:[r d' r',U]"
         ]
     ],
     "DQZ": [
@@ -11859,6 +11853,16 @@
     ],
     "DYQ": [
         [
+            "r U r d' r' U2 r d r' U r'",
+            [
+                "Michael Tripodi",
+                "Phoebe Tucker",
+                "Stanley Chapel",
+                "Yuki Tsuneyoshi (恒吉優紀)"
+            ],
+            "r U:[r d' r',U2]"
+        ],
+        [
             "Rw U r d' r' U2 r d r' U Rw'",
             [
                 "Hana Nakano",
@@ -11867,15 +11871,6 @@
                 "Timo Norrkniivilä"
             ],
             "Rw U:[r d' r',U2]"
-        ],
-        [
-            "r U r d' r' U2 r d r' U r'",
-            [
-                "Michael Tripodi",
-                "Stanley Chapel",
-                "Yuki Tsuneyoshi (恒吉優紀)"
-            ],
-            "r U:[r d' r',U2]"
         ],
         [
             "L' r U2 r' d r U2 r' d' L",
@@ -11891,13 +11886,6 @@
                 "Adrian Dębski"
             ],
             "x:[d',l U2 l']"
-        ],
-        [
-            "F' r U r d' r' U' r d r2 F",
-            [
-                "Phoebe Tucker"
-            ],
-            "F' r:[U,r d' r']"
         ]
     ],
     "DYR": [
@@ -12085,7 +12073,6 @@
             [
                 "Graham Siggins",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Simon Praschl",
                 "Stanley Chapel",
                 "Timo Norrkniivilä",
@@ -12105,6 +12092,7 @@
         [
             "Rw l u l' U2 l u' l' U2 Rw'",
             [
+                "Phoebe Tucker",
                 "Ziyi Xu (徐梓翼)"
             ],
             "Rw:[l u l',U2]"
@@ -12148,11 +12136,11 @@
             "R Uw':[r' U' r,u2]"
         ],
         [
-            "Fw' U2 r u r' U2 r u' r' Fw",
+            "f' U2 r u r' U2 r u' r' f",
             [
                 "Phoebe Tucker"
             ],
-            "Fw':[U2,r u r']"
+            "f':[U2,r u r']"
         ],
         [
             "R y' r' U' r u2 r' U r u2 y R'",
@@ -12560,7 +12548,6 @@
             [
                 "Graham Siggins",
                 "Michael Tripodi",
-                "Phoebe Tucker",
                 "Simon Praschl",
                 "Stanley Chapel",
                 "Timo Norrkniivilä",
@@ -12580,6 +12567,7 @@
         [
             "Rw U2 l u l' U2 l u' l' Rw'",
             [
+                "Phoebe Tucker",
                 "Ziyi Xu (徐梓翼)"
             ],
             "Rw:[U2,l u l']"
