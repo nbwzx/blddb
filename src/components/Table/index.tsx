@@ -22,6 +22,11 @@ interface VideoAttributes {
   height: string;
 }
 
+// Opt the video iframe out of COEP so cross-origin sources without CORP load.
+const credentiallessAttr = {
+  credentialless: true,
+} as React.IframeHTMLAttributes<HTMLIFrameElement> & { credentialless: boolean };
+
 function matchesPattern(patterns: string[], str: string): boolean {
   for (const pattern of patterns) {
     const regexPattern = pattern.replace(/\*/gu, ".");
@@ -811,6 +816,7 @@ const Table = ({
               height="100%"
               allow="autoplay; fullscreen"
               sandbox="allow-same-origin allow-scripts"
+              {...credentiallessAttr}
             ></iframe>
           </div>
         </>
